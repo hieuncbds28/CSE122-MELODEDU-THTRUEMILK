@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bàn phím nốt nhạc – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student" data-title="Bàn phím nốt nhạc">
+  <main id="main">
+    <div class="page-head"><div><h1>Bàn phím nốt nhạc</h1><p>Nhấn phím để nghe nốt thật và xem ký hiệu hiện trên khuông nhạc.</p></div></div>
+    <section class="card mb" aria-labelledby="stT"><div class="card-head"><h2 id="stT">Khuông nhạc</h2><div class="row"><button class="btn btn-sm" id="clearBtn" type="button">🧹 Xóa</button><button class="btn btn-sm btn-outline-primary" id="saveBtn" type="button">💾 Lưu giai điệu</button></div></div>
+    <div class="note-readout mb" aria-live="polite"><span class="big" id="noteBig">—</span><span class="sub" id="noteSub">Hãy nhấn một phím đàn</span></div>
+    <canvas class="staff-canvas" id="staff"></canvas></section>
+    <section class="card mb" aria-label="Bàn phím piano"><div class="toolbar"><label class="sr-only" for="timbre">Âm sắc</label><select id="timbre"><option value="piano">Âm sắc: Piano</option><option value="organ">Âm sắc: Organ</option><option value="flute">Âm sắc: Sáo</option></select>
+    <label class="check"><input type="checkbox" id="optLabels" checked> Hiện tên nốt</label><label class="check"><input type="checkbox" id="optKeys" checked> Hiện phím tắt</label><span class="key-hint grow">Bàn phím máy tính: <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd><kbd>H</kbd><kbd>J</kbd><kbd>K</kbd> (phím trắng), <kbd>W</kbd><kbd>E</kbd><kbd>T</kbd><kbd>Y</kbd><kbd>U</kbd> (phím đen)</span></div>
+    <div class="piano-scroll"><canvas class="piano-canvas" id="piano"></canvas></div></section>
+    <section class="card" aria-label="Chế độ luyện tập">
+    <div class="tabs" role="tablist"><button class="tab" role="tab" id="tab-free" data-tab="free" aria-controls="panel-free" aria-selected="false">🎹 Chơi tự do</button><button class="tab" role="tab" id="tab-sample" data-tab="sample" aria-controls="panel-sample" aria-selected="false">🎼 Bài nhạc mẫu</button><button class="tab" role="tab" id="tab-cards" data-tab="cards" aria-controls="panel-cards" aria-selected="false">🃏 Flashcard</button><button class="tab" role="tab" id="tab-sing" data-tab="sing" aria-controls="panel-sing" aria-selected="false">🎤 Hát thử (tùy chọn)</button></div>
+    <div id="panel-free" class="tabpanel" role="tabpanel" aria-labelledby="tab-free" hidden><p class="muted">Chơi tự do rồi bấm <strong>Lưu giai điệu</strong> để tạo bản nhạc của riêng bạn. Khuông nhạc giữ 16 nốt gần nhất.</p><h3>Giai điệu đã lưu của tôi</h3><div id="mySheets"></div></div>
+    <div id="panel-sample" class="tabpanel" role="tabpanel" aria-labelledby="tab-sample" hidden>
+      <div class="toolbar"><label class="sr-only" for="sheetSel">Chọn bài</label><select id="sheetSel"></select>
+      <label for="tempo" class="small">Tốc độ <strong id="tempoVal">100</strong> BPM</label><input class="w-160" type="range" id="tempo" min="40" max="160" value="100"></div>
+      <div class="row mb"><button class="btn btn-primary" id="sPlay" type="button">▶ Phát cả bài</button><button class="btn" id="sStop" type="button">⏹ Dừng</button><button class="btn" id="sPrev" type="button">⏮ Lùi</button><button class="btn" id="sNext" type="button">⏭ Bước tiếp</button><button class="btn btn-accent" id="sPractice" type="button">🎯 Tập chơi theo</button></div>
+      <div class="progress mb" aria-hidden="true"><span id="sBar"></span></div><div id="sMsg" class="alert alert-info" role="status">Chọn bài và bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.</div></div>
+    <div id="panel-cards" class="tabpanel" role="tabpanel" aria-labelledby="tab-cards" hidden>
+      <div class="toolbar"><label class="sr-only" for="deckSel">Bộ thẻ</label><select id="deckSel"><option value="all">Tất cả bộ thẻ</option><option value="note">Tên nốt</option><option value="interval">Quãng</option><option value="symbol">Ký hiệu &amp; nhịp</option></select><button class="btn" id="fcShuffle" type="button">🔀 Xáo trộn</button><button class="btn" id="fcReset" type="button">↺ Làm lại</button><span class="muted small" id="fcCount"></span></div>
+      <div id="fcRoot"></div></div>
+    <div id="panel-sing" class="tabpanel" role="tabpanel" aria-labelledby="tab-sing" hidden>
+      <p class="muted">Chọn nốt mục tiêu, nghe nốt chuẩn rồi hát vào micro. Hệ thống (dựa trên quy tắc, không gửi dữ liệu đi đâu) đo độ lệch cao độ theo cent.</p>
+      <div class="toolbar"><label class="sr-only" for="targetSel">Nốt mục tiêu</label><select id="targetSel"></select><button class="btn" id="tPlay" type="button">🔊 Nghe nốt chuẩn</button><button class="btn btn-primary" id="tStart" type="button">🎤 Bắt đầu hát</button><button class="btn" id="tStop" type="button" disabled>⏹ Dừng</button></div>
+      <div class="card bg-surface-2"><div class="note-readout"><span class="big" id="pNote">—</span><span class="sub" id="pInfo">Chưa nghe thấy gì</span></div><div class="meter" aria-hidden="true"><span class="needle" id="needle"></span></div><div id="pMsg" class="alert alert-info" role="status">Bấm “Bắt đầu hát” và cho phép dùng micro.</div></div></div>
+    </section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-piano.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;inset:0 0 auto 0;z-index:9999;background:#fee2e2;color:#7f1d1d;border-bottom:3px solid #dc2626;padding:14px 18px;font:16px/1.5 system-ui,sans-serif';
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>
