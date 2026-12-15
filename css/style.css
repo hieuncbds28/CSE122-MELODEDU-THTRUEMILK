@@ -338,3 +338,15 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .justify-center { justify-content: center; }
 .piano-canvas-min { min-width: 420px; }
 .chart-canvas-sm { height: 200px; }
+
+/* Cảnh báo khi ứng dụng không tải được */
+.app-load-error {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 9999;
+    background: #fee2e2;
+    color: #7f1d1d;
+    border-bottom: 3px solid #dc2626;
+    padding: 14px 18px;
+    font: 16px/1.5 system-ui, sans-serif;
+}
