@@ -1,0 +1,136 @@
+/* =====================================================
+   MelodEdu – Responsive (mobile-first overrides cho desktop-first style.css)
+   Điểm ngắt: 1100 (laptop nhỏ) · 900 (tablet, sidebar ẩn) · 640 (điện thoại)
+   ===================================================== */
+
+@media (max-width: 1100px) {
+  :root { --sidebar-w: 220px; }
+  .content { padding: 1.25rem 1rem 3rem; }
+}
+
+/* Tablet: sidebar trượt ra từ trái */
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(290px, 85vw); z-index: 300;
+    transform: translateX(-102%); transition: transform .22s ease;
+  }
+  body.nav-open .sidebar { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, .5); }
+  body.nav-open .sidebar-backdrop { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .5); z-index: 250; }
+  .topbar .menu-btn { display: inline-flex; }
+  .pub-header .inner { flex-wrap: wrap; }
+  .pub-nav { order: 3; flex-basis: 100%; overflow-x: auto; flex-wrap: nowrap; }
+  .hero { padding: 2rem 1.25rem; }
+  .hero::after { display: none; }
+}
+
+/* Điện thoại: bảng chuyển thành thẻ, nút to hơn */
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  h1 { font-size: 1.45rem; }
+  .content { padding: 1rem .8rem 3rem; }
+  .page-head { align-items: flex-start; }
+  .page-head > .row { width: 100%; }
+  .toolbar select, .toolbar .btn { flex: 1 1 140px; }
+  .stat .stat-value { font-size: 1.55rem; }
+  .modal-backdrop { padding: 0; align-items: end; }
+  .modal { border-radius: 18px 18px 0 0; max-height: 92vh; width: 100%; }
+  .kv { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 80px 1fr 40px; }
+  .beat-dots .dot { width: 38px; height: 38px; }
+  .piano-canvas { height: 170px; }
+
+  table.responsive thead { position: absolute; left: -9999px; }
+  table.responsive, table.responsive tbody, table.responsive tr, table.responsive td { display: block; width: 100%; }
+  table.responsive tr { border-top: 1px solid var(--border); padding: .6rem .3rem; }
+  table.responsive td { border: 0; padding: .3rem .7rem; display: flex; gap: .8rem; justify-content: space-between; align-items: center; text-align: right; }
+  table.responsive td::before { content: attr(data-label); font-weight: 700; color: var(--muted); font-size: .8rem; text-align: left; flex: none; }
+  table.responsive td.td-actions { justify-content: flex-end; }
+  table.responsive td.td-actions::before { display: none; }
+}
+
+@media (max-width: 640px) { .hide-sm { display: none; } }
+
+/* SV3 - Tối ưu giao diện trang chủ trên điện thoại */
+@media (max-width: 640px) {
+
+    /* Thu gọn phần đầu trang */
+    .pub-header .inner {
+        padding: 8px 12px;
+        gap: 8px;
+        justify-content: space-between;
+    }
+
+    /* Thu gọn logo */
+    .pub-header .brand {
+        font-size: 1rem;
+        gap: 6px;
+        padding: 0;
+    }
+
+    .pub-header .brand-mark {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Nhóm nút đăng nhập, đăng ký */
+    .pub-actions {
+        gap: 5px;
+    }
+
+    .pub-actions .btn {
+        padding: 7px 9px;
+        font-size: 0.8rem;
+    }
+
+    /* Thanh điều hướng */
+    .pub-nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 2px;
+        width: 100%;
+        flex-basis: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+    .pub-nav a {
+        white-space: nowrap;
+        padding: 8px 6px;
+        font-size: 0.875rem;
+        text-align: center;
+    }
+
+    /* Điều chỉnh khoảng cách nội dung */
+    .pub-main {
+        padding: 16px 12px 32px;
+    }
+
+    /* Banner trang chủ */
+    .hero {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .hero .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* Hiển thị đầy đủ bàn phím piano trang chủ */
+    #homePiano {
+        width: 100%;
+        min-width: 0;
+        height: 160px;
+    }
+}
