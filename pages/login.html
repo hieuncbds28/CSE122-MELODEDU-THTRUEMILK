@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Đăng nhập - MelodEdu</title>
     <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/responsive.css">
 </head>
+
 <body data-layout="public" data-title="Đăng nhập">
     <main id="main">
         <div class="auth-wrap">
@@ -17,8 +19,25 @@
                     Chào mừng trở lại! Đăng nhập để tiếp tục
                     luyện nhạc hoặc quản lý lớp.
                 </p>
+                <form id="loginForm" method="post">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập địa chỉ email"
+                            autocomplete="username" required>
+                        <span class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Mật khẩu</label>
+
+                        <input type="password" id="password" name="password" placeholder="Nhập mật khẩu"
+                            autocomplete="current-password" minlength="6" required>
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                </form>
             </section>
         </div>
     </main>
 </body>
+
 </html>
