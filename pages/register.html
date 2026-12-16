@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng ký tài khoản - MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="public" data-title="Đăng ký">
+    <main id="main">
+        <div class="auth-wrap">
+            <section class="card auth-card" aria-labelledby="registerTitle">
+                <h1 id="registerTitle">Tạo tài khoản MelodEdu</h1>
+                <p class="muted">Học sinh có thể đăng nhập ngay. Giáo viên cần chờ quản trị viên duyệt.</p>
+                <div id="regErr" class="alert alert-error hidden" role="alert" tabindex="-1"></div>
+                <div id="regOk" class="alert alert-success hidden" role="status" tabindex="-1"></div>
+                <form id="regForm" method="post">
+                    <div class="field">
+                        <label for="name">Họ và tên</label>
+                        <input id="name" name="name" type="text" autocomplete="name"
+                            aria-describedby="nameError" required minlength="3" maxlength="60">
+                        <span class="field-error" id="nameError" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email"
+                            aria-describedby="emailError" required>
+                        <span class="field-error" id="emailError" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="password">Mật khẩu</label>
+                        <input id="password" name="password" type="password" autocomplete="new-password"
+                            aria-describedby="passwordError" required minlength="6" placeholder="Ít nhất 6 ký tự">
+                        <span class="field-error" id="passwordError" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="confirm">Nhập lại mật khẩu</label>
+                        <input id="confirm" name="confirm" type="password" autocomplete="new-password"
+                            aria-describedby="confirmError" required minlength="6">
+                        <span class="field-error" id="confirmError" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="role">Vai trò</label>
+                        <select id="role" name="role" required>
+                            <option value="student">Học sinh</option>
+                            <option value="teacher">Giáo viên</option>
+                        </select>
+                    </div>
+                    <div class="field" id="classField">
+                        <label for="classId">Lớp học (không bắt buộc)</label>
+                        <select id="classId" name="classId" aria-describedby="classStatus">
+                            <option value="">Chưa chọn lớp</option>
+                        </select>
+                        <span class="small muted" id="classStatus" role="status"></span>
+                    </div>
+                    <div class="field">
+                        <div class="check">
+                            <input type="checkbox" id="agree" name="agree" required aria-describedby="agreeError">
+                            <label for="agree">Tôi đồng ý sử dụng hệ thống cho mục đích học tập.</label>
+                        </div>
+                        <span class="field-error" id="agreeError" role="alert"></span>
+                    </div>
+                    <p class="small muted">Bản mô phỏng lưu dữ liệu trên trình duyệt. Hãy dùng mật khẩu thử nghiệm.</p>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" disabled>Đăng ký</button>
+                </form>
+                <p class="small center mt">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+            </section>
+        </div>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
