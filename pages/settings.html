@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cài đặt - MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student,teacher,admin" data-title="Cài đặt">
+    <main id="main">
+        <div class="page-head"><h1>Cài đặt</h1></div>
+        <p class="muted">Các lựa chọn được lưu trên trình duyệt này.</p>
+        <form id="settingsForm">
+            <div class="grid grid-2">
+            <section class="card" aria-labelledby="display">
+                <h2 id="display">Giao diện và âm thanh</h2>
+                <div class="field">
+                    <label for="theme">Giao diện</label>
+                    <select id="theme" name="theme">
+                        <option value="light">Sáng</option>
+                        <option value="dark">Tối</option>
+                        <option value="system">Theo thiết bị</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="labelStyle">Tên nốt nhạc</label>
+                    <select id="labelStyle" name="labelStyle">
+                        <option value="solfege">Đô, Rê, Mi</option>
+                        <option value="letter">C, D, E</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="timbre">Nhạc cụ</label>
+                    <select id="timbre" name="timbre">
+                        <option value="piano">Piano</option>
+                        <option value="organ">Organ</option>
+                        <option value="flute">Sáo</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="volume">Âm lượng <output id="level" for="volume"></output></label>
+                    <input type="range" name="volume" id="volume" min="0" max="100" value="70">
+                </div>
+                <button class="btn" id="preview" type="button" disabled>Nghe thử nốt Đô</button>
+            </section>
+            <section class="card" aria-labelledby="source">
+                <h2 id="source">Dữ liệu mô phỏng</h2>
+                <div class="field">
+                    <label for="apiMode">Nguồn dữ liệu</label>
+                    <select id="apiMode" name="apiMode">
+                        <option value="local">Trình duyệt (LocalStorage)</option>
+                        <option value="server">JSON Server trên máy</option>
+                    </select>
+                </div>
+                <p class="muted small">Chỉ chọn JSON Server khi đã chạy máy chủ tại http://localhost:3000. Đổi nguồn dữ liệu sẽ yêu cầu đăng nhập lại.</p>
+                <div class="field">
+                    <label for="simulate">Trạng thái thử nghiệm</label>
+                    <select id="simulate" name="simulate">
+                        <option value="none">Bình thường</option>
+                        <option value="slow">Tải chậm</option>
+                        <option value="empty">Danh sách rỗng</option>
+                        <option value="error">Lỗi kết nối</option>
+                    </select>
+                </div>
+                <p class="muted small">Chọn Bình thường để kết thúc thử nghiệm. Khôi phục mặc định giữ nguyên tài khoản và bài tập.</p>
+            </section>
+            </div>
+            <div class="row mt">
+                <button class="btn btn-primary" type="submit" disabled>Lưu cài đặt</button>
+                <button class="btn" type="button" id="defaults" disabled>Khôi phục mặc định</button>
+            </div>
+            <p id="settingsResult" role="status"></p>
+        </form>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
