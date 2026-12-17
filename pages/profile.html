@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hồ sơ của tôi - MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student,teacher,admin" data-title="Hồ sơ của tôi">
+    <main id="main">
+        <div class="page-head"><h1>Hồ sơ của tôi</h1></div>
+        <div id="profileStatus" role="status"></div>
+        <div class="grid grid-2" id="profileRoot">
+            <section class="card" aria-labelledby="infoTitle">
+                <h2 id="infoTitle">Thông tin cá nhân</h2>
+                <div id="identity" class="row mb"></div>
+                <form id="infoForm" method="post">
+                    <div class="field">
+                        <label for="name">Họ và tên</label>
+                        <input name="name" id="name" autocomplete="name" minlength="3" maxlength="60" required>
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="Ví dụ 0912 345 678">
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="bio">Giới thiệu (tối đa 200 ký tự)</label>
+                        <textarea id="bio" name="bio" rows="4" maxlength="200"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" disabled>Lưu thay đổi</button>
+                    <p role="status"></p>
+                </form>
+            </section>
+            <section class="card" aria-labelledby="pwTitle">
+                <h2 id="pwTitle">Đổi mật khẩu</h2>
+                <p class="muted">Đây là bản mô phỏng. Chỉ dùng mật khẩu thử nghiệm.</p>
+                <form id="pwForm" method="post">
+                    <div class="field">
+                        <label for="old">Mật khẩu hiện tại</label>
+                        <input id="old" name="old" type="password" autocomplete="current-password" required>
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="n1">Mật khẩu mới (ít nhất 6 ký tự)</label>
+                        <input id="n1" name="n1" type="password" autocomplete="new-password" required minlength="6">
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                    <div class="field">
+                        <label for="n2">Nhập lại mật khẩu mới</label>
+                        <input id="n2" name="n2" type="password" autocomplete="new-password" required minlength="6">
+                        <span class="field-error" role="alert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary" disabled>Đổi mật khẩu</button>
+                    <p role="status"></p>
+                </form>
+            </section>
+        </div>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
