@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng quan học sinh – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student" data-title="Tổng quan học sinh">
+  <main id="main">
+    <div class="page-head"><div><h1 id="hello">Xin chào!</h1><p>Theo dõi tiến độ học nhạc và việc cần làm hôm nay.</p></div>
+    <div class="row"><a class="btn btn-primary" href="student-note-piano.html">🎹 Luyện đàn</a><a class="btn" href="student-listening-test.html">🎧 Làm bài nghe</a></div></div>
+    <div class="stats mb" id="stats" aria-live="polite"></div>
+    <div class="grid grid-2 mb">
+    <section class="card" aria-labelledby="h1"><div class="card-head"><h2 id="h1">Điểm các bài nghe gần đây</h2></div><canvas class="chart-canvas" id="hist"></canvas></section>
+    <section class="card" aria-labelledby="h2"><div class="card-head"><h2 id="h2">Thẻ ôn nhanh hôm nay</h2><a class="btn btn-sm" href="student-note-piano.html?tab=cards">Ôn thêm</a></div><div id="daily"></div></section></div>
+    <div class="grid grid-2">
+    <section class="card" aria-labelledby="h3"><div class="card-head"><h2 id="h3">Bài giảng mới</h2></div><div id="lessons"></div></section>
+    <section class="card" aria-labelledby="h4"><div class="card-head"><h2 id="h4">Đề nghe gợi ý</h2></div><div id="todo"></div></section></div>
+    <section class="card mt" aria-labelledby="h5"><div class="card-head"><h2 id="h5">Bài đã nộp gần đây</h2><a class="btn btn-sm" href="student-listening-test.html?tab=mine">Xem tất cả</a></div><div id="recent"></div></section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-dashboard.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;inset:0 0 auto 0;z-index:9999;background:#fee2e2;color:#7f1d1d;border-bottom:3px solid #dc2626;padding:14px 18px;font:16px/1.5 system-ui,sans-serif';
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>
