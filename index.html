@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MelodEdu – Học nhạc lý bằng tai, mắt và đôi tay</title>
+  <meta name="description" content="MelodEdu: hệ thống hỗ trợ giảng dạy và học tập môn Âm nhạc – bàn phím nốt nhạc, luyện nghe cao độ, gõ nhịp và thư viện bài hát.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-layout="public" data-title="Trang chủ">
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <h1 id="heroTitle">Học nhạc lý bằng tai, mắt và đôi tay</h1>
+      <p>MelodEdu giúp học sinh luyện đọc nốt, gõ nhịp, xướng âm ngay trên trình duyệt; giúp giáo viên dựng bài giảng, quản lý thư viện bài hát và chấm bài nghe cho cả lớp đông.</p>
+      <div class="row">
+        <a class="btn btn-accent btn-lg" href="pages/register.html">Bắt đầu học miễn phí</a>
+        <a class="btn btn-lg" href="pages/visitor-song-preview.html">🎧 Nghe thử bài hát</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tryTitle">
+      <div class="card">
+        <div class="card-head"><h2 id="tryTitle">Thử ngay: bấm phím để nghe và xem nốt</h2><span class="muted small">Dùng chuột, chạm màn hình hoặc phím <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd></span></div>
+        <div class="note-readout mb" aria-live="polite"><span class="big" id="homeNote">—</span><span class="sub" id="homeFreq">Nhấn một phím đàn bên dưới</span></div>
+        <canvas class="staff-canvas mb" id="homeStaff"></canvas>
+        <div class="piano-scroll"><canvas class="piano-canvas piano-canvas-min" id="homePiano"></canvas></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="waysTitle">
+      <h2 id="waysTitle">5 cách truyền đạt kiến thức trực quan</h2>
+      <div class="grid grid-cards">
+        <article class="card item-card"><div class="feature-ico" aria-hidden="true">🎹</div><h3>Bàn phím nốt nhạc</h3><p class="muted">Nhấn phím nghe âm thật (Web Audio) và thấy ngay nốt hiện trên khuông nhạc.</p><div class="actions"><a class="btn btn-sm btn-outline-primary" href="pages/student-note-piano.html">Mở bàn phím</a></div></article>
+        <article class="card item-card"><div class="feature-ico" aria-hidden="true">🎧</div><h3>Luyện nghe cao độ</h3><p class="muted">Nghe nốt, quãng, giai điệu rồi chọn đáp án; có phản hồi đúng – sai và giải thích.</p><div class="actions"><a class="btn btn-sm btn-outline-primary" href="pages/student-listening-test.html">Làm bài nghe</a></div></article>
+        <article class="card item-card"><div class="feature-ico" aria-hidden="true">🎼</div><h3>Khuông nhạc hiện nốt từng bước</h3><p class="muted">Giai điệu được tô sáng từng nốt; tập chơi theo với gợi ý phím cần bấm.</p><div class="actions"><a class="btn btn-sm btn-outline-primary" href="pages/student-note-piano.html">Tập theo bài mẫu</a></div></article>
+        <article class="card item-card"><div class="feature-ico" aria-hidden="true">🃏</div><h3>Flashcard nhạc lý</h3><p class="muted">Lật thẻ nhớ tên nốt, quãng và ký hiệu; tự đánh dấu đã nhớ hay chưa.</p><div class="actions"><a class="btn btn-sm btn-outline-primary" href="pages/student-note-piano.html">Ôn nhanh</a></div></article>
+        <article class="card item-card"><div class="feature-ico" aria-hidden="true">⏱️</div><h3>Timer gõ nhịp</h3><p class="muted">Metronome nhấp nháy theo phách, thử thách gõ nhịp và xem độ lệch từng lần gõ.</p><div class="actions"><a class="btn btn-sm btn-outline-primary" href="pages/student-listening-test.html">Luyện nhịp</a></div></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rolesTitle">
+      <h2 id="rolesTitle">Dành cho từng vai trò</h2>
+      <div class="grid grid-cards">
+        <article class="card item-card"><h3>👀 Khách</h3><p class="muted">Xem giới thiệu khóa học, nghe thử bài hát, gửi góp ý.</p><div class="actions"><a class="btn btn-sm" href="pages/visitor-music-overview.html">Xem khóa học</a></div></article>
+        <article class="card item-card"><h3>🎓 Học sinh</h3><p class="muted">Luyện nốt, nhịp, làm bài nghe và nộp bài cho giáo viên.</p><div class="actions"><a class="btn btn-sm" href="pages/login.html?demo=student">Đăng nhập demo</a></div></article>
+        <article class="card item-card"><h3>🧑‍🏫 Giáo viên</h3><p class="muted">Soạn bài giảng, quản lý bài hát, ra đề nghe, chấm điểm và phân tích lớp.</p><div class="actions"><a class="btn btn-sm" href="pages/login.html?demo=teacher">Đăng nhập demo</a></div></article>
+        <article class="card item-card"><h3>🛠️ Quản trị viên</h3><p class="muted">Quản lý tài khoản, lớp học, thể loại, cấp độ và tài liệu.</p><div class="actions"><a class="btn btn-sm" href="pages/login.html?demo=admin">Đăng nhập demo</a></div></article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/seed.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/staff.js"></script>
+  <script src="js/piano.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/home.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body data-layout="public" data-title="Đăng nhập">
+    <main id="main">
+        <div class="auth-wrap">
+            <section class="card auth-card" aria-labelledby="loginTitle">
+                <h1 id="loginTitle">Đăng nhập MelodEdu</h1>
+                <p class="muted">
+                    Chào mừng trở lại! Đăng nhập để tiếp tục
+                    luyện nhạc hoặc quản lý lớp.
+                </p>
+                <div id="loginErr" class="alert alert-error hidden" role="alert"></div>
+                <div id="loginOk" class="alert alert-success hidden" role="status" tabindex="-1">
+                    Đăng nhập thành công. Trang dành cho vai trò của bạn chưa sẵn sàng.
+                    <a href="../index.html">Về trang chủ</a>
+                    <button type="button" class="btn btn-sm" id="switchAccount">Đổi tài khoản</button>
+                </div>
+                <form id="loginForm" method="post">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Nhập địa chỉ email"
+                            autocomplete="username" aria-describedby="emailError" required>
+                        <span id="emailError" class="field-error" role="alert"></span>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Mật khẩu</label>
+
+                        <div class="input-group">
+                            <input type="password" id="password" name="password" placeholder="Nhập mật khẩu"
+                                autocomplete="current-password" aria-describedby="passwordError" minlength="6" required>
+
+                            <button type="button" class="btn" id="togglePw" aria-label="Hiện mật khẩu"
+                                aria-controls="password">
+                                👁️
+                            </button>
+                        </div>
+
+                        <span id="passwordError" class="field-error" role="alert"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg">
+                        Đăng nhập
+                    </button>
+                </form>
+
+                <p class="small center mt">
+                    <a href="forgot-password.html">Quên mật khẩu?</a>
+                    ·
+                    <a href="register.html">Tạo tài khoản mới</a>
+                </p>
+                <section id="demoPanel" aria-labelledby="demoTitle">
+                    <hr>
+                    <h2 id="demoTitle" class="small">Dùng thử theo vai trò</h2>
+                    <p class="small muted">Chọn vai trò để điền sẵn thông tin, sau đó nhấn Đăng nhập.</p>
+                    <div class="row" id="demoAccounts"></div>
+                </section>
+            </section>
+        </div>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/login.js"></script>
+</body>
+
+</html>
