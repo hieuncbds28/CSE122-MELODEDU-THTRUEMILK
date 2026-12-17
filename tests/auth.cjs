@@ -91,6 +91,61 @@ async function run() {
             document.querySelector('#loginOk:not(.hidden)'));
         assert.deepEqual(errors, []);
         console.log('Recovery and login PASS');
+        for (const width of [360, 390, 768, 1366]) {
+            await page.setViewportSize({ width, height: 844 });
+            for (const [name, ready] of [['profile', '#infoForm button:enabled'],
+                ['settings', '#preview:enabled'], ['notifications', '#list:not(:empty)']]) {
+                await open(name);
+                await page.waitForSelector(ready);
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), name + width);
+            }
+        }
+        await page.setViewportSize({ width: 390, height: 844 });
+        await open('profile');
+        await page.waitForSelector('#infoForm button:enabled');
+        await fill('name', 'Test Learner');
+        await page.click('#infoForm button');
+        await page.waitForSelector('#infoForm .alert-success');
+        await page.reload();
+        await page.waitForSelector('#infoForm button:enabled');
+        assert.equal(await page.inputValue('#name'), 'Test Learner');
+        await fill('old', 'oldpass');
+        await fill('n1', 'anotherpass');
+        await fill('n2', 'anotherpass');
+        await page.click('#pwForm button');
+        await page.waitForSelector('#pwForm .alert-error');
+        await fill('old', 'newpass');
+        await page.click('#pwForm button');
+        await page.waitForSelector('#pwForm .alert-success');
+        await open('settings');
+        await page.selectOption('#theme', 'dark');
+        await page.selectOption('#timbre', 'organ');
+        await submit();
+        await page.reload();
+        assert.equal(await page.inputValue('#timbre'), 'organ');
+        assert.equal(await page.getAttribute('html', 'data-theme'), 'dark');
+        await page.click('#defaults');
+        assert.equal(await page.inputValue('#timbre'), 'piano');
+        await open('notifications');
+        await page.waitForSelector('#list:not(:empty)');
+        assert.equal(await page.locator('.notif').count(), 0);
+        await open('login');
+        await page.click('#demoAccounts button:first-child');
+        await submit();
+        await page.waitForFunction(() => location.pathname.endsWith('student-dashboard.html') ||
+            document.querySelector('#loginOk:not(.hidden)'));
+        await open('notifications');
+        await page.selectOption('#filter', 'unread');
+        await page.click('#markAll');
+        await page.waitForSelector('#filter:enabled');
+        assert.equal(await page.locator('.notif').count(), 0);
+        await page.reload();
+        await page.waitForSelector('.notif');
+        assert.equal(await page.locator('.notif.unread').count(), 0);
+        await page.goto('http://localhost/pages/notifications.html?simulate=error');
+        await page.waitForSelector('#retry');
+        assert.deepEqual(errors, []);
+        console.log('Profile, settings and notifications PASS');
     } finally {
         await browser.close();
     }
