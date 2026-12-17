@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nghe thử bài hát – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="public"  data-title="Nghe thử bài hát">
+  <main id="main">
+    <div class="page-head"><div><h1>Nghe thử bài hát</h1><p>Nghe 8 nốt đầu của các bài trong thư viện công khai và xem nốt hiện trên khuông.</p></div></div>
+    <div class="card mb" id="previewCard"><div class="card-head"><h2 id="pvTitle">Chọn một bài để nghe thử</h2><div class="row"><button class="btn btn-primary" id="pvPlay" type="button" disabled>▶ Nghe thử</button><button class="btn" id="pvStop" type="button" disabled>⏹ Dừng</button></div></div>
+    <canvas class="staff-canvas" id="pvStaff"></canvas>
+    <p class="small muted mt" id="pvNote">Bản nghe thử giới hạn 8 nốt. <a href="login.html">Đăng nhập</a> để nghe trọn bài và tập chơi trên bàn phím.</p></div>
+    <div class="toolbar"><div class="search grow"><label class="sr-only" for="q">Tìm bài hát</label><input id="q" type="search" placeholder="Tìm tên bài hát, tác giả…"></div>
+    <label class="sr-only" for="genre">Thể loại</label><select id="genre"><option value="">Mọi thể loại</option></select></div>
+    <div id="list"></div>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-preview.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;inset:0 0 auto 0;z-index:9999;background:#fee2e2;color:#7f1d1d;border-bottom:3px solid #dc2626;padding:14px 18px;font:16px/1.5 system-ui,sans-serif';
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

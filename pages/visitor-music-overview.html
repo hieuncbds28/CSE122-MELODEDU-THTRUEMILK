@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giới thiệu khóa học âm nhạc – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="public"  data-title="Giới thiệu khóa học âm nhạc">
+  <main id="main">
+    <section class="hero"><h1>Khóa Âm nhạc MelodEdu</h1><p>Từ nốt đầu tiên trên khuông nhạc đến nghe giai điệu dài – lộ trình 3 cấp độ, học bằng tai, mắt và đôi tay.</p>
+    <div class="row"><a class="btn btn-accent btn-lg" href="register.html">Đăng ký học</a><a class="btn btn-lg" href="visitor-song-preview.html">Nghe thử bài hát</a></div></section>
+    <section class="section" aria-labelledby="stT"><h2 id="stT" class="sr-only">Số liệu</h2><div class="stats" id="stats"></div></section>
+    <section class="section"><h2>Lộ trình 3 cấp độ</h2><div id="levels"></div></section>
+    <section class="section"><h2>Thể loại trong thư viện</h2><div id="genres"></div></section>
+    <section class="section"><h2>Bạn sẽ học được gì?</h2><div class="grid grid-cards">
+    <article class="card"><h3>🎹 Đọc nốt</h3><p class="muted">Nhận biết nốt trên khuông Sol, nghe và nhìn cùng lúc trên bàn phím canvas.</p></article>
+    <article class="card"><h3>🎧 Nghe cao độ</h3><p class="muted">Phân biệt nốt, quãng và hướng đi của giai điệu qua bài tập có giải thích.</p></article>
+    <article class="card"><h3>⏱️ Cảm nhận nhịp</h3><p class="muted">Gõ nhịp với metronome trực quan, xem độ lệch từng lần gõ.</p></article>
+    </div></section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-overview.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.style.cssText = 'position:fixed;inset:0 0 auto 0;z-index:9999;background:#fee2e2;color:#7f1d1d;border-bottom:3px solid #dc2626;padding:14px 18px;font:16px/1.5 system-ui,sans-serif';
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

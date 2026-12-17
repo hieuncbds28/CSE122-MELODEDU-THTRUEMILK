@@ -350,3 +350,9 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
     padding: 14px 18px;
     font: 16px/1.5 system-ui, sans-serif;
 }
+/* Tiện ích cho trang Khách & Học sinh (SV1) */
+.m-0 { margin: 0; }
+.items-start, .list li.items-start { align-items: flex-start; }
+.w-160 { width: 160px; }
+.bg-surface-2 { background: var(--surface-2); }
+.text-success { color: var(--success); }
