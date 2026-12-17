@@ -356,3 +356,13 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .w-160 { width: 160px; }
 .bg-surface-2 { background: var(--surface-2); }
 .text-success { color: var(--success); }
+
+/* ===== SV2 – Trang Giáo viên & Luyện nghe (Vũ Đức Mạnh) – chỉ dùng tiền tố .t- ===== */
+.t-cell-main { display: grid; gap: .1rem; min-width: 0; }
+.t-cell-main .small { color: var(--muted); }
+.t-notes { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; color: var(--muted); word-break: break-word; }
+.t-filter-inline { display: flex; gap: .5rem; align-items: center; }
+.t-filter-inline select { width: auto; min-width: 150px; }
+.t-lesson.is-archived { opacity: .72; }
+.t-staff-preview { display: grid; gap: .45rem; margin-top: .5rem; }
+

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tổng quan giáo viên – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="teacher" data-title="Tổng quan giáo viên">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1 id="hello">Tổng quan giảng dạy</h1>
+        <p id="subHead">Theo dõi lớp phụ trách, bài chờ chấm và đề luyện nghe.</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-primary" href="teacher-exam-manage.html">📝 Tạo đề nghe</a>
+        <a class="btn" href="teacher-listening-grading.html">✅ Chấm bài</a>
+      </div>
+    </header>
+
+    <section aria-labelledby="hStats">
+      <h2 id="hStats" class="sr-only">Số liệu lớp</h2>
+      <div class="stats mb" id="stats" aria-live="polite"></div>
+    </section>
+
+    <div class="grid grid-2 mb">
+      <section class="card" aria-labelledby="hChart">
+        <div class="card-head">
+          <h2 id="hChart">Điểm trung bình theo lớp</h2>
+        </div>
+        <canvas class="chart-canvas" id="classChart"></canvas>
+        <div id="chartState"></div>
+      </section>
+
+      <section class="card" aria-labelledby="hPending">
+        <div class="card-head">
+          <h2 id="hPending">Bài chờ chấm</h2>
+          <div class="t-filter-inline">
+            <label class="sr-only" for="classFilter">Lọc theo lớp</label>
+            <select id="classFilter">
+              <option value="">Mọi lớp</option>
+            </select>
+          </div>
+        </div>
+        <div id="pending" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section class="card mt" aria-labelledby="hExams">
+      <div class="card-head">
+        <h2 id="hExams">Đề nghe của tôi</h2>
+        <a class="btn btn-sm" href="teacher-exam-manage.html">Quản lý đề</a>
+      </div>
+      <div id="myExams" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher-dashboard.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

@@ -134,3 +134,10 @@
         height: 160px;
     }
 }
+
+/* SV2 – Trang Giáo viên & Luyện nghe */
+@media (max-width: 640px) {
+  .t-filter-inline { width: 100%; }
+  .t-filter-inline select { flex: 1 1 auto; }
+  table.responsive td .t-cell-main { text-align: right; }
+}
