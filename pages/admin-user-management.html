@@ -1,53 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quản lý người dùng – MelodEdu</title>
-  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-</head>
-<body data-layout="app" data-roles="admin" data-title="Quản lý người dùng">
-  <main id="main">
-    <div class="page-head">
-      <div>
-      <h1>Người dùng &amp; lớp học</h1><p>Tạo, sửa, vô hiệu hóa tài khoản và gán lớp.</p></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quản lý người dùng – MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-layout="app" data-roles="admin" data-title="Quản lý người dùng">
+    <main id="main">
+      <div class="page-head">
+        <div>
+          <h1>Người dùng &amp; lớp học</h1>
+          <p>Tạo, sửa, vô hiệu hóa tài khoản và gán lớp.</p>
+        </div>
+      </div>
       <div class="card">
-      <div class="tabs" role="tablist">
-      <button class="tab" role="tab" id="tab-users" data-tab="users" aria-controls="panel-users" aria-selected="true">👥 Tài khoản</button>
-      <button class="tab" role="tab" id="tab-classes" data-tab="classes" aria-controls="panel-classes" aria-selected="false">🏫 Lớp học</button></div>
-      <div id="panel-users" class="tabpanel" role="tabpanel" aria-labelledby="tab-users">
-      <div class="toolbar">
-      <div class="search grow">
-      <label class="sr-only" for="q">Tìm người dùng</label>
-      <input id="q" type="search" placeholder="Tìm tên, email…"></div>
-      <label class="sr-only" for="role">Vai trò</label>
-      <select id="role">
-      <option value="">Mọi vai trò</option>
-      <option value="student">Học sinh</option>
-      <option value="teacher">Giáo viên</option>
-      <option value="admin">Quản trị</option></select>
-      <label class="sr-only" for="status">Trạng thái</label>
-      <select id="status">
-      <option value="">Mọi trạng thái</option>
-      <option value="active">Đang hoạt động</option>
-      <option value="pending">Đang chờ</option>
-      <option value="disabled">Vô hiệu hóa</option>
-      <option value="archived">Lưu trữ</option></select>
-      <button class="btn btn-primary" id="addUser" disabled type="button">+ Tạo tài khoản</button></div>
-      <div id="userList" aria-live="polite"></div>
-      <div class="pager" id="pager"></div></div>
-      <div id="panel-classes" class="tabpanel" role="tabpanel" aria-labelledby="tab-classes" hidden>
-      <div class="toolbar">
-      <span class="grow muted small">Mỗi lớp có một giáo viên phụ trách; học sinh được gán lớp ở tab Tài khoản.</span>
-      <button class="btn btn-primary" id="addClass" disabled type="button">+ Thêm lớp</button></div>
-      <div id="classList" aria-live="polite"></div></div>
-    </div>
-  </main>
-  <script src="../js/seed.js"></script>
-  <script src="../js/api.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/modules/admin-users.js"></script>
-</body>
+        <div class="tabs" role="tablist">
+          <button
+            class="tab"
+            role="tab"
+            id="tab-users"
+            data-tab="users"
+            aria-controls="panel-users"
+            aria-selected="true"
+          >
+            👥 Tài khoản
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-classes"
+            data-tab="classes"
+            aria-controls="panel-classes"
+            aria-selected="false"
+          >
+            🏫 Lớp học
+          </button>
+        </div>
+        <div id="panel-users" class="tabpanel" role="tabpanel" aria-labelledby="tab-users">
+          <div class="toolbar">
+            <div class="search grow">
+              <label class="sr-only" for="q">Tìm người dùng</label>
+              <input id="q" type="search" placeholder="Tìm tên, email…" />
+            </div>
+            <label class="sr-only" for="role">Vai trò</label>
+            <select id="role">
+              <option value="">Mọi vai trò</option>
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị</option>
+            </select>
+            <label class="sr-only" for="status">Trạng thái</label>
+            <select id="status">
+              <option value="">Mọi trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="pending">Đang chờ</option>
+              <option value="disabled">Vô hiệu hóa</option>
+              <option value="archived">Lưu trữ</option>
+            </select>
+            <button class="btn btn-primary" id="addUser" disabled type="button">
+              + Tạo tài khoản
+            </button>
+          </div>
+          <div id="userList" aria-live="polite"></div>
+          <div class="pager" id="pager"></div>
+        </div>
+        <div
+          id="panel-classes"
+          class="tabpanel"
+          role="tabpanel"
+          aria-labelledby="tab-classes"
+          hidden
+        >
+          <div class="toolbar">
+            <span class="grow muted small"
+              >Mỗi lớp có một giáo viên phụ trách; học sinh được gán lớp ở tab Tài khoản.</span
+            >
+            <button class="btn btn-primary" id="addClass" disabled type="button">+ Thêm lớp</button>
+          </div>
+          <div id="classList" aria-live="polite"></div>
+        </div>
+      </div>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/admin-users.js"></script>
+  </body>
 </html>
