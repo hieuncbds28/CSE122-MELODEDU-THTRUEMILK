@@ -6,6 +6,7 @@ Chạy từ thư mục gốc của repo trong PowerShell với Node.js và Googl
 npm.cmd install --prefix "$env:TEMP/melodedu-auth-tests" playwright-core --no-audit --no-fund
 $env:NODE_PATH="$env:TEMP/melodedu-auth-tests/node_modules"
 node tests/auth.cjs
+node tests/admin.cjs
 ```
 
 Chrome dùng phiên tạm và đọc các tệp trực tiếp từ repo qua Playwright. Không cần Five Server. Tài khoản thử nghiệm chỉ tồn tại trong phiên này.
