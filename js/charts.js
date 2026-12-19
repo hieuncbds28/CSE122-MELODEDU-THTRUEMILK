@@ -62,8 +62,8 @@
 
   /** Chú giải HTML đi kèm biểu đồ */
   function legend(el, labels, colors) {
-    var pal = colors || palette();
-    el.innerHTML = labels.map(function (l, i) { return '<span><i style="background:' + pal[i % pal.length] + '"></i>' + String(l).replace(/</g, '&lt;') + '</span>'; }).join('');
+    var defaults = palette(), pal = colors || defaults;
+    el.innerHTML = labels.map(function (l, i) { return '<span><i class="legend-tone-' + Math.max(0, defaults.indexOf(pal[i % pal.length])) + '"></i>' + String(l).replace(/</g, '&lt;') + '</span>'; }).join('');
   }
 
   var t; global.addEventListener('resize', function () {

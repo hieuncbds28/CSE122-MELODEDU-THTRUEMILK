@@ -81,7 +81,11 @@
   };
   App.badge = (status, labelOverride) => { const [t, c] = STATUS[status] || [status, '']; return `<span class="badge ${c ? 'badge-' + c : ''}">${esc(labelOverride || t)}</span>`; };
   App.initials = name => String(name || '?').trim().split(/\s+/).slice(-2).map(w => w[0]).join('').toUpperCase();
-  App.avatar = (u, cls) => `<span class="avatar ${cls || ''}" style="background:${esc((u && u.avatarColor) || '#6d4aff')}" aria-hidden="true">${esc(App.initials(u && u.name))}</span>`;
+  const avatarColors = ['#6d4aff', '#ff8a3d', '#0ea5a4', '#e11d74', '#2563eb', '#16a34a', '#9333ea', '#d97706'];
+  App.avatar = (u, cls) => {
+    const color = Math.max(0, avatarColors.indexOf(u?.avatarColor));
+    return `<span class="avatar avatar-tone-${color} ${cls || ''}" aria-hidden="true">${esc(App.initials(u && u.name))}</span>`;
+  };
   App.debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms || 250); }; };
   App.avg = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
   App.round1 = n => Math.round(n * 10) / 10;
@@ -116,7 +120,7 @@
   App.toast = (msg, type) => {
     let box = $('.toasts'); if (!box) { box = el('div', 'toasts'); box.setAttribute('aria-live', 'polite'); document.body.appendChild(box); }
     const t = el('div', 'toast toast-' + (type || 'info')); t.textContent = msg; box.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 320); }, type === 'error' ? 5200 : 3200);
+    setTimeout(() => { t.classList.add('toast-out'); setTimeout(() => t.remove(), 320); }, type === 'error' ? 5200 : 3200);
   };
 
   // ---------------- Modal ----------------
@@ -130,11 +134,11 @@
     const body = $('.modal-body', bd), foot = $('.modal-foot', bd);
     if (typeof o.body === 'string') body.innerHTML = o.body; else if (o.body) body.appendChild(o.body);
     if (o.foot) { if (typeof o.foot === 'string') foot.innerHTML = o.foot; else foot.appendChild(o.foot); } else foot.remove();
-    document.body.appendChild(bd); document.body.style.overflow = 'hidden';
+    document.body.appendChild(bd); document.body.classList.add('modal-open');
     let closed = false;
     const close = () => {
       if (closed) return; closed = true; document.removeEventListener('keydown', onKey); bd.remove();
-      if (!$('.modal-backdrop')) document.body.style.overflow = ''; if (prev && prev.focus) prev.focus(); if (o.onClose) o.onClose();
+      if (!$('.modal-backdrop')) document.body.classList.remove('modal-open'); if (prev && prev.focus) prev.focus(); if (o.onClose) o.onClose();
     };
     function onKey(e) {
       if (bd !== $$('.modal-backdrop').pop()) return;
@@ -173,9 +177,9 @@
     const val = v === undefined || v === null ? (f.default !== undefined ? f.default : '') : v;
     if (f.type === 'textarea') input = `<textarea ${common} rows="${f.rows || 4}" placeholder="${esc(f.placeholder || '')}" ${f.maxLength ? 'maxlength="' + f.maxLength + '"' : ''}>${esc(val)}</textarea>`;
     else if (f.type === 'select') input = `<select ${common}>${(f.options || []).map(o => { o = typeof o === 'object' ? o : { value: o, label: o }; return `<option value="${esc(o.value)}" ${String(o.value) === String(val) ? 'selected' : ''}>${esc(o.label)}</option>`; }).join('')}</select>`;
-    else if (f.type === 'checkbox') return `<div class="field check" ${f.full ? 'style="grid-column:1/-1"' : ''}><input type="checkbox" ${common} ${val ? 'checked' : ''}><label for="${id}">${esc(f.label)}</label><span class="field-error" id="e_${f.name}" role="alert"></span></div>`;
+    else if (f.type === 'checkbox') return `<div class="field check${f.full ? ' field-wide' : ''}"><input type="checkbox" ${common} ${val ? 'checked' : ''}><label for="${id}">${esc(f.label)}</label><span class="field-error" id="e_${f.name}" role="alert"></span></div>`;
     else input = `<input ${common} type="${f.type || 'text'}" value="${esc(val)}" placeholder="${esc(f.placeholder || '')}" ${f.min !== undefined ? 'min="' + f.min + '"' : ''} ${f.max !== undefined ? 'max="' + f.max + '"' : ''} ${f.step ? 'step="' + f.step + '"' : ''} ${f.autocomplete ? 'autocomplete="' + f.autocomplete + '"' : ''} ${f.maxLength ? 'maxlength="' + f.maxLength + '"' : ''}>`;
-    return `<div class="field" ${(f.full || f.type === 'textarea') ? 'style="grid-column:1/-1"' : ''}><label for="${id}">${esc(f.label)}${req}</label>${input}${f.help ? `<span class="field-help" id="h_${f.name}">${esc(f.help)}</span>` : ''}<span class="field-error" id="e_${f.name}" role="alert"></span></div>`;
+    return `<div class="field${(f.full || f.type === 'textarea') ? ' field-wide' : ''}"><label for="${id}">${esc(f.label)}${req}</label>${input}${f.help ? `<span class="field-help" id="h_${f.name}">${esc(f.help)}</span>` : ''}<span class="field-error" id="e_${f.name}" role="alert"></span></div>`;
   }
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -255,7 +259,7 @@
     if (kind === 'loading') {
       const n = o.count || 3;
       target.innerHTML = (o.layout === 'rows'
-        ? `<div class="stack">${Array.from({ length: n + 2 }, () => '<div class="skeleton" style="height:44px"></div>').join('')}</div>`
+        ? `<div class="stack">${Array.from({ length: n + 2 }, () => '<div class="skeleton skeleton-row"></div>').join('')}</div>`
         : `<div class="grid grid-cards">${Array.from({ length: n }, () => '<div class="skeleton skeleton-card"></div>').join('')}</div>`) + '<span class="sr-only" role="status">Đang tải dữ liệu…</span>';
       target.setAttribute('aria-busy', 'true'); return;
     }
@@ -265,7 +269,7 @@
       const b = $('[data-state-act]', target); if (b && o.onAction) b.addEventListener('click', o.onAction); return;
     }
     if (kind === 'error') {
-      target.innerHTML = `<div class="state state-error" role="alert"><div class="state-icon" aria-hidden="true">⚠️</div><h3>Không tải được dữ liệu</h3><p>${esc(o.message || 'Đã xảy ra lỗi không xác định.')}</p><div class="row" style="justify-content:center"><button class="btn btn-primary" type="button" data-retry>↻ Thử lại</button><a class="btn" href="${href('settings.html')}">Kiểm tra cài đặt</a></div></div>`;
+      target.innerHTML = `<div class="state state-error" role="alert"><div class="state-icon" aria-hidden="true">⚠️</div><h3>Không tải được dữ liệu</h3><p>${esc(o.message || 'Đã xảy ra lỗi không xác định.')}</p><div class="row justify-center"><button class="btn btn-primary" type="button" data-retry>↻ Thử lại</button><a class="btn" href="${href('settings.html')}">Kiểm tra cài đặt</a></div></div>`;
       const b = $('[data-retry]', target); if (b && o.onRetry) b.addEventListener('click', o.onRetry);
     }
   };

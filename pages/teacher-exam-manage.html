@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý đề luyện nghe – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="teacher" data-title="Quản lý đề luyện nghe">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>Quản lý đề luyện nghe</h1>
+        <p>Tạo đề luyện nghe, quản lý trạng thái và sinh câu hỏi theo quy tắc (AI-2) từ nốt nhập vào.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="addBtn">+ Tạo đề mới</button>
+      </div>
+    </header>
+
+    <section class="card mb" aria-labelledby="hAi2">
+      <div class="card-head">
+        <h2 id="hAi2">⚡ Sinh câu hỏi tự động từ nốt nhạc (AI-2 theo quy tắc)</h2>
+        <span class="badge badge-info">Chạy cục bộ theo quy tắc</span>
+      </div>
+      <p class="small muted">Nhập chuỗi nốt (ví dụ <code>C4 E4 G4 A4 D4</code> hoặc cặp quãng <code>C4-G4 D4-A4</code>) để tự động sinh câu hỏi, đáp án và lời giải thích nhạc lý.</p>
+      <form id="aiForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="aiNotes">Chuỗi nốt đầu vào <span class="req" aria-hidden="true">*</span></label>
+            <input id="aiNotes" name="notes" type="text" value="C4 E4 G4 A4 D4" required aria-required="true" aria-describedby="e_notes h_notes" placeholder="Ví dụ: C4 E4 G4 A4 D4">
+            <span class="field-help" id="h_notes">Từ 2 đến 8 nốt hợp lệ (cách nhau bằng dấu cách) hoặc cặp quãng dạng C4-G4.</span>
+            <span class="field-error" id="e_notes" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="aiKind">Dạng câu hỏi</label>
+            <select id="aiKind" name="kind" aria-describedby="e_kind">
+              <option value="pitch">Nốt đơn (Cao độ)</option>
+              <option value="interval">Quãng (2 nốt)</option>
+              <option value="melody">Giai điệu đi lên / xuống</option>
+              <option value="rhythm">Trường độ (Nhịp 4/4)</option>
+            </select>
+            <span class="field-error" id="e_kind" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="aiBpm">Nhịp độ (BPM)</label>
+            <input id="aiBpm" name="bpm" type="number" min="40" max="200" value="80" required aria-required="true" aria-describedby="e_bpm">
+            <span class="field-error" id="e_bpm" role="alert"></span>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit" id="aiGenBtn">⚡ Sinh câu hỏi</button>
+          <button class="btn" type="button" id="aiPlayBtn">▶ Nghe chuỗi nốt</button>
+          <button class="btn btn-accent" type="button" id="aiSaveExamBtn" disabled>💾 Lưu thành đề mới</button>
+        </div>
+      </form>
+      <div class="mt" id="aiResult" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="hExams">
+      <div class="card-head">
+        <h2 id="hExams">Danh sách đề luyện nghe</h2>
+      </div>
+      <div class="toolbar" role="search" aria-label="Tìm kiếm và lọc đề luyện nghe">
+        <div class="search grow">
+          <label class="sr-only" for="q">Tìm đề luyện nghe</label>
+          <input id="q" type="search" placeholder="Tìm tên đề, mô tả…">
+        </div>
+        <label class="sr-only" for="kindFilter">Dạng câu hỏi</label>
+        <select id="kindFilter">
+          <option value="">Mọi dạng câu</option>
+        </select>
+        <label class="sr-only" for="level">Cấp độ</label>
+        <select id="level">
+          <option value="">Mọi cấp độ</option>
+        </select>
+        <label class="sr-only" for="status">Trạng thái</label>
+        <select id="status">
+          <option value="">Mọi trạng thái</option>
+        </select>
+      </div>
+      <p class="muted small" id="resultInfo" aria-live="polite"></p>
+      <div id="list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher-exams.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

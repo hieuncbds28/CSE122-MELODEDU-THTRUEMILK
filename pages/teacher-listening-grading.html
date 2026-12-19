@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chấm bài nghe – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="teacher" data-title="Chấm bài nghe">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>Chấm bài luyện nghe</h1>
+        <p>Duyệt bài nộp của học sinh, điều chỉnh điểm, nhận xét cao độ/nhịp hoặc từ chối bài.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="hGStats">
+      <h2 id="hGStats" class="sr-only">Thống kê bài nộp</h2>
+      <div class="stats mb" id="gStats" aria-live="polite"></div>
+    </section>
+
+    <div class="toolbar" role="search" aria-label="Tìm kiếm và lọc bài nộp">
+      <div class="search grow">
+        <label class="sr-only" for="q">Tìm học sinh hoặc đề</label>
+        <input id="q" type="search" placeholder="Tìm tên học sinh, tên đề…">
+      </div>
+      <label class="sr-only" for="classFilter">Lớp</label>
+      <select id="classFilter">
+        <option value="">Mọi lớp</option>
+      </select>
+      <label class="sr-only" for="examFilter">Đề luyện nghe</label>
+      <select id="examFilter">
+        <option value="">Mọi đề nghe</option>
+      </select>
+      <label class="sr-only" for="status">Trạng thái</label>
+      <select id="status">
+        <option value="">Mọi trạng thái</option>
+      </select>
+    </div>
+
+    <p class="muted small" id="resultInfo" aria-live="polite"></p>
+    <div id="list" aria-live="polite"></div>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher-grading.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

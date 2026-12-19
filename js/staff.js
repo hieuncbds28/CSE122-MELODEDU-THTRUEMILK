@@ -87,7 +87,7 @@
       cur0.push(it); items.push(it); x += wi + (bar ? 10 : 0);
     });
     var H = systems.length * sysH + 6;
-    if (canvas._h !== H) { canvas.style.height = H + 'px'; canvas._h = H; }
+    // Chiều cao CSS tự điều chỉnh theo tỉ lệ bitmap của khuông nhạc.
     var dpr = global.devicePixelRatio || 1;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     var ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);

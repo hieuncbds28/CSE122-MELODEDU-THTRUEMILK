@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luyện nghe &amp; nhịp – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student" data-title="Luyện nghe & nhịp">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>Luyện nghe &amp; gõ nhịp</h1>
+        <p>Làm bài nghe cao độ có phản hồi, luyện nhịp với metronome và hát thử qua micro.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-label="Chế độ luyện nghe và nhịp">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" id="tab-exam" data-tab="exam" aria-controls="panel-exam" aria-selected="true">🎧 Bài nghe</button>
+        <button class="tab" role="tab" id="tab-rhythm" data-tab="rhythm" aria-controls="panel-rhythm" aria-selected="false">🥁 Luyện nhịp</button>
+        <button class="tab" role="tab" id="tab-sing" data-tab="sing" aria-controls="panel-sing" aria-selected="false">🎤 Hát thử</button>
+      </div>
+
+      <div id="panel-exam" class="tabpanel" role="tabpanel" aria-labelledby="tab-exam">
+        <div class="toolbar" role="search" aria-label="Tìm và chọn đề luyện nghe">
+          <div class="search grow">
+            <label class="sr-only" for="qExam">Tìm đề luyện nghe</label>
+            <input id="qExam" type="search" placeholder="Tìm đề luyện nghe…">
+          </div>
+          <label class="sr-only" for="examLevel">Cấp độ</label>
+          <select id="examLevel">
+            <option value="">Mọi cấp độ</option>
+          </select>
+          <label class="sr-only" for="examSel">Chọn nhanh đề nghe</label>
+          <select id="examSel">
+            <option value="">Chọn đề…</option>
+          </select>
+          <button class="btn btn-primary" type="button" id="startExamBtn">▶ Bắt đầu / Làm lại</button>
+        </div>
+
+        <div id="examArea" aria-live="polite"></div>
+
+        <section class="mt" id="mySubsSection" aria-labelledby="hMySubs">
+          <div class="card-head">
+            <h2 id="hMySubs">Bài đã nộp của tôi</h2>
+          </div>
+          <div id="mySubs" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div id="panel-rhythm" class="tabpanel t-rhythm-panel" role="tabpanel" aria-labelledby="tab-rhythm" hidden>
+        <p class="muted">Bật metronome và gõ nhịp theo phách đều đặn bằng nút <strong>Gõ nhịp</strong> hoặc phím <kbd>Space</kbd>.</p>
+        <div class="toolbar">
+          <label for="bpm" class="small">Nhịp độ <strong id="bpmVal">80</strong> BPM</label>
+          <input type="range" id="bpm" class="w-160" min="40" max="160" value="80">
+          <label class="sr-only" for="meterSel">Loại nhịp</label>
+          <select id="meterSel">
+            <option value="2">Nhịp 2/4</option>
+            <option value="3">Nhịp 3/4</option>
+            <option value="4" selected>Nhịp 4/4</option>
+          </select>
+          <button class="btn btn-primary" type="button" id="metroStart">▶ Bắt đầu nhịp</button>
+          <button class="btn" type="button" id="metroStop" disabled>⏹ Dừng</button>
+          <button class="btn" type="button" id="tapReset">↺ Xóa lần gõ</button>
+        </div>
+
+        <div class="beat-dots" id="beatDots" aria-hidden="true"></div>
+        <button class="tap-pad" type="button" id="tapPad">🥁 GÕ NHỊP (hoặc nhấn phím Space)</button>
+        <div class="tap-timeline" id="tapTimeline" aria-hidden="true"></div>
+        <div id="tapFeedback" class="alert alert-info" role="status">Bấm “Bắt đầu nhịp” rồi gõ theo tiếng click để đo độ chính xác.</div>
+      </div>
+
+      <div id="panel-sing" class="tabpanel" role="tabpanel" aria-labelledby="tab-sing" hidden>
+        <p class="muted">Chọn nốt mục tiêu, nghe nốt chuẩn rồi hát vào micro. Hệ thống (dựa trên quy tắc, không gửi dữ liệu ra ngoài) đo độ lệch cao độ theo cent.</p>
+        <div class="toolbar">
+          <label class="sr-only" for="targetSel">Nốt mục tiêu</label>
+          <select id="targetSel"></select>
+          <button class="btn" type="button" id="tPlay">🔊 Nghe nốt chuẩn</button>
+          <button class="btn btn-primary" type="button" id="tStart">🎤 Bắt đầu hát</button>
+          <button class="btn" type="button" id="tStop" disabled>⏹ Dừng</button>
+        </div>
+        <div class="card bg-surface-2">
+          <div class="note-readout">
+            <span class="big" id="pNote">—</span>
+            <span class="sub" id="pInfo">Chưa nghe thấy gì</span>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <span class="needle" id="needle"></span>
+          </div>
+          <div id="pMsg" class="alert alert-info" role="status">Bấm “Bắt đầu hát” và cho phép trình duyệt dùng micro.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student-listening.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>

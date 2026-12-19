@@ -1,4 +1,4 @@
-# Kiểm thử xác thực MelodEdu
+# Kiểm thử giao diện SV3 của MelodEdu
 
 Chạy từ thư mục gốc của repo trong PowerShell với Node.js và Google Chrome đã cài đặt.
 
@@ -6,10 +6,16 @@ Chạy từ thư mục gốc của repo trong PowerShell với Node.js và Googl
 npm.cmd install --prefix "$env:TEMP/melodedu-auth-tests" playwright-core --no-audit --no-fund
 $env:NODE_PATH="$env:TEMP/melodedu-auth-tests/node_modules"
 node tests/auth.cjs
+node tests/admin.cjs
+node tests/public.cjs
 ```
 
 Chrome dùng phiên tạm và đọc các tệp trực tiếp từ repo qua Playwright. Không cần Five Server. Tài khoản thử nghiệm chỉ tồn tại trong phiên này.
 
-Bộ kiểm thử kiểm tra tràn ngang ở 360, 390, 768 và 1366 px, sau đó chạy luồng xác thực ở 390 px. Kết quả đạt khi cả ba nhóm in PASS và tiến trình trả mã 0.
+Bộ kiểm thử kiểm tra tràn ngang ở 360, 390, 768 và 1366 px cho sáu trang xác thực và tài khoản, sau đó chạy các thao tác ở 390 px. Kết quả đạt khi cả bốn nhóm in PASS và tiến trình trả mã 0.
+
+Phần tài khoản kiểm tra tên sau khi tải lại, đổi mật khẩu với mật khẩu cũ sai và đúng, lưu chủ đề và nhạc cụ, khôi phục cài đặt, hộp thư trống, lỗi tải và trạng thái đã đọc sau khi tải lại. Kiểm tra âm thanh thực tế bằng nút Nghe thử trên thiết bị có loa.
 
 Khi chưa có dashboard học sinh, trang đăng nhập hiển thị thông báo thành công thay cho chuyển trang. Bộ kiểm thử không kiểm tra nội dung dashboard hay dịch vụ gửi email thật.
+
+Bộ public.cjs kiểm tra trang chủ, đàn piano, liên kết về trang chủ từ 403 và 404, chuyển giao diện tối và tải chậm trên dashboard. Chạy lại sẽ ghi đè ba ảnh sv3-*.png trong docs/screenshots. Bộ admin.cjs kiểm tra quyền truy cập, quản trị, dữ liệu trống và lỗi trên dữ liệu mô phỏng.
