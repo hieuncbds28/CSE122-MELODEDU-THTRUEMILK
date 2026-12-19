@@ -1,7 +1,7 @@
 # MelodEdu – Hệ thống hỗ trợ giảng dạy & học tập môn Âm nhạc
 Bài tập lớn CSE122 – Phát triển ứng dụng Web cơ bản · Frontend thuần HTML/CSS/JavaScript, dữ liệu qua mock API.
 
-## 1. Chạy sản phẩm (không cần cài gì)
+## 1. Chạy sản phẩm
 Mở `index.html` bằng Chrome/Edge/Firefox (nhấp đúp). Âm thanh cần một lần bấm chuột trước khi phát (quy định của trình duyệt).
 Nếu muốn dùng JSON Server thật: `npx json-server db.json --port 3000` → vào **Cài đặt → Nguồn dữ liệu → JSON Server**.
 Sửa `db.json` xong chạy `node tools/build-seed.js` rồi **Cài đặt → Đặt lại dữ liệu mẫu**.
