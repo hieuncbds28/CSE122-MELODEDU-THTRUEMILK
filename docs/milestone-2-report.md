@@ -11,6 +11,7 @@
 
 ## Link minh chứng
 - PR SV1 → dev: https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/2
+- PR SV2 → dev: https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/5
 - Nhánh dev (sau khi merge PR): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/tree/dev
 - Figma: https://www.figma.com/design/maD7HqaLSugzCYIYj6i8V1/MelodEdu-%E2%80%93-CSE122-Mockup?node-id=0-1&t=KYKT2zWuMdNkLs4s-1
 
