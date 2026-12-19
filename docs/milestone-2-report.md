@@ -11,6 +11,7 @@
 
 ## Link minh chứng
 - PR SV1 → dev: https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/2
+- PR SV2 → dev: https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/5
 - Nhánh dev (sau khi merge PR): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/tree/dev
 - Figma: https://www.figma.com/design/maD7HqaLSugzCYIYj6i8V1/MelodEdu-%E2%80%93-CSE122-Mockup?node-id=0-1&t=KYKT2zWuMdNkLs4s-1
 
@@ -24,3 +25,21 @@
 2. SV2 tạo nhánh `feature/sv2-teacher-pages` từ `dev` (sau merge) với các trang Giáo viên + luyện nghe, mở PR vào dev.
 3. Dán link nhánh/PR vào từng thẻ công việc LMS, chuyển Todo → Doing → Review → Done.
 4. Dán đoạn báo cáo ở trên + link dev, bấm Nộp trước 23:59 20/12/2026.
+
+## Phần cập nhật của SV2 (Vũ Đức Mạnh – MSV: 2551261052)
+- **Nhánh làm việc:** `feature/sv2-teacher-pages` (tạo từ `dev`, tuân thủ Conventional Commits `feat(pages):`, `style(css):`, `test(sv2):`, `docs(report):`).
+- **Màn hình đã hoàn thiện (7/7 trang SV2 theo `screen-list.md`):**
+  1. `pages/teacher-dashboard.html` + `js/modules/teacher-dashboard.js`
+  2. `pages/teacher-theory-manage.html` + `js/modules/teacher-theory.js`
+  3. `pages/teacher-song-manage.html` + `js/modules/teacher-songs.js`
+  4. `pages/teacher-exam-manage.html` + `js/modules/teacher-exams.js` (kèm AI-2 sinh câu hỏi theo quy tắc)
+  5. `pages/teacher-listening-grading.html` + `js/modules/teacher-grading.js` (đủ trạng thái `pending`/`graded`/`rejected`/`canceled`, chỉnh điểm, nhận xét, từ chối)
+  6. `pages/teacher-class-analysis.html` + `js/modules/teacher-analysis.js` (biểu đồ Canvas + xuất CSV)
+  7. `pages/student-listening-test.html` + `js/modules/student-listening.js` (3 tab chuẩn a11y: Bài nghe, Luyện nhịp, Hát thử AI-1)
+- **Kết quả kiểm thử phần SV2:**
+  - `grep -rn 'style="' pages/ index.html` → **0** và `grep -rn '<style' pages/ index.html` → **0** (không còn CSS inline hay thẻ `<style>` nội tuyến).
+  - Đường dẫn tương đối trên 7 trang SV2: **80/80 hợp lệ, 0 lỗi 404**.
+  - Kiểm thử trực tiếp 7/7 trang trên trình duyệt Chromium (Desktop `1280×800`, Mobile `390×844`, Dark Mode, skeleton, `?simulate=empty`, `?simulate=error` + nút Thử lại, điều hướng chéo SV1/SV2 và chặn quyền vai trò sang `403.html`) với tài khoản demo Giáo viên (`ha.teacher@melodedu.vn`) và Học sinh (`han.student@melodedu.vn`): **7/7 trang đạt, 0 lỗi Console JS, 0 lỗi 404, 0 tràn ngang**, bảng `table.responsive` tự chuyển dạng thẻ trên mobile.
+  - **Ghi chú Playwright CLI & Firefox:** Môi trường máy cá nhân SV2 chưa cài sẵn Node.js / Python Playwright và Mozilla Firefox (và repo trên `dev` hiện mới có `tests/auth.cjs` của SV3, chưa có `tools/e2e-test.py`), nên Playwright CLI và Firefox chờ chạy tổng hợp trên `dev` sau khi merge PR.
+- **Ảnh chụp minh chứng SV2 (`docs/screenshots/sv2-*.png`):** 14 ảnh Desktop `1280px`, Mobile `390px` và Dark Mode.
+

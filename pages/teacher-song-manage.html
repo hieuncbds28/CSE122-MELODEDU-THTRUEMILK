@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quản lý bài hát – MelodEdu</title>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="teacher" data-title="Quản lý bài hát">
+  <main id="main">
+    <header class="page-head">
+      <div>
+        <h1>Quản lý bài hát</h1>
+        <p>Thêm, chỉnh sửa bài hát, bản nhạc và chọn công khai cho khách nghe thử.</p>
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" type="button" id="addBtn">+ Thêm bài hát</button>
+      </div>
+    </header>
+
+    <div class="toolbar" role="search" aria-label="Tìm kiếm và lọc bài hát">
+      <div class="search grow">
+        <label class="sr-only" for="q">Tìm bài hát</label>
+        <input id="q" type="search" placeholder="Tìm bài hát, tác giả…">
+      </div>
+      <label class="sr-only" for="genre">Thể loại</label>
+      <select id="genre">
+        <option value="">Mọi thể loại</option>
+      </select>
+      <label class="sr-only" for="level">Độ khó</label>
+      <select id="level">
+        <option value="">Mọi độ khó</option>
+      </select>
+      <label class="sr-only" for="status">Trạng thái</label>
+      <select id="status">
+        <option value="">Mọi trạng thái</option>
+      </select>
+    </div>
+
+    <section aria-labelledby="hSongList">
+      <h2 id="hSongList" class="sr-only">Danh sách bài hát trong thư viện</h2>
+      <p class="muted small" id="resultInfo" aria-live="polite"></p>
+      <div id="list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="../js/seed.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/audio.js"></script>
+  <script src="../js/staff.js"></script>
+  <script src="../js/piano.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher-songs.js"></script>
+  <script>
+    /* Cảnh báo khi mở riêng lẻ một tệp HTML mà thiếu thư mục css/ js/ */
+    window.addEventListener('load', function () {
+      if (window.App) return;
+      var d = document.createElement('div');
+      d.setAttribute('role', 'alert');
+      d.classList.add('app-load-error');
+      d.innerHTML = '<strong>Không tải được giao diện.</strong> Bạn đang mở riêng một tệp HTML. Hãy <b>giải nén toàn bộ</b> melodedu.zip ra một thư mục rồi mở <code>index.html</code> trong thư mục đó (đừng mở trực tiếp từ bên trong tệp zip, và đừng chép riêng tệp .html ra ngoài).';
+      document.body.insertBefore(d, document.body.firstChild);
+    });
+  </script>
+</body>
+</html>
