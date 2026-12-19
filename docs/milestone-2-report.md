@@ -13,11 +13,12 @@
 - PR SV1 → dev (đã merge): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/2
 - PR SV3 → dev (đã merge): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/4
 - PR SV2 → dev (đã merge): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/5
+- PR SV1 bộ kiểm thử trang → dev (đã merge): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/7
 - Nhánh dev (đã tích hợp đủ 3 thành viên): https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/tree/dev
 - Figma: https://www.figma.com/design/maD7HqaLSugzCYIYj6i8V1/MelodEdu-%E2%80%93-CSE122-Mockup?node-id=0-1&t=KYKT2zWuMdNkLs4s-1
 
 ## Nội dung dán vào ô "Báo cáo tiến độ & kết quả đã làm"
-Đã hoàn thiện 25/25 trang HTML chuẩn ngữ nghĩa (Khách, Học sinh, Giáo viên, Quản trị, xác thực, trang lỗi) dùng chung css/style.css (design system tokens + component) và css/responsive.css (3 breakpoint 1100/900/640px, bảng tự chuyển thành thẻ trên mobile, chế độ sáng/tối); không còn CSS inline tĩnh. Bốn trạng thái Rỗng/Đang tải/Thành công/Lỗi xử lý tập trung trong js/main.js (skeleton khi tải, empty, error + nút Thử lại, hỗ trợ ?simulate=empty/error). Quy trình Git chuẩn: làm việc trên nhánh feature/... theo từng thành viên (SV1: trang Khách + Học sinh; SV3: core + xác thực + shared UI), commit theo Conventional Commits (feat:/style:/test:/docs:), mở Pull Request vào dev. Đã chạy tự động 95/95 kiểm tra luồng nghiệp vụ bằng Playwright, kèm 14 ảnh chụp desktop/mobile/chế độ tối trong docs/screenshots. Đang làm: kiểm thử thêm Firefox/Safari và thiết bị thật. Khó khăn: chưa kiểm thử âm thanh và micro trên thiết bị thật.
+Đã hoàn thiện 25/25 trang HTML chuẩn ngữ nghĩa (Khách, Học sinh, Giáo viên, Quản trị, xác thực, trang lỗi) dùng chung css/style.css (design system tokens + component) và css/responsive.css (3 breakpoint 1100/900/640px, bảng tự chuyển thành thẻ trên mobile, chế độ sáng/tối); không còn CSS inline tĩnh. Bốn trạng thái Rỗng/Đang tải/Thành công/Lỗi xử lý tập trung trong js/main.js (skeleton khi tải, empty, error + nút Thử lại, hỗ trợ ?simulate=empty/error). Quy trình Git chuẩn: làm việc trên nhánh feature/... theo từng thành viên (SV1: trang Khách + Học sinh; SV3: core + xác thực + shared UI), commit theo Conventional Commits (feat:/style:/test:/docs:), mở Pull Request vào dev. Đã chạy tự động 95/95 kiểm tra luồng nghiệp vụ bằng Playwright, kèm 14 ảnh chụp desktop/mobile/chế độ tối trong docs/screenshots; riêng 6 trang SV1 có thêm bộ kiểm thử tests/sv1-pages.cjs (PR #7, 5/5 nhóm PASS trên Chrome). Đang làm: kiểm thử thêm Firefox/Safari và thiết bị thật. Khó khăn: chưa kiểm thử âm thanh và micro trên thiết bị thật.
 
 **Tiến độ (%): 90** (trừ 10% cho thử nghiệm đa trình duyệt + video demo).
 
@@ -37,6 +38,7 @@
   6. `pages/student-song-library.html` + `js/modules/student-library.js` – Thư viện bài hát Học sinh
   7. Bổ sung lớp tiện ích CSS phạm vi SV1 vào cuối `css/style.css` (không sửa code SV2/SV3)
 - **Bằng chứng:** PR #2 (đã merge vào `dev`), ảnh chụp trong `docs/screenshots/`.
+- **Bộ kiểm thử riêng của SV1:** `tests/sv1-pages.cjs` (Playwright, merge qua PR #7) — 5/5 nhóm PASS trên Chrome: trang Khách công khai, chặn quyền trang Học sinh về `login.html?next=...`, không CSS inline tĩnh, không tràn ngang 1280/390/320px, deep-link `?tab=cards`/`?tab=mine`, trạng thái Lỗi/Rỗng qua `?simulate=`.
 
 ## Phần cập nhật của SV2 (Vũ Đức Mạnh – MSV: 2551261052)
 - **Nhánh làm việc:** `feature/sv2-teacher-pages` (tạo từ `dev`, tuân thủ Conventional Commits `feat(pages):`, `style(css):`, `test(sv2):`, `docs(report):`).
