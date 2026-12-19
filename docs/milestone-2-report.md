@@ -24,3 +24,21 @@
 2. SV2 tạo nhánh `feature/sv2-teacher-pages` từ `dev` (sau merge) với các trang Giáo viên + luyện nghe, mở PR vào dev.
 3. Dán link nhánh/PR vào từng thẻ công việc LMS, chuyển Todo → Doing → Review → Done.
 4. Dán đoạn báo cáo ở trên + link dev, bấm Nộp trước 23:59 20/12/2026.
+
+## Phần cập nhật của SV2 (Vũ Đức Mạnh – MSV: 2551261052)
+- **Nhánh làm việc:** `feature/sv2-teacher-pages` (tạo từ `dev`, tuân thủ Conventional Commits `feat(pages):`, `style(css):`, `test(sv2):`, `docs(report):`).
+- **Màn hình đã hoàn thiện (7/7 trang SV2 theo `screen-list.md`):**
+  1. `pages/teacher-dashboard.html` + `js/modules/teacher-dashboard.js`
+  2. `pages/teacher-theory-manage.html` + `js/modules/teacher-theory.js`
+  3. `pages/teacher-song-manage.html` + `js/modules/teacher-songs.js`
+  4. `pages/teacher-exam-manage.html` + `js/modules/teacher-exams.js` (kèm AI-2 sinh câu hỏi theo quy tắc)
+  5. `pages/teacher-listening-grading.html` + `js/modules/teacher-grading.js` (đủ trạng thái `pending`/`graded`/`rejected`/`canceled`, chỉnh điểm, nhận xét, từ chối)
+  6. `pages/teacher-class-analysis.html` + `js/modules/teacher-analysis.js` (biểu đồ Canvas + xuất CSV)
+  7. `pages/student-listening-test.html` + `js/modules/student-listening.js` (3 tab chuẩn a11y: Bài nghe, Luyện nhịp, Hát thử AI-1)
+- **Kết quả kiểm thử phần SV2:**
+  - `grep -rn 'style="' pages/ index.html` → **0** (không còn CSS inline tĩnh).
+  - Đường dẫn tương đối trên 7 trang SV2: **80/80 hợp lệ, 0 lỗi 404**.
+  - Kiểm thử trình duyệt Chromium (Desktop `1280×800`, Mobile `390×844`, Dark Mode, `?simulate=empty`, `?simulate=error` + nút Thử lại) với tài khoản demo Giáo viên (`ha.teacher@melodedu.vn`) và Học sinh (`han.student@melodedu.vn`): **7/7 trang đạt, 0 lỗi Console JS, 0 tràn ngang**, bảng `table.responsive` tự chuyển dạng thẻ trên mobile.
+  - **Ghi chú Playwright CLI & Firefox:** Môi trường máy cá nhân SV2 chưa cài sẵn Node.js / Python Playwright và Mozilla Firefox (và repo hiện chỉ có `tests/auth.cjs` của SV3, chưa có `tools/e2e-test.py`), nên đã kiểm thử trực quan toàn bộ 7 trang trên Chromium; kiểm thử tự động đa trình duyệt Firefox/Safari sẽ phối hợp hoàn thiện cùng SV3 ở bước tích hợp trên `dev`.
+- **Ảnh chụp minh chứng SV2 (`docs/screenshots/sv2-*.png`):** 14 ảnh Desktop `1280px`, Mobile `390px` và Dark Mode.
+
