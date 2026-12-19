@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thông báo - MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body data-layout="app" data-roles="student,teacher,admin" data-title="Thông báo">
+    <main id="main">
+        <div class="page-head"><h1>Thông báo</h1></div>
+        <section class="card" aria-labelledby="inboxTitle">
+            <h2 id="inboxTitle">Hộp thư của tôi</h2>
+            <div class="row mb">
+                <label for="filter">Hiển thị</label>
+                <select id="filter" disabled>
+                    <option value="all">Tất cả thông báo</option>
+                    <option value="unread">Chưa đọc</option>
+                    <option value="read">Đã đọc</option>
+                </select>
+                <button class="btn btn-primary" id="markAll" type="button" disabled>Đánh dấu tất cả đã đọc</button>
+            </div>
+            <p class="muted small" id="summary" role="status">Đang tải thông báo…</p>
+            <div class="hidden alert alert-error" id="noticeError" role="alert">
+                <span id="errorText"></span>
+                <button class="btn btn-sm" type="button" id="retry">Thử lại</button>
+            </div>
+            <div class="stack" id="list"></div>
+            <template id="notice">
+                <article class="notif">
+                    <div class="grow">
+                        <h3></h3>
+                        <p class="small"></p>
+                        <span class="muted small"></span>
+                    </div>
+                    <button type="button" class="btn btn-sm">Đánh dấu đã đọc</button>
+                </article>
+            </template>
+        </section>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/modules/notifications.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cấu hình thư viện – MelodEdu</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
+  </head>
+  <body data-layout="app" data-roles="admin" data-title="Cấu hình thư viện">
+    <main id="main">
+      <div class="page-head">
+        <div>
+          <h1>Cấu hình thư viện</h1>
+          <p>Thể loại nhạc, cấp độ và học liệu dùng chung toàn hệ thống.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <label for="catalogSearch">Tìm theo tên</label>
+          <input
+            type="search"
+            class="grow"
+            id="catalogSearch"
+            placeholder="Nhập tên trong mục đang mở"
+          />
+          <label for="catalogState">Trạng thái</label>
+          <select id="catalogState">
+            <option value="">Tất cả</option>
+            <option value="active">Đang hoạt động</option>
+            <option value="inactive">Ngừng hoạt động</option>
+          </select>
+        </div>
+        <div class="tabs" role="tablist">
+          <button
+            class="tab"
+            role="tab"
+            id="tab-genres"
+            data-tab="genres"
+            aria-controls="panel-genres"
+            aria-selected="true"
+          >
+            🎨 Thể loại
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-levels"
+            data-tab="levels"
+            aria-controls="panel-levels"
+            aria-selected="false"
+          >
+            📶 Cấp độ
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-docs"
+            data-tab="docs"
+            aria-controls="panel-docs"
+            aria-selected="false"
+          >
+            📄 Tài liệu
+          </button>
+        </div>
+        <div id="panel-genres" class="tabpanel" role="tabpanel" aria-labelledby="tab-genres">
+          <div class="toolbar">
+            <span class="grow muted small"
+              >Thể loại bị vô hiệu hóa sẽ không hiện cho học sinh.</span
+            >
+            <button class="btn btn-primary" id="addGenre" disabled type="button">
+              + Thêm thể loại
+            </button>
+          </div>
+          <div id="genreList"></div>
+        </div>
+        <div id="panel-levels" class="tabpanel" role="tabpanel" aria-labelledby="tab-levels" hidden>
+          <div id="levelList"></div>
+        </div>
+        <div id="panel-docs" class="tabpanel" role="tabpanel" aria-labelledby="tab-docs" hidden>
+          <div class="toolbar">
+            <span class="grow muted small"
+              >Tài liệu thư viện: PDF, video, đường dẫn tham khảo.</span
+            >
+            <button class="btn btn-primary" id="addDoc" disabled type="button">
+              + Thêm tài liệu
+            </button>
+          </div>
+          <div id="docList"></div>
+        </div>
+      </div>
+    </main>
+    <script src="../js/seed.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/main.js"></script>
+  <script src="../js/modules/admin-catalog.js"></script>
+  </body>
+</html>
