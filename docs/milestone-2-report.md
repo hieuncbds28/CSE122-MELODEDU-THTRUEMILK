@@ -37,9 +37,9 @@
   6. `pages/teacher-class-analysis.html` + `js/modules/teacher-analysis.js` (biểu đồ Canvas + xuất CSV)
   7. `pages/student-listening-test.html` + `js/modules/student-listening.js` (3 tab chuẩn a11y: Bài nghe, Luyện nhịp, Hát thử AI-1)
 - **Kết quả kiểm thử phần SV2:**
-  - `grep -rn 'style="' pages/ index.html` → **0** (không còn CSS inline tĩnh).
+  - `grep -rn 'style="' pages/ index.html` → **0** và `grep -rn '<style' pages/ index.html` → **0** (không còn CSS inline hay thẻ `<style>` nội tuyến).
   - Đường dẫn tương đối trên 7 trang SV2: **80/80 hợp lệ, 0 lỗi 404**.
-  - Kiểm thử trình duyệt Chromium (Desktop `1280×800`, Mobile `390×844`, Dark Mode, `?simulate=empty`, `?simulate=error` + nút Thử lại) với tài khoản demo Giáo viên (`ha.teacher@melodedu.vn`) và Học sinh (`han.student@melodedu.vn`): **7/7 trang đạt, 0 lỗi Console JS, 0 tràn ngang**, bảng `table.responsive` tự chuyển dạng thẻ trên mobile.
-  - **Ghi chú Playwright CLI & Firefox:** Môi trường máy cá nhân SV2 chưa cài sẵn Node.js / Python Playwright và Mozilla Firefox (và repo hiện chỉ có `tests/auth.cjs` của SV3, chưa có `tools/e2e-test.py`), nên đã kiểm thử trực quan toàn bộ 7 trang trên Chromium; kiểm thử tự động đa trình duyệt Firefox/Safari sẽ phối hợp hoàn thiện cùng SV3 ở bước tích hợp trên `dev`.
+  - Kiểm thử trực tiếp 7/7 trang trên trình duyệt Chromium (Desktop `1280×800`, Mobile `390×844`, Dark Mode, skeleton, `?simulate=empty`, `?simulate=error` + nút Thử lại, điều hướng chéo SV1/SV2 và chặn quyền vai trò sang `403.html`) với tài khoản demo Giáo viên (`ha.teacher@melodedu.vn`) và Học sinh (`han.student@melodedu.vn`): **7/7 trang đạt, 0 lỗi Console JS, 0 lỗi 404, 0 tràn ngang**, bảng `table.responsive` tự chuyển dạng thẻ trên mobile.
+  - **Ghi chú Playwright CLI & Firefox:** Môi trường máy cá nhân SV2 chưa cài sẵn Node.js / Python Playwright và Mozilla Firefox (và repo trên `dev` hiện mới có `tests/auth.cjs` của SV3, chưa có `tools/e2e-test.py`), nên Playwright CLI và Firefox chờ chạy tổng hợp trên `dev` sau khi merge PR.
 - **Ảnh chụp minh chứng SV2 (`docs/screenshots/sv2-*.png`):** 14 ảnh Desktop `1280px`, Mobile `390px` và Dark Mode.
 
