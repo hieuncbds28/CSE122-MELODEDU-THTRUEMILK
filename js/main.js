@@ -15,7 +15,6 @@
     student: [
       { f: 'student-dashboard.html', ico: '🏠', t: 'Tổng quan' }, { sep: 'Học tập' },
       { f: 'student-note-piano.html', ico: '🎹', t: 'Bàn phím nốt nhạc' },
-      { f: 'student-theory-learning.html', ico: '📖', t: 'Học lý thuyết' },
       { f: 'student-listening-test.html', ico: '🎧', t: 'Luyện nghe & nhịp' },
       { f: 'student-song-library.html', ico: '🎼', t: 'Thư viện bài hát' }],
     teacher: [
