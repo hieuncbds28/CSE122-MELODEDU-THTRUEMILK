@@ -9,6 +9,7 @@ node tests/auth.cjs
 node tests/admin.cjs
 node tests/public.cjs
 node tests/sv1-pages.cjs
+node tests/milestone3.cjs
 ```
 
 Chrome dùng phiên tạm và đọc các tệp trực tiếp từ repo qua Playwright. Không cần Five Server. Tài khoản thử nghiệm chỉ tồn tại trong phiên này.
@@ -21,4 +22,6 @@ Khi chưa có dashboard học sinh, trang đăng nhập hiển thị thông báo
 
 Bộ public.cjs kiểm tra trang chủ, đàn piano, liên kết về trang chủ từ 403 và 404, chuyển giao diện tối và tải chậm trên dashboard. Chạy lại sẽ ghi đè ba ảnh sv3-*.png trong docs/screenshots. Bộ admin.cjs kiểm tra quyền truy cập, quản trị, dữ liệu trống và lỗi trên dữ liệu mô phỏng.
 
-Bộ sv1-pages.cjs (SV1) kiểm tra ba trang Khách công khai không cần đăng nhập, chặn quyền trang Học sinh về `login.html?next=...`, không CSS inline và không tràn ngang ở 1280/390/320 px trên cả sáu trang, liên kết sâu `?tab=cards` mở đúng tab Flashcard, nút "Xem tất cả" giữ đúng tham số `?tab=mine` để trang nghe cuộn tới mục bài đã nộp, và trạng thái Lỗi (nút Thử lại) cùng Rỗng qua `?simulate=`.
+Bộ sv1-pages.cjs (SV1) kiểm tra ba trang Khách công khai không cần đăng nhập, chặn quyền trang Học sinh về `login.html?next=...`, không CSS inline và không tràn ngang ở 1280/390/320 px trên cả sáu trang, liên kết sâu `?tab=cards` mở đúng tab Flashcard, nút "Xem tất cả" giữ đúng tham số `?tab=mine` để trang nghe cuộn tới mục bài đã nộp, trạng thái Lỗi (nút Thử lại) cùng Rỗng qua `?simulate=`, và tất cả mục điều hướng phải trỏ tới tệp HTML tồn tại.
+
+Bộ milestone3.cjs kiểm tra `db.json` khớp `js/seed.js` đủ 13 bảng; CRUD, tìm kiếm, lọc, sắp xếp và dữ liệu còn nguyên sau khi tải lại; trạng thái API Rỗng/Lỗi; hàm chuyển tần số AI-1; AI-2 sinh đúng ba câu hỏi cùng đáp án/lời giải rồi lưu thành đề nghe.

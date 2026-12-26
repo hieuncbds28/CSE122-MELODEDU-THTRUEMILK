@@ -1,0 +1,2942 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Nguyễn Quản Trị",
+      "email": "admin@melodedu.vn",
+      "password": "admin123",
+      "role": "admin",
+      "status": "active",
+      "classId": null,
+      "phone": "0901 000 001",
+      "bio": "Quản trị hệ thống MelodEdu.",
+      "avatarColor": "#ff8a3d",
+      "createdAt": "2026-08-27T02:00:00.000Z",
+      "updatedAt": "2026-08-27T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Lê Thu Hà",
+      "email": "ha.teacher@melodedu.vn",
+      "password": "gv123456",
+      "role": "teacher",
+      "status": "active",
+      "classId": null,
+      "phone": "0902 000 002",
+      "bio": "Giáo viên Âm nhạc, 8 năm kinh nghiệm dạy nhạc lý và xướng âm.",
+      "avatarColor": "#0ea5a4",
+      "createdAt": "2026-09-06T02:00:00.000Z",
+      "updatedAt": "2026-09-06T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Trần Minh Khoa",
+      "email": "khoa.teacher@melodedu.vn",
+      "password": "gv123456",
+      "role": "teacher",
+      "status": "active",
+      "classId": null,
+      "phone": "0903 000 003",
+      "bio": "Giảng viên nhạc lý, yêu thích piano.",
+      "avatarColor": "#e11d74",
+      "createdAt": "2026-09-16T02:00:00.000Z",
+      "updatedAt": "2026-09-16T02:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "name": "Phạm Gia Hân",
+      "email": "han.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 1,
+      "phone": "0912 000 004",
+      "bio": "Thích hát và chơi ukulele.",
+      "avatarColor": "#2563eb",
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "name": "Nguyễn Đức Anh",
+      "email": "anh.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 1,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#16a34a",
+      "createdAt": "2026-09-28T02:00:00.000Z",
+      "updatedAt": "2026-09-28T02:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "name": "Vũ Bảo Châu",
+      "email": "chau.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 1,
+      "phone": "",
+      "bio": "Đang luyện nghe quãng.",
+      "avatarColor": "#9333ea",
+      "createdAt": "2026-10-01T02:00:00.000Z",
+      "updatedAt": "2026-10-01T02:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "name": "Đỗ Minh Quân",
+      "email": "quan.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 2,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#d97706",
+      "createdAt": "2026-10-06T02:00:00.000Z",
+      "updatedAt": "2026-10-06T02:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "name": "Hoàng Khánh Linh",
+      "email": "linh.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 2,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#6d4aff",
+      "createdAt": "2026-10-08T02:00:00.000Z",
+      "updatedAt": "2026-10-08T02:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "name": "Lý Tuấn Kiệt",
+      "email": "kiet.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 2,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#ff8a3d",
+      "createdAt": "2026-10-11T02:00:00.000Z",
+      "updatedAt": "2026-10-11T02:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "name": "Bùi Thanh Mai",
+      "email": "mai.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "disabled",
+      "classId": 3,
+      "phone": "",
+      "bio": "Tài khoản bị vô hiệu hóa do nghỉ học.",
+      "avatarColor": "#0ea5a4",
+      "createdAt": "2026-10-16T02:00:00.000Z",
+      "updatedAt": "2026-10-16T02:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "name": "Ngô Hải Đăng",
+      "email": "dang.teacher@melodedu.vn",
+      "password": "gv123456",
+      "role": "teacher",
+      "status": "pending",
+      "classId": null,
+      "phone": "0904 000 011",
+      "bio": "Xin đăng ký làm giáo viên âm nhạc.",
+      "avatarColor": "#e11d74",
+      "createdAt": "2026-11-23T02:00:00.000Z",
+      "updatedAt": "2026-11-23T02:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "name": "Trịnh Quang Huy",
+      "email": "huy.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "archived",
+      "classId": 3,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#2563eb",
+      "createdAt": "2026-10-21T02:00:00.000Z",
+      "updatedAt": "2026-10-21T02:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "name": "Đặng Mỹ Linh",
+      "email": "mylinh.student@melodedu.vn",
+      "password": "hs123456",
+      "role": "student",
+      "status": "active",
+      "classId": 3,
+      "phone": "",
+      "bio": "",
+      "avatarColor": "#16a34a",
+      "createdAt": "2026-11-05T02:00:00.000Z",
+      "updatedAt": "2026-11-05T02:00:00.000Z"
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "Âm nhạc 6A",
+      "grade": 6,
+      "teacherId": 2,
+      "status": "active",
+      "createdAt": "2026-09-01T02:00:00.000Z",
+      "updatedAt": "2026-09-01T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Âm nhạc 7B",
+      "grade": 7,
+      "teacherId": 2,
+      "status": "active",
+      "createdAt": "2026-09-01T02:00:00.000Z",
+      "updatedAt": "2026-09-01T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Nhạc lý CĐ K12",
+      "grade": 12,
+      "teacherId": 3,
+      "status": "active",
+      "createdAt": "2026-09-11T02:00:00.000Z",
+      "updatedAt": "2026-09-11T02:00:00.000Z"
+    }
+  ],
+  "genres": [
+    {
+      "id": 1,
+      "name": "Nhạc thiếu nhi",
+      "description": "Giai điệu ngắn, dễ nhớ, phù hợp người mới bắt đầu.",
+      "color": "#ff8a3d",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Dân ca",
+      "description": "Giai điệu dân gian, thang âm ngũ cung.",
+      "color": "#16a34a",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Pop",
+      "description": "Nhạc đại chúng hiện đại, nhịp rõ ràng.",
+      "color": "#e11d74",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "name": "Cổ điển",
+      "description": "Tác phẩm kinh điển của các nhà soạn nhạc châu Âu.",
+      "color": "#6d4aff",
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "name": "Bài tập kỹ thuật",
+      "description": "Thang âm, quãng, bài luyện ngón và luyện tai.",
+      "color": "#0ea5a4",
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "name": "Nhạc jazz (thử nghiệm)",
+      "description": "Thể loại đang cân nhắc bổ sung.",
+      "color": "#9333ea",
+      "status": "disabled"
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "name": "Cơ bản",
+      "description": "Làm quen khuông nhạc, nốt đơn, trường độ cơ bản.",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "name": "Trung cấp",
+      "description": "Quãng, nhịp phức, thang âm trưởng.",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "name": "Nâng cao",
+      "description": "Hợp âm, điệu thức, nghe giai điệu dài.",
+      "status": "active"
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "title": "Cẩm nang đọc nốt khóa Sol",
+      "type": "PDF",
+      "levelId": 1,
+      "url": "#",
+      "description": "Tóm tắt vị trí nốt trên khuông 5 dòng.",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "title": "Bảng quãng thường gặp",
+      "type": "PDF",
+      "levelId": 2,
+      "url": "#",
+      "description": "Quãng 2 → 8 kèm ví dụ giai điệu.",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "title": "Video: Cảm nhận phách và nhịp",
+      "type": "Video",
+      "levelId": 1,
+      "url": "#",
+      "description": "Bài giảng 12 phút về nhịp 2/4, 3/4, 4/4.",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "title": "Bộ đề nghe cao độ nâng cao",
+      "type": "Link",
+      "levelId": 3,
+      "url": "#",
+      "description": "Tuyển tập đề nghe cho học sinh khá giỏi.",
+      "status": "disabled"
+    }
+  ],
+  "sheetNotes": [
+    {
+      "id": 1,
+      "title": "Ngôi sao lấp lánh",
+      "bpm": 100,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 2
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Niềm vui (Ode to Joy)",
+      "bpm": 108,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1.5
+        },
+        {
+          "n": "D4",
+          "d": 0.5
+        },
+        {
+          "n": "D4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Cừu non của Mary",
+      "bpm": 104,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 2
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 2
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Anh Jacques ơi",
+      "bpm": 96,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 2
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Thang âm Đô trưởng",
+      "bpm": 90,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "B4",
+          "d": 1
+        },
+        {
+          "n": "C5",
+          "d": 2
+        },
+        {
+          "n": "B4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Giai điệu ngũ cung (minh họa)",
+      "bpm": 84,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "title": "Riff pop (minh họa)",
+      "bpm": 112,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "C5",
+          "d": 1
+        },
+        {
+          "n": "D5",
+          "d": 1
+        },
+        {
+          "n": "E5",
+          "d": 1
+        },
+        {
+          "n": "D5",
+          "d": 1
+        },
+        {
+          "n": "C5",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 2
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "C5",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "title": "Bài tập nhảy quãng 3",
+      "bpm": 92,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "C4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "D4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "F4",
+          "d": 1
+        },
+        {
+          "n": "A4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 2
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "title": "Jingle Bells (điệp khúc)",
+      "bpm": 120,
+      "timeSignature": "4/4",
+      "ownerId": null,
+      "notes": [
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 2
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "E4",
+          "d": 2
+        },
+        {
+          "n": "E4",
+          "d": 1
+        },
+        {
+          "n": "G4",
+          "d": 1
+        },
+        {
+          "n": "C4",
+          "d": 1.5
+        },
+        {
+          "n": "D4",
+          "d": 0.5
+        },
+        {
+          "n": "E4",
+          "d": 4
+        }
+      ],
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    }
+  ],
+  "songs": [
+    {
+      "id": 1,
+      "title": "Ngôi sao lấp lánh",
+      "composer": "Dân ca Pháp",
+      "genreId": 1,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 100,
+      "sheetId": 1,
+      "description": "Giai điệu quen thuộc, luyện bước nhảy quãng 5 và đi liền bậc.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 214,
+      "createdAt": "2026-09-26T02:00:00.000Z",
+      "updatedAt": "2026-09-26T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Niềm vui (Ode to Joy)",
+      "composer": "L. van Beethoven",
+      "genreId": 4,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 108,
+      "sheetId": 2,
+      "description": "Chủ đề nổi tiếng của Giao hưởng số 9, đi liền bậc rất dễ chơi.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 187,
+      "createdAt": "2026-09-28T02:00:00.000Z",
+      "updatedAt": "2026-09-28T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Cừu non của Mary",
+      "composer": "Dân ca Mỹ",
+      "genreId": 1,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 104,
+      "sheetId": 3,
+      "description": "Bài luyện 3 nốt Mi – Rê – Đô và nốt Sol.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 120,
+      "createdAt": "2026-10-01T02:00:00.000Z",
+      "updatedAt": "2026-10-01T02:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Anh Jacques ơi",
+      "composer": "Dân ca Pháp",
+      "genreId": 1,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 96,
+      "sheetId": 4,
+      "description": "Giai điệu lặp, thích hợp tập hát đuổi (canon).",
+      "isPublic": false,
+      "status": "active",
+      "plays": 96,
+      "createdAt": "2026-10-04T02:00:00.000Z",
+      "updatedAt": "2026-10-04T02:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Thang âm Đô trưởng",
+      "composer": "Bài tập",
+      "genreId": 5,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 90,
+      "sheetId": 5,
+      "description": "Đi lên và xuống 8 nốt, cảm nhận cung – nửa cung.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 301,
+      "createdAt": "2026-10-06T02:00:00.000Z",
+      "updatedAt": "2026-10-06T02:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Giai điệu ngũ cung (minh họa)",
+      "composer": "Minh họa",
+      "genreId": 2,
+      "levelId": 2,
+      "key": "C",
+      "bpm": 84,
+      "sheetId": 6,
+      "description": "Ví dụ thang âm ngũ cung Đô – Rê – Mi – Sol – La thường gặp trong dân ca.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 75,
+      "createdAt": "2026-10-08T02:00:00.000Z",
+      "updatedAt": "2026-10-08T02:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "title": "Riff pop (minh họa)",
+      "composer": "Minh họa",
+      "genreId": 3,
+      "levelId": 2,
+      "key": "Am",
+      "bpm": 112,
+      "sheetId": 7,
+      "description": "Đoạn giai điệu pop ngắn trên nền La thứ.",
+      "isPublic": false,
+      "status": "active",
+      "plays": 64,
+      "createdAt": "2026-10-11T02:00:00.000Z",
+      "updatedAt": "2026-10-11T02:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "title": "Bài tập nhảy quãng 3",
+      "composer": "Bài tập",
+      "genreId": 5,
+      "levelId": 2,
+      "key": "C",
+      "bpm": 92,
+      "sheetId": 8,
+      "description": "Luyện tai và ngón với quãng 3 liên tiếp.",
+      "isPublic": false,
+      "status": "active",
+      "plays": 51,
+      "createdAt": "2026-10-16T02:00:00.000Z",
+      "updatedAt": "2026-10-16T02:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "title": "Jingle Bells (điệp khúc)",
+      "composer": "J. Pierpont",
+      "genreId": 1,
+      "levelId": 2,
+      "key": "C",
+      "bpm": 120,
+      "sheetId": 9,
+      "description": "Bài hát mùa đông, luyện nhịp có nốt móc đơn.",
+      "isPublic": true,
+      "status": "active",
+      "plays": 143,
+      "createdAt": "2026-10-26T02:00:00.000Z",
+      "updatedAt": "2026-10-26T02:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "title": "Bài thử nghiệm (đã lưu trữ)",
+      "composer": "Minh họa",
+      "genreId": 3,
+      "levelId": 1,
+      "key": "C",
+      "bpm": 84,
+      "sheetId": 6,
+      "description": "Bản ghi cũ không còn sử dụng.",
+      "isPublic": false,
+      "status": "archived",
+      "plays": 3,
+      "createdAt": "2026-08-27T02:00:00.000Z",
+      "updatedAt": "2026-08-27T02:00:00.000Z"
+    }
+  ],
+  "lessons": [
+    {
+      "id": 1,
+      "title": "Khuông nhạc và khóa Sol",
+      "topic": "note",
+      "levelId": 1,
+      "summary": "Nhận biết 5 dòng kẻ, 4 khe và vị trí các nốt Đô – Rê – Mi – Fa – Sol.",
+      "content": "Khuông nhạc gồm 5 dòng kẻ và 4 khe, đếm từ dưới lên.\nKhóa Sol uốn quanh dòng kẻ thứ hai: nốt trên dòng này là Sol (G4).\nCác nốt Mi – Sol – Si – Rê – Fa nằm trên dòng; Fa – La – Đô – Mi nằm trong khe.\nNốt càng cao trên khuông thì âm thanh càng cao.",
+      "exampleNotes": [
+        "C4",
+        "D4",
+        "E4",
+        "F4",
+        "G4"
+      ],
+      "status": "published",
+      "authorId": 2,
+      "createdAt": "2026-10-16T02:00:00.000Z",
+      "updatedAt": "2026-10-16T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Trường độ nốt nhạc",
+      "topic": "rhythm",
+      "levelId": 1,
+      "summary": "Nốt tròn, trắng, đen, móc đơn và mối quan hệ giữa chúng.",
+      "content": "Trường độ cho biết một nốt ngân dài bao lâu.\nNốt tròn = 4 phách, nốt trắng = 2 phách, nốt đen = 1 phách, nốt móc đơn = 1/2 phách.\nHai nốt trắng bằng một nốt tròn; hai nốt đen bằng một nốt trắng.\nHãy vỗ tay đều theo phách rồi đọc trường độ.",
+      "exampleNotes": [
+        "C4",
+        "C4",
+        "G4"
+      ],
+      "status": "published",
+      "authorId": 2,
+      "createdAt": "2026-10-18T02:00:00.000Z",
+      "updatedAt": "2026-10-18T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "title": "Quãng 2 và quãng 3",
+      "topic": "interval",
+      "levelId": 2,
+      "summary": "Cách đếm quãng bằng tên nốt và cảm nhận âm thanh của quãng 2, quãng 3.",
+      "content": "Quãng là khoảng cách cao độ giữa hai nốt.\nĐếm cả nốt đầu và nốt cuối: Đô → Rê là quãng 2; Đô → Mi là quãng 3.\nQuãng 2 nghe liền bậc, sát nhau; quãng 3 nghe rộng và êm hơn.\nThử nghe: Đô–Rê rồi Đô–Mi và so sánh.",
+      "exampleNotes": [
+        "C4",
+        "E4"
+      ],
+      "status": "published",
+      "authorId": 2,
+      "createdAt": "2026-10-26T02:00:00.000Z",
+      "updatedAt": "2026-10-26T02:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "title": "Quãng 5 và quãng 8",
+      "topic": "interval",
+      "levelId": 2,
+      "summary": "Quãng 5 vững chãi, quãng 8 cùng tên nốt khác độ cao.",
+      "content": "Quãng 5: Đô → Sol (Đô–Rê–Mi–Fa–Sol). Mở đầu bài Ngôi sao lấp lánh chính là quãng 5.\nQuãng 8 (quãng tám): hai nốt cùng tên nhưng cao thấp khác nhau, ví dụ Đô4 và Đô5.\nHai nốt cách nhau quãng 8 nghe \"giống nhau\" nhưng một nốt cao hơn.",
+      "exampleNotes": [
+        "C4",
+        "G4",
+        "C5"
+      ],
+      "status": "published",
+      "authorId": 3,
+      "createdAt": "2026-10-31T02:00:00.000Z",
+      "updatedAt": "2026-10-31T02:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "title": "Nhịp 2/4, 3/4, 4/4",
+      "topic": "rhythm",
+      "levelId": 2,
+      "summary": "Số chỉ nhịp, phách mạnh – phách nhẹ và cách đếm.",
+      "content": "Số chỉ nhịp gồm hai số: số trên cho biết số phách trong một ô nhịp, số dưới cho biết nốt nào bằng 1 phách (4 = nốt đen).\nNhịp 2/4: mạnh – nhẹ. Nhịp 3/4: mạnh – nhẹ – nhẹ (như điệu valse). Nhịp 4/4: mạnh – nhẹ – vừa – nhẹ.\nDùng chế độ Luyện nhịp để cảm nhận phách mạnh đầu ô nhịp.",
+      "exampleNotes": [
+        "G4",
+        "E4",
+        "C4"
+      ],
+      "status": "published",
+      "authorId": 3,
+      "createdAt": "2026-11-05T02:00:00.000Z",
+      "updatedAt": "2026-11-05T02:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "title": "Dấu thăng, giáng, bình",
+      "topic": "symbol",
+      "levelId": 3,
+      "summary": "Dấu hóa thay đổi cao độ nốt nhạc nửa cung.",
+      "content": "Dấu thăng (♯) nâng nốt lên nửa cung; dấu giáng (♭) hạ nốt xuống nửa cung; dấu bình (♮) hủy tác dụng của dấu hóa trước đó.\nTrên phím đàn, phím đen chính là các nốt có dấu hóa: Đô thăng nằm giữa Đô và Rê.\nMi–Fa và Si–Đô chỉ cách nhau nửa cung nên không có phím đen ở giữa.",
+      "exampleNotes": [
+        "C4",
+        "C#4",
+        "D4"
+      ],
+      "status": "draft",
+      "authorId": 2,
+      "createdAt": "2026-11-20T02:00:00.000Z",
+      "updatedAt": "2026-11-20T02:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "title": "Bài giảng cũ về nốt móc kép",
+      "topic": "rhythm",
+      "levelId": 3,
+      "summary": "Nội dung đã lỗi thời, lưu trữ.",
+      "content": "Bản cũ — thay thế bằng bài Trường độ nốt nhạc.",
+      "exampleNotes": [
+        "C4"
+      ],
+      "status": "archived",
+      "authorId": 2,
+      "createdAt": "2026-09-16T02:00:00.000Z",
+      "updatedAt": "2026-09-16T02:00:00.000Z"
+    }
+  ],
+  "listeningExams": [
+    {
+      "id": 1,
+      "title": "Nghe nốt đơn",
+      "description": "Nhận biết 5 nốt trong thang Đô trưởng bằng tai.",
+      "levelId": 1,
+      "durationMin": 8,
+      "status": "published",
+      "createdBy": 2,
+      "createdAt": "2026-10-11T02:00:00.000Z",
+      "updatedAt": "2026-10-11T02:00:00.000Z",
+      "questions": [
+        {
+          "id": 1,
+          "kind": "pitch",
+          "prompt": "Bạn nghe thấy nốt nào?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đô",
+            "Rê",
+            "Mi",
+            "Fa",
+            "Sol",
+            "La",
+            "Si"
+          ],
+          "answer": 0,
+          "explanation": "Đây là Đô (C4), tần số ≈ 261.6 Hz. Trên khuông nhạc khóa Sol, nốt này nằm trên dòng kẻ phụ dưới khuông."
+        },
+        {
+          "id": 2,
+          "kind": "pitch",
+          "prompt": "Bạn nghe thấy nốt nào?",
+          "play": [
+            {
+              "n": "E4",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đô",
+            "Rê",
+            "Mi",
+            "Fa",
+            "Sol",
+            "La",
+            "Si"
+          ],
+          "answer": 2,
+          "explanation": "Đây là Mi (E4), tần số ≈ 329.6 Hz. Trên khuông nhạc khóa Sol, nốt này nằm trên dòng kẻ thứ nhất."
+        },
+        {
+          "id": 3,
+          "kind": "pitch",
+          "prompt": "Bạn nghe thấy nốt nào?",
+          "play": [
+            {
+              "n": "G4",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đô",
+            "Rê",
+            "Mi",
+            "Fa",
+            "Sol",
+            "La",
+            "Si"
+          ],
+          "answer": 4,
+          "explanation": "Đây là Sol (G4), tần số ≈ 392.0 Hz. Trên khuông nhạc khóa Sol, nốt này nằm trên dòng kẻ thứ hai."
+        },
+        {
+          "id": 4,
+          "kind": "pitch",
+          "prompt": "Bạn nghe thấy nốt nào?",
+          "play": [
+            {
+              "n": "A4",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đô",
+            "Rê",
+            "Mi",
+            "Fa",
+            "Sol",
+            "La",
+            "Si"
+          ],
+          "answer": 5,
+          "explanation": "Đây là La (A4), tần số ≈ 440.0 Hz. Trên khuông nhạc khóa Sol, nốt này nằm trong khe thứ hai."
+        },
+        {
+          "id": 5,
+          "kind": "pitch",
+          "prompt": "Bạn nghe thấy nốt nào?",
+          "play": [
+            {
+              "n": "D4",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đô",
+            "Rê",
+            "Mi",
+            "Fa",
+            "Sol",
+            "La",
+            "Si"
+          ],
+          "answer": 1,
+          "explanation": "Đây là Rê (D4), tần số ≈ 293.7 Hz. Trên khuông nhạc khóa Sol, nốt này nằm ngay dưới dòng kẻ thứ nhất."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Xác định quãng 2 – 8",
+      "description": "Nghe hai nốt liên tiếp và gọi tên quãng.",
+      "levelId": 2,
+      "durationMin": 10,
+      "status": "published",
+      "createdBy": 2,
+      "createdAt": "2026-10-16T02:00:00.000Z",
+      "updatedAt": "2026-10-16T02:00:00.000Z",
+      "questions": [
+        {
+          "id": 1,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1.5
+            },
+            {
+              "n": "D4",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 2",
+            "Quãng 3",
+            "Quãng 4",
+            "Quãng 5",
+            "Quãng 8"
+          ],
+          "answer": 0,
+          "explanation": "Từ Đô đến Rê đếm cả hai đầu: Đô – Rê → 2 tên nốt nên là quãng 2."
+        },
+        {
+          "id": 2,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1.5
+            },
+            {
+              "n": "E4",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 2",
+            "Quãng 3",
+            "Quãng 4",
+            "Quãng 5",
+            "Quãng 8"
+          ],
+          "answer": 1,
+          "explanation": "Từ Đô đến Mi đếm cả hai đầu: Đô – Rê – Mi → 3 tên nốt nên là quãng 3."
+        },
+        {
+          "id": 3,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "G4",
+              "d": 1.5
+            },
+            {
+              "n": "C5",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 2",
+            "Quãng 3",
+            "Quãng 4",
+            "Quãng 5",
+            "Quãng 8"
+          ],
+          "answer": 2,
+          "explanation": "Từ Sol đến Đô đếm cả hai đầu: Sol – La – Si – Đô → 4 tên nốt nên là quãng 4."
+        },
+        {
+          "id": 4,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1.5
+            },
+            {
+              "n": "G4",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 2",
+            "Quãng 3",
+            "Quãng 4",
+            "Quãng 5",
+            "Quãng 8"
+          ],
+          "answer": 3,
+          "explanation": "Từ Đô đến Sol đếm cả hai đầu: Đô – Rê – Mi – Fa – Sol → 5 tên nốt nên là quãng 5."
+        },
+        {
+          "id": 5,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "D4",
+              "d": 1.5
+            },
+            {
+              "n": "D5",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 2",
+            "Quãng 3",
+            "Quãng 4",
+            "Quãng 5",
+            "Quãng 8"
+          ],
+          "answer": 4,
+          "explanation": "Từ Rê đến Rê đếm cả hai đầu: Rê – Mi – Fa – Sol – La – Si – Đô – Rê → 8 tên nốt nên là quãng 8."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Luyện nhịp 4/4",
+      "description": "Phân biệt trường độ và gõ lại mẫu nhịp.",
+      "levelId": 1,
+      "durationMin": 10,
+      "status": "published",
+      "createdBy": 3,
+      "createdAt": "2026-10-21T02:00:00.000Z",
+      "updatedAt": "2026-10-21T02:00:00.000Z",
+      "questions": [
+        {
+          "id": 1,
+          "kind": "rhythm",
+          "prompt": "Nghe mẫu nhịp và chọn cách đọc trường độ đúng.",
+          "play": [
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đen – Đen – Trắng",
+            "Đen – Trắng – Đen",
+            "Trắng – Đen – Đen",
+            "Đen – Đen – Đen – Đen"
+          ],
+          "answer": 0,
+          "explanation": "Hai tiếng ngắn bằng nhau rồi một tiếng dài gấp đôi: đen – đen – trắng (1 + 1 + 2 = 4 phách, đủ một ô nhịp 4/4)."
+        },
+        {
+          "id": 2,
+          "kind": "rhythm",
+          "prompt": "Nghe mẫu nhịp và chọn cách đọc trường độ đúng.",
+          "play": [
+            {
+              "n": "C5",
+              "d": 2
+            },
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 1
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Đen – Đen – Trắng",
+            "Đen – Trắng – Đen",
+            "Trắng – Đen – Đen",
+            "Đen – Đen – Đen – Đen"
+          ],
+          "answer": 2,
+          "explanation": "Tiếng đầu dài gấp đôi rồi hai tiếng ngắn: trắng – đen – đen (2 + 1 + 1 = 4 phách)."
+        },
+        {
+          "id": 3,
+          "kind": "rhythm",
+          "prompt": "Nghe mẫu nhịp và chọn cách đọc trường độ đúng.",
+          "play": [
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 2
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Móc đơn – Móc đơn – Đen – Trắng",
+            "Đen – Móc đơn – Móc đơn – Trắng",
+            "Móc đơn – Đen – Móc đơn – Trắng",
+            "Đen – Đen – Trắng"
+          ],
+          "answer": 0,
+          "explanation": "Hai tiếng rất ngắn (mỗi tiếng nửa phách) rồi đến đen (1 phách) và trắng (2 phách): tổng 4 phách."
+        },
+        {
+          "id": 4,
+          "kind": "tap",
+          "prompt": "Nghe mẫu nhịp, sau đó gõ lại đúng nhịp (nhấn nút GÕ hoặc phím Space).",
+          "pattern": [
+            1,
+            1,
+            0.5,
+            0.5,
+            1
+          ],
+          "play": [
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 1
+            }
+          ],
+          "bpm": 80,
+          "options": [],
+          "answer": null,
+          "explanation": "Mẫu gồm 5 tiếng gõ với trường độ 1 – 1 – 0.5 – 0.5 – 1 phách ở tốc độ 80 BPM. Điểm tính theo độ lệch của từng tiếng gõ so với vị trí chuẩn."
+        },
+        {
+          "id": 5,
+          "kind": "tap",
+          "prompt": "Nghe mẫu nhịp, sau đó gõ lại đúng nhịp (nhấn nút GÕ hoặc phím Space).",
+          "pattern": [
+            1,
+            0.5,
+            0.5,
+            1,
+            1
+          ],
+          "play": [
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 0.5
+            },
+            {
+              "n": "C5",
+              "d": 1
+            },
+            {
+              "n": "C5",
+              "d": 1
+            }
+          ],
+          "bpm": 72,
+          "options": [],
+          "answer": null,
+          "explanation": "Mẫu gồm 5 tiếng gõ với trường độ 1 – 0.5 – 0.5 – 1 – 1 phách ở tốc độ 72 BPM. Điểm tính theo độ lệch của từng tiếng gõ so với vị trí chuẩn."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Giai điệu đi lên hay xuống?",
+      "description": "Cảm nhận hướng đi của giai điệu ngắn.",
+      "levelId": 2,
+      "durationMin": 6,
+      "status": "published",
+      "createdBy": 3,
+      "createdAt": "2026-10-28T02:00:00.000Z",
+      "updatedAt": "2026-10-28T02:00:00.000Z",
+      "questions": [
+        {
+          "id": 1,
+          "kind": "melody",
+          "prompt": "Giai điệu ngắn này di chuyển thế nào?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1
+            },
+            {
+              "n": "D4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "F4",
+              "d": 1
+            }
+          ],
+          "bpm": 90,
+          "options": [
+            "Đi lên",
+            "Đi xuống",
+            "Giữ nguyên (lặp lại)",
+            "Lên rồi xuống"
+          ],
+          "answer": 0,
+          "explanation": "Các nốt Đô – Rê – Mi – Fa cao dần nên giai điệu đi lên."
+        },
+        {
+          "id": 2,
+          "kind": "melody",
+          "prompt": "Giai điệu ngắn này di chuyển thế nào?",
+          "play": [
+            {
+              "n": "G4",
+              "d": 1
+            },
+            {
+              "n": "F4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "D4",
+              "d": 1
+            }
+          ],
+          "bpm": 90,
+          "options": [
+            "Đi lên",
+            "Đi xuống",
+            "Giữ nguyên (lặp lại)",
+            "Lên rồi xuống"
+          ],
+          "answer": 1,
+          "explanation": "Các nốt Sol – Fa – Mi – Rê thấp dần nên giai điệu đi xuống."
+        },
+        {
+          "id": 3,
+          "kind": "melody",
+          "prompt": "Giai điệu ngắn này di chuyển thế nào?",
+          "play": [
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            }
+          ],
+          "bpm": 90,
+          "options": [
+            "Đi lên",
+            "Đi xuống",
+            "Giữ nguyên (lặp lại)",
+            "Lên rồi xuống"
+          ],
+          "answer": 2,
+          "explanation": "Bốn nốt Mi giống hệt nhau nên giai điệu giữ nguyên."
+        },
+        {
+          "id": 4,
+          "kind": "melody",
+          "prompt": "Giai điệu ngắn này di chuyển thế nào?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "G4",
+              "d": 1
+            },
+            {
+              "n": "E4",
+              "d": 1
+            },
+            {
+              "n": "C4",
+              "d": 1
+            }
+          ],
+          "bpm": 90,
+          "options": [
+            "Đi lên",
+            "Đi xuống",
+            "Giữ nguyên (lặp lại)",
+            "Lên rồi xuống"
+          ],
+          "answer": 3,
+          "explanation": "Đô – Mi – Sol cao dần, sau đó Mi – Đô thấp dần: lên rồi xuống."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Quãng 6 – 7 (nâng cao)",
+      "description": "Đề nháp cho học sinh khá giỏi.",
+      "levelId": 3,
+      "durationMin": 8,
+      "status": "draft",
+      "createdBy": 2,
+      "createdAt": "2026-11-22T02:00:00.000Z",
+      "updatedAt": "2026-11-22T02:00:00.000Z",
+      "questions": [
+        {
+          "id": 1,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1.5
+            },
+            {
+              "n": "A4",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 5",
+            "Quãng 6",
+            "Quãng 7",
+            "Quãng 8"
+          ],
+          "answer": 1,
+          "explanation": "Từ Đô đến La đếm cả hai đầu: Đô – Rê – Mi – Fa – Sol – La → 6 tên nốt nên là quãng 6."
+        },
+        {
+          "id": 2,
+          "kind": "interval",
+          "prompt": "Hai nốt vừa nghe tạo thành quãng mấy?",
+          "play": [
+            {
+              "n": "C4",
+              "d": 1.5
+            },
+            {
+              "n": "B4",
+              "d": 1.5
+            }
+          ],
+          "bpm": 80,
+          "options": [
+            "Quãng 5",
+            "Quãng 6",
+            "Quãng 7",
+            "Quãng 8"
+          ],
+          "answer": 2,
+          "explanation": "Từ Đô đến Si đếm cả hai đầu: Đô – Rê – Mi – Fa – Sol – La – Si → 7 tên nốt nên là quãng 7."
+        }
+      ]
+    }
+  ],
+  "submissions": [
+    {
+      "id": 1,
+      "examId": 1,
+      "studentId": 4,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 4,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 5,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 2,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": 80,
+      "rhythmAccuracy": null,
+      "teacherScore": 8,
+      "status": "graded",
+      "feedback": "Tai nghe tốt! Cần phân biệt kỹ hơn Rê và Mi.",
+      "submittedAt": "2026-11-05T08:00:00.000Z",
+      "gradedAt": "2026-11-06T03:00:00.000Z",
+      "createdAt": "2026-11-05T08:00:00.000Z",
+      "updatedAt": "2026-11-05T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "examId": 2,
+      "studentId": 4,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "choice": 3,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 4,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "interval": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": 80,
+      "rhythmAccuracy": null,
+      "teacherScore": 8,
+      "status": "graded",
+      "feedback": "Quãng 4 dễ nhầm với quãng 5 — hãy đếm tên nốt từng bước.",
+      "submittedAt": "2026-11-11T08:00:00.000Z",
+      "gradedAt": "2026-11-12T03:00:00.000Z",
+      "createdAt": "2026-11-11T08:00:00.000Z",
+      "updatedAt": "2026-11-11T08:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "examId": 3,
+      "studentId": 4,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "taps": [],
+          "accuracy": 0.78,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "taps": [],
+          "accuracy": 0.42,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "rhythm": {
+          "correct": 3,
+          "total": 3
+        },
+        "tap": {
+          "correct": 1,
+          "total": 2
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": null,
+      "rhythmAccuracy": 80,
+      "teacherScore": null,
+      "status": "pending",
+      "feedback": "",
+      "submittedAt": "2026-11-23T08:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-11-23T08:00:00.000Z",
+      "updatedAt": "2026-11-23T08:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "examId": 1,
+      "studentId": 5,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 3,
+          "choice": 4,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 6,
+          "correct": false
+        },
+        {
+          "qid": 5,
+          "choice": 2,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 2,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 4,
+      "maxScore": 10,
+      "pitchAccuracy": 40,
+      "rhythmAccuracy": null,
+      "teacherScore": 5,
+      "status": "graded",
+      "feedback": "Cần luyện thêm nhận biết nốt Mi và La.",
+      "submittedAt": "2026-11-06T08:00:00.000Z",
+      "gradedAt": "2026-11-07T03:00:00.000Z",
+      "createdAt": "2026-11-06T08:00:00.000Z",
+      "updatedAt": "2026-11-06T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "examId": 2,
+      "studentId": 5,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "choice": 4,
+          "correct": false
+        },
+        {
+          "qid": 5,
+          "choice": 0,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "interval": {
+          "correct": 2,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 4,
+      "maxScore": 10,
+      "pitchAccuracy": 40,
+      "rhythmAccuracy": null,
+      "teacherScore": null,
+      "status": "rejected",
+      "feedback": "Bài làm chưa đủ thời gian nghe. Vui lòng làm lại và nghe kỹ từng quãng.",
+      "submittedAt": "2026-11-13T08:00:00.000Z",
+      "gradedAt": "2026-11-14T03:00:00.000Z",
+      "createdAt": "2026-11-13T08:00:00.000Z",
+      "updatedAt": "2026-11-13T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "examId": 1,
+      "studentId": 6,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 4,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 5,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 1,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 5,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 10,
+      "maxScore": 10,
+      "pitchAccuracy": 100,
+      "rhythmAccuracy": null,
+      "teacherScore": 10,
+      "status": "graded",
+      "feedback": "Xuất sắc!",
+      "submittedAt": "2026-11-07T08:00:00.000Z",
+      "gradedAt": "2026-11-08T03:00:00.000Z",
+      "createdAt": "2026-11-07T08:00:00.000Z",
+      "updatedAt": "2026-11-07T08:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "examId": 2,
+      "studentId": 6,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 3,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 0,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "interval": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": 80,
+      "rhythmAccuracy": null,
+      "teacherScore": 8.5,
+      "status": "graded",
+      "feedback": "Nghe quãng 8 còn lúng túng, luyện thêm Đô4–Đô5.",
+      "submittedAt": "2026-11-14T08:00:00.000Z",
+      "gradedAt": "2026-11-15T03:00:00.000Z",
+      "createdAt": "2026-11-14T08:00:00.000Z",
+      "updatedAt": "2026-11-14T08:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "examId": 4,
+      "studentId": 6,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 0,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "melody": {
+          "correct": 3,
+          "total": 4
+        }
+      },
+      "mode": "exam",
+      "autoScore": 7.5,
+      "maxScore": 10,
+      "pitchAccuracy": 75,
+      "rhythmAccuracy": null,
+      "teacherScore": null,
+      "status": "pending",
+      "feedback": "",
+      "submittedAt": "2026-11-24T08:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-11-24T08:00:00.000Z",
+      "updatedAt": "2026-11-24T08:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "examId": 1,
+      "studentId": 7,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 5,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "choice": 5,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 1,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": 80,
+      "rhythmAccuracy": null,
+      "teacherScore": 8,
+      "status": "graded",
+      "feedback": "Khá tốt.",
+      "submittedAt": "2026-11-08T08:00:00.000Z",
+      "gradedAt": "2026-11-09T03:00:00.000Z",
+      "createdAt": "2026-11-08T08:00:00.000Z",
+      "updatedAt": "2026-11-08T08:00:00.000Z"
+    },
+    {
+      "id": 10,
+      "examId": 3,
+      "studentId": 7,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 3,
+          "choice": 1,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "taps": [],
+          "accuracy": 0.42,
+          "correct": false
+        },
+        {
+          "qid": 5,
+          "taps": [],
+          "accuracy": 0.78,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "rhythm": {
+          "correct": 1,
+          "total": 3
+        },
+        "tap": {
+          "correct": 1,
+          "total": 2
+        }
+      },
+      "mode": "exam",
+      "autoScore": 4,
+      "maxScore": 10,
+      "pitchAccuracy": null,
+      "rhythmAccuracy": 40,
+      "teacherScore": 5.5,
+      "status": "graded",
+      "feedback": "Nhịp còn lệch, nên luyện cùng metronome.",
+      "submittedAt": "2026-11-16T08:00:00.000Z",
+      "gradedAt": "2026-11-17T03:00:00.000Z",
+      "createdAt": "2026-11-16T08:00:00.000Z",
+      "updatedAt": "2026-11-16T08:00:00.000Z"
+    },
+    {
+      "id": 11,
+      "examId": 2,
+      "studentId": 8,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 1,
+          "correct": false
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "choice": 3,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 0,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "interval": {
+          "correct": 2,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 4,
+      "maxScore": 10,
+      "pitchAccuracy": 40,
+      "rhythmAccuracy": null,
+      "teacherScore": 5,
+      "status": "graded",
+      "feedback": "Cần ôn lại cách đếm quãng.",
+      "submittedAt": "2026-11-15T08:00:00.000Z",
+      "gradedAt": "2026-11-16T03:00:00.000Z",
+      "createdAt": "2026-11-15T08:00:00.000Z",
+      "updatedAt": "2026-11-15T08:00:00.000Z"
+    },
+    {
+      "id": 12,
+      "examId": 4,
+      "studentId": 8,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 1,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 3,
+          "correct": false
+        },
+        {
+          "qid": 4,
+          "choice": 3,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "melody": {
+          "correct": 3,
+          "total": 4
+        }
+      },
+      "mode": "exam",
+      "autoScore": 7.5,
+      "maxScore": 10,
+      "pitchAccuracy": 75,
+      "rhythmAccuracy": null,
+      "teacherScore": null,
+      "status": "pending",
+      "feedback": "",
+      "submittedAt": "2026-11-24T08:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-11-24T08:00:00.000Z",
+      "updatedAt": "2026-11-24T08:00:00.000Z"
+    },
+    {
+      "id": 13,
+      "examId": 1,
+      "studentId": 9,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 4,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 6,
+          "correct": false
+        },
+        {
+          "qid": 5,
+          "choice": 2,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 3,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 6,
+      "maxScore": 10,
+      "pitchAccuracy": 60,
+      "rhythmAccuracy": null,
+      "teacherScore": null,
+      "status": "canceled",
+      "feedback": "",
+      "submittedAt": "2026-11-17T08:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-11-17T08:00:00.000Z",
+      "updatedAt": "2026-11-17T08:00:00.000Z"
+    },
+    {
+      "id": 14,
+      "examId": 3,
+      "studentId": 9,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "taps": [],
+          "accuracy": 0.78,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "taps": [],
+          "accuracy": 0.78,
+          "correct": true
+        }
+      ],
+      "breakdown": {
+        "rhythm": {
+          "correct": 3,
+          "total": 3
+        },
+        "tap": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "mode": "exam",
+      "autoScore": 10,
+      "maxScore": 10,
+      "pitchAccuracy": null,
+      "rhythmAccuracy": 100,
+      "teacherScore": null,
+      "status": "pending",
+      "feedback": "",
+      "submittedAt": "2026-11-25T08:00:00.000Z",
+      "gradedAt": null,
+      "createdAt": "2026-11-25T08:00:00.000Z",
+      "updatedAt": "2026-11-25T08:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "examId": 1,
+      "studentId": 13,
+      "answers": [
+        {
+          "qid": 1,
+          "choice": 0,
+          "correct": true
+        },
+        {
+          "qid": 2,
+          "choice": 2,
+          "correct": true
+        },
+        {
+          "qid": 3,
+          "choice": 4,
+          "correct": true
+        },
+        {
+          "qid": 4,
+          "choice": 5,
+          "correct": true
+        },
+        {
+          "qid": 5,
+          "choice": 2,
+          "correct": false
+        }
+      ],
+      "breakdown": {
+        "pitch": {
+          "correct": 4,
+          "total": 5
+        }
+      },
+      "mode": "exam",
+      "autoScore": 8,
+      "maxScore": 10,
+      "pitchAccuracy": 80,
+      "rhythmAccuracy": null,
+      "teacherScore": 8,
+      "status": "graded",
+      "feedback": "",
+      "submittedAt": "2026-11-18T08:00:00.000Z",
+      "gradedAt": "2026-11-19T03:00:00.000Z",
+      "createdAt": "2026-11-18T08:00:00.000Z",
+      "updatedAt": "2026-11-18T08:00:00.000Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": 1,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "C4"
+      ],
+      "back": "Đô (C4)",
+      "hint": "Nốt nằm trên dòng kẻ phụ dưới khuông."
+    },
+    {
+      "id": 2,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "D4"
+      ],
+      "back": "Rê (D4)",
+      "hint": "Nốt nằm ngay dưới dòng kẻ thứ nhất."
+    },
+    {
+      "id": 3,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "E4"
+      ],
+      "back": "Mi (E4)",
+      "hint": "Nốt nằm trên dòng kẻ thứ nhất."
+    },
+    {
+      "id": 4,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "F4"
+      ],
+      "back": "Fa (F4)",
+      "hint": "Nốt nằm trong khe thứ nhất."
+    },
+    {
+      "id": 5,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "G4"
+      ],
+      "back": "Sol (G4)",
+      "hint": "Nốt nằm trên dòng kẻ thứ hai."
+    },
+    {
+      "id": 6,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "A4"
+      ],
+      "back": "La (A4)",
+      "hint": "Nốt nằm trong khe thứ hai."
+    },
+    {
+      "id": 7,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "B4"
+      ],
+      "back": "Si (B4)",
+      "hint": "Nốt nằm trên dòng kẻ thứ ba."
+    },
+    {
+      "id": 8,
+      "deck": "note",
+      "front": "Nốt này tên là gì?",
+      "notes": [
+        "C5"
+      ],
+      "back": "Đô (C5)",
+      "hint": "Nốt nằm trong khe thứ ba."
+    },
+    {
+      "id": 9,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "D4"
+      ],
+      "back": "Quãng 2 (Đô – Rê)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 10,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "E4"
+      ],
+      "back": "Quãng 3 (Đô – Mi)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 11,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "F4"
+      ],
+      "back": "Quãng 4 (Đô – Fa)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 12,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "G4"
+      ],
+      "back": "Quãng 5 (Đô – Sol)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 13,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "A4"
+      ],
+      "back": "Quãng 6 (Đô – La)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 14,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "B4"
+      ],
+      "back": "Quãng 7 (Đô – Si)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 15,
+      "deck": "interval",
+      "front": "Hai nốt này tạo thành quãng mấy?",
+      "notes": [
+        "C4",
+        "C5"
+      ],
+      "back": "Quãng 8 (Đô – Đô)",
+      "hint": "Đếm cả nốt đầu và nốt cuối."
+    },
+    {
+      "id": 16,
+      "deck": "symbol",
+      "front": "Nốt tròn ngân dài bao nhiêu phách (nhịp 4/4)?",
+      "notes": [],
+      "back": "4 phách",
+      "hint": "Bằng 2 nốt trắng."
+    },
+    {
+      "id": 17,
+      "deck": "symbol",
+      "front": "Nốt trắng ngân dài bao nhiêu phách?",
+      "notes": [],
+      "back": "2 phách",
+      "hint": "Bằng 2 nốt đen."
+    },
+    {
+      "id": 18,
+      "deck": "symbol",
+      "front": "Nốt đen ngân dài bao nhiêu phách?",
+      "notes": [],
+      "back": "1 phách",
+      "hint": "Đơn vị phách trong nhịp 4/4."
+    },
+    {
+      "id": 19,
+      "deck": "symbol",
+      "front": "Nốt móc đơn ngân dài bao nhiêu phách?",
+      "notes": [],
+      "back": "1/2 phách",
+      "hint": "Hai nốt móc đơn bằng một nốt đen."
+    },
+    {
+      "id": 20,
+      "deck": "symbol",
+      "front": "Dấu thăng (♯) có tác dụng gì?",
+      "notes": [],
+      "back": "Nâng nốt lên nửa cung",
+      "hint": "Trên đàn: sang phím liền bên phải."
+    },
+    {
+      "id": 21,
+      "deck": "symbol",
+      "front": "Dấu giáng (♭) có tác dụng gì?",
+      "notes": [],
+      "back": "Hạ nốt xuống nửa cung",
+      "hint": "Trên đàn: sang phím liền bên trái."
+    },
+    {
+      "id": 22,
+      "deck": "symbol",
+      "front": "Dấu bình (♮) có tác dụng gì?",
+      "notes": [],
+      "back": "Hủy tác dụng của dấu thăng/giáng trước đó",
+      "hint": ""
+    },
+    {
+      "id": 23,
+      "deck": "symbol",
+      "front": "Số chỉ nhịp 3/4 nghĩa là gì?",
+      "notes": [],
+      "back": "Mỗi ô nhịp có 3 phách, mỗi phách là một nốt đen",
+      "hint": "Số trên: số phách; số dưới: loại nốt bằng 1 phách."
+    },
+    {
+      "id": 24,
+      "deck": "symbol",
+      "front": "Khóa Sol xác định nốt nào?",
+      "notes": [],
+      "back": "Nốt Sol (G4) nằm trên dòng kẻ thứ 2",
+      "hint": "Vòng xoắn của khóa Sol uốn quanh dòng kẻ thứ hai."
+    },
+    {
+      "id": 25,
+      "deck": "symbol",
+      "front": "Dấu nối (tie) dùng để làm gì?",
+      "notes": [],
+      "back": "Cộng trường độ hai nốt cùng cao độ",
+      "hint": ""
+    },
+    {
+      "id": 26,
+      "deck": "symbol",
+      "front": "Mi – Fa cách nhau bao nhiêu?",
+      "notes": [],
+      "back": "Nửa cung",
+      "hint": "Giữa Mi và Fa không có phím đen."
+    },
+    {
+      "id": 27,
+      "deck": "symbol",
+      "front": "Thang âm Đô trưởng gồm những nốt nào?",
+      "notes": [],
+      "back": "Đô – Rê – Mi – Fa – Sol – La – Si – Đô",
+      "hint": "Toàn bộ phím trắng từ Đô đến Đô."
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 4,
+      "type": "graded",
+      "title": "Bài nghe đã được chấm",
+      "message": "Bài \"Xác định quãng 2 – 8\" của bạn đạt 8/10.",
+      "link": "student-listening-test.html",
+      "read": false,
+      "createdAt": "2026-11-12T04:00:00.000Z",
+      "updatedAt": "2026-11-12T04:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 4,
+      "type": "lesson",
+      "title": "Bài giảng mới",
+      "message": "Cô Thu Hà vừa xuất bản bài \"Nhịp 2/4, 3/4, 4/4\".",
+      "link": "student-dashboard.html",
+      "read": true,
+      "createdAt": "2026-11-05T01:00:00.000Z",
+      "updatedAt": "2026-11-05T01:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 5,
+      "type": "rejected",
+      "title": "Bài nghe bị từ chối",
+      "message": "Bài \"Xác định quãng 2 – 8\" cần làm lại. Xem nhận xét của giáo viên.",
+      "link": "student-listening-test.html",
+      "read": false,
+      "createdAt": "2026-11-14T02:00:00.000Z",
+      "updatedAt": "2026-11-14T02:00:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "type": "submission",
+      "title": "Có bài nghe mới cần chấm",
+      "message": "Phạm Gia Hân vừa nộp bài \"Luyện nhịp 4/4\".",
+      "link": "teacher-listening-grading.html",
+      "read": false,
+      "createdAt": "2026-11-23T08:00:00.000Z",
+      "updatedAt": "2026-11-23T08:00:00.000Z"
+    },
+    {
+      "id": 5,
+      "userId": 2,
+      "type": "submission",
+      "title": "Có bài nghe mới cần chấm",
+      "message": "Vũ Bảo Châu vừa nộp bài \"Giai điệu đi lên hay xuống?\".",
+      "link": "teacher-listening-grading.html",
+      "read": false,
+      "createdAt": "2026-11-24T08:00:00.000Z",
+      "updatedAt": "2026-11-24T08:00:00.000Z"
+    },
+    {
+      "id": 6,
+      "userId": 3,
+      "type": "submission",
+      "title": "Có bài nghe mới cần chấm",
+      "message": "Lý Tuấn Kiệt vừa nộp bài \"Luyện nhịp 4/4\".",
+      "link": "teacher-listening-grading.html",
+      "read": false,
+      "createdAt": "2026-11-25T01:00:00.000Z",
+      "updatedAt": "2026-11-25T01:00:00.000Z"
+    },
+    {
+      "id": 7,
+      "userId": 1,
+      "type": "user",
+      "title": "Giáo viên mới chờ duyệt",
+      "message": "Ngô Hải Đăng đăng ký tài khoản giáo viên.",
+      "link": "admin-user-management.html",
+      "read": false,
+      "createdAt": "2026-11-23T03:00:00.000Z",
+      "updatedAt": "2026-11-23T03:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "userId": 1,
+      "type": "feedback",
+      "title": "Góp ý mới từ khách",
+      "message": "Có góp ý đề xuất bổ sung bài hát mới.",
+      "link": "admin-dashboard.html",
+      "read": true,
+      "createdAt": "2026-11-20T03:00:00.000Z",
+      "updatedAt": "2026-11-20T03:00:00.000Z"
+    },
+    {
+      "id": 9,
+      "userId": 6,
+      "type": "graded",
+      "title": "Bài nghe đã được chấm",
+      "message": "Bài \"Xác định quãng 2 – 8\" của bạn đạt 8.5/10.",
+      "link": "student-listening-test.html",
+      "read": true,
+      "createdAt": "2026-11-15T04:00:00.000Z",
+      "updatedAt": "2026-11-15T04:00:00.000Z"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "name": "Anh Tuấn",
+      "email": "tuan@example.com",
+      "type": "song",
+      "songTitle": "Bắc kim thang",
+      "message": "Mong thư viện có thêm các bài đồng dao Việt Nam để trẻ nhỏ tập hát.",
+      "status": "seen",
+      "createdAt": "2026-11-17T02:00:00.000Z",
+      "updatedAt": "2026-11-17T02:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "name": "Chị Lan",
+      "email": "lan@example.com",
+      "type": "feature",
+      "songTitle": "",
+      "message": "Nếu có chế độ chậm hơn khi nghe thử bài hát thì rất tốt cho trẻ nhỏ.",
+      "status": "new",
+      "createdAt": "2026-11-21T02:00:00.000Z",
+      "updatedAt": "2026-11-21T02:00:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Bạn Minh",
+      "email": "minh@example.com",
+      "type": "bug",
+      "songTitle": "",
+      "message": "Trên điện thoại nhỏ, bàn phím đàn cần cuộn ngang mới thấy hết phím.",
+      "status": "done",
+      "createdAt": "2026-11-13T02:00:00.000Z",
+      "updatedAt": "2026-11-13T02:00:00.000Z"
+    }
+  ]
+}

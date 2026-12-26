@@ -12,6 +12,14 @@ const SV1_PAGES = [
   'student-song-library',
 ];
 
+const navSource = fs.readFileSync('js/main.js', 'utf8');
+for (const match of navSource.matchAll(/\{ f: '([^']+)'/g)) {
+  const file = match[1];
+  assert.ok(fs.existsSync(file === 'index.html' ? file : 'pages/' + file),
+    'Liên kết điều hướng trỏ tới tệp không tồn tại: ' + file);
+}
+console.log('Navigation targets PASS');
+
 async function run() {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
   try {

@@ -53,7 +53,18 @@ docs/ design/ tools/  tài liệu, mockup, công cụ build + kiểm thử
 6. Đổi nhịp mặc định của metronome: `value="80"` của `#bpm` trong `student-listening-test.html`.
 
 ## 6. Kiểm thử
-`python3 tools/e2e-test.py` (cần Python Playwright + Chrome) – 95 kiểm tra tự động, xem `docs/test-report.md`.
+Cần Node.js, Google Chrome và `playwright-core`; xem hướng dẫn cài trong `tests/README.md`.
+
+```powershell
+$env:NODE_PATH="$env:TEMP/melodedu-auth-tests/node_modules"
+node tests/auth.cjs
+node tests/admin.cjs
+node tests/public.cjs
+node tests/sv1-pages.cjs
+node tests/milestone3.cjs
+```
+
+Bộ `milestone3.cjs` kiểm tra `db.json`/seed, CRUD và lưu dữ liệu sau khi tải lại, tìm kiếm/lọc/sắp xếp, trạng thái API Rỗng/Lỗi, AI-1 chuyển tần số và AI-2 sinh/lưu đề.
 
 ## 7. Giới hạn đã biết
 Đăng nhập/mật khẩu chỉ là mô phỏng (mật khẩu lưu rõ trong LocalStorage) – không dùng cho hệ thống thật. Dữ liệu LocalStorage chỉ nằm trong trình duyệt hiện tại. Âm thanh tổng hợp bằng dao động (không phải mẫu đàn thật). Nhận diện cao độ cần micro và HTTPS/localhost (mở bằng file:// một số trình duyệt có thể chặn micro).
