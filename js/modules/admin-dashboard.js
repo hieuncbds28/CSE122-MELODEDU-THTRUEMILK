@@ -26,7 +26,7 @@ App.ready(() => {
       )
       .join('');
     const roleCount = ['student', 'teacher', 'admin'].map(
-        (r) => users.filter((u) => u.role === r && u.status !== 'archived').length,
+        (r) => active.filter((u) => u.role === r).length,
       ),
       P = Charts.palette();
     Charts.doughnut($('#roleChart'), {
@@ -34,7 +34,7 @@ App.ready(() => {
       labels: ['Học sinh', 'Giáo viên', 'Quản trị'],
       values: roleCount,
       colors: [P[0], P[1], P[2]],
-      centerLabel: 'người dùng',
+      centerLabel: 'hoạt động',
     });
     Charts.legend(
       $('#roleLegend'),
