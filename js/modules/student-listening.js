@@ -66,10 +66,14 @@ App.ready(user => {
         danger: true
       }).then(ok => {
         if (!ok) return;
+        App.setBusy(b, true, 'Đang hủy…');
         API.update('submissions', id, { status: 'canceled' }).then(() => {
           App.toast('Đã hủy bài nộp.', 'success');
           loadExamData();
-        }).catch(e => App.toast(e.message, 'error'));
+        }).catch(e => {
+          App.setBusy(b, false);
+          App.toast(e.message, 'error');
+        });
       });
     }));
 
@@ -325,11 +329,14 @@ App.ready(user => {
       status: 'pending',
       feedback: '',
       submittedAt: new Date().toISOString()
-    }).then(() => {
+    }).then(created => {
       App.logPractice('listen');
       App.toast(`Đã nộp bài! Điểm tự chấm tạm tính: ${autoScore}/10 (chờ giáo viên duyệt).`, 'success');
       activeQuiz = null;
-      loadExamData();
+      loadExamData().then(() => {
+        const sec = App.$('#mySubsSection');
+        if (sec && created) sec.scrollIntoView({ behavior: 'smooth' });
+      });
     }).catch(e => {
       App.setBusy(btn, false);
       App.toast(e.message, 'error');
@@ -623,6 +630,7 @@ App.ready(user => {
   });
 
   loadExamData();
+  window.addEventListener('pageshow', e => { if (e.persisted && !activeQuiz) loadExamData(); });
   window.addEventListener('pagehide', () => {
     stopPlay();
     stopMetro();

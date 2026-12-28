@@ -395,4 +395,5 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .t-quiz-foot { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--border); }
 .t-rhythm-panel { display: grid; gap: .85rem; }
 .t-tap-stats { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.t-q-rejected { opacity: .55; border-style: dashed; }
 

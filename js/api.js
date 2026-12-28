@@ -30,7 +30,14 @@
   };
 
   // ---------- Local DB ----------
+  var bootPromise = null;
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function isValidDB(data) {
+    return !!(data && typeof data === 'object' && Array.isArray(data.users) && Array.isArray(data.songs) && Array.isArray(data.listeningExams) && Array.isArray(data.submissions));
+  }
+  function defaultDbUrl() {
+    return /\/pages\/[^/]*$/.test(location.pathname) ? '../db.json' : './db.json';
+  }
   function loadDB() {
     try {
       var raw = localStorage.getItem(DB_KEY);
@@ -43,6 +50,89 @@
   function saveDB(db) {
     try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
     catch (e) { throw new Error('Không lưu được dữ liệu (bộ nhớ trình duyệt đầy hoặc bị chặn).'); }
+  }
+  function loadFromJson(url) {
+    var proto = location && location.protocol;
+    if ((proto !== 'http:' && proto !== 'https:') || typeof fetch !== 'function') {
+      loadDB();
+      return Promise.resolve(false);
+    }
+    return fetch(url || defaultDbUrl(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) return false;
+      return r.json().then(function (data) {
+        if (!isValidDB(data)) return false;
+        saveDB(data);
+        return true;
+      });
+    }).catch(function () {
+      loadDB();
+      return false;
+    });
+  }
+  function ensureBootstrapped() {
+    try {
+      if (localStorage.getItem(DB_KEY)) return Promise.resolve(true);
+    } catch (e) { return Promise.resolve(false); }
+    if (!bootPromise) {
+      bootPromise = loadFromJson().then(function (ok) {
+        if (!ok) loadDB();
+        return ok;
+      });
+    }
+    return bootPromise;
+  }
+
+  // ---------- Phân quyền & Validate tầng API ----------
+  function isPlaysOnlyPatch(patch) {
+    if (!patch || typeof patch !== 'object') return false;
+    var keys = Object.keys(patch).filter(function (k) { return k !== 'updatedAt'; });
+    return keys.length > 0 && keys.every(function (k) { return k === 'plays'; });
+  }
+  function can(role, action, entity, ctx) {
+    ctx = ctx || {};
+    if (role === 'admin') return true;
+    var r = role || 'visitor';
+    if (r === 'teacher') {
+      if (action === 'create') return ['lessons', 'songs', 'sheetNotes', 'listeningExams', 'feedbacks', 'notifications'].indexOf(entity) !== -1;
+      if (action === 'update') {
+        if (entity === 'users') return ctx.userId !== undefined && String(ctx.id) === String(ctx.userId);
+        return ['lessons', 'songs', 'sheetNotes', 'listeningExams', 'submissions', 'notifications'].indexOf(entity) !== -1;
+      }
+      if (action === 'remove') return ['lessons', 'songs', 'sheetNotes', 'listeningExams'].indexOf(entity) !== -1;
+      return false;
+    }
+    if (r === 'student') {
+      if (action === 'create') return ['sheetNotes', 'submissions', 'feedbacks', 'notifications'].indexOf(entity) !== -1;
+      if (action === 'update') {
+        if (entity === 'users') return ctx.userId !== undefined && String(ctx.id) === String(ctx.userId);
+        if (entity === 'songs') return isPlaysOnlyPatch(ctx.patch);
+        return ['sheetNotes', 'submissions', 'notifications'].indexOf(entity) !== -1;
+      }
+      if (action === 'remove') return entity === 'sheetNotes';
+      return false;
+    }
+    // Khách (chưa đăng nhập)
+    if (action === 'create') return ['feedbacks', 'users', 'notifications'].indexOf(entity) !== -1;
+    if (action === 'update') {
+      if (entity === 'songs') return isPlaysOnlyPatch(ctx.patch);
+      return ['feedbacks', 'users'].indexOf(entity) !== -1;
+    }
+    if (action === 'remove') return entity === 'feedbacks';
+    return false;
+  }
+  function assertPerm(action, entity, opts, ctx) {
+    if (opts && opts.noAuth) return;
+    var session = Auth.session();
+    var role = session ? session.role : 'visitor';
+    var info = Object.assign({ userId: session ? session.id : undefined }, ctx || {});
+    if (!can(role, action, entity, info)) {
+      throw new Error('Bạn không có quyền thực hiện thao tác này.');
+    }
+  }
+  function assertObject(obj) {
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+      throw new Error('Dữ liệu gửi lên không hợp lệ.');
+    }
   }
 
   // ---------- Helpers ----------
@@ -97,10 +187,11 @@
 
   // ---------- Public API ----------
   var API = {
-    /** list('songs', {genreId: 2, status:'active', q:'sao', _sort:'title', _order:'asc'}) */
+    /** list('songs', {genreId: 2, status:'active', q:'sao', _sort:'title', _order:'asc', _page:1, _limit:10}) */
     list: function (entity, params, opts) {
       params = params || {};
-      return wait(opts).then(function () {
+      var prep = isServer(opts) ? Promise.resolve() : ensureBootstrapped();
+      return prep.then(function () { return wait(opts); }).then(function () {
         if (simMode() === 'empty' && !(opts && opts.noSim)) return [];
         if (isServer(opts)) return remote('GET', '/' + entity + toQuery(params));
         var rows = table(loadDB(), entity).filter(function (it) { return matches(it, params) && (!params.q || textMatch(it, params.q)); });
@@ -108,11 +199,17 @@
           var f = params._sort, dir = params._order === 'desc' ? -1 : 1;
           rows.sort(function (a, b) { return (a[f] > b[f] ? 1 : a[f] < b[f] ? -1 : 0) * dir; });
         }
+        var limit = Number(params._limit);
+        if (limit > 0) {
+          var page = Math.max(1, Number(params._page) || 1);
+          rows = rows.slice((page - 1) * limit, page * limit);
+        }
         return clone(rows);
       });
     },
     get: function (entity, id, opts) {
-      return wait(opts).then(function () {
+      var prep = isServer(opts) ? Promise.resolve() : ensureBootstrapped();
+      return prep.then(function () { return wait(opts); }).then(function () {
         if (isServer(opts)) return remote('GET', '/' + entity + '/' + id);
         var row = table(loadDB(), entity).find(function (r) { return String(r.id) === String(id); });
         if (!row) throw new Error('Không tìm thấy bản ghi #' + id + ' trong "' + entity + '".');
@@ -121,9 +218,17 @@
     },
     create: function (entity, data, opts) {
       return wait(opts).then(function () {
+        assertObject(data);
+        assertPerm('create', entity, opts);
         var now = new Date().toISOString();
         if (isServer(opts)) return remote('POST', '/' + entity, Object.assign({ createdAt: now, updatedAt: now }, data));
         var db = loadDB(), rows = table(db, entity);
+        if (entity === 'users' && data.email) {
+          var mail = String(data.email).trim().toLowerCase();
+          if (rows.some(function (u) { return String(u.email || '').trim().toLowerCase() === mail; })) {
+            throw new Error('Email này đã tồn tại trong hệ thống.');
+          }
+        }
         var id = rows.reduce(function (m, r) { return Math.max(m, +r.id || 0); }, 0) + 1;
         var row = Object.assign({ id: id, createdAt: now, updatedAt: now }, data);
         row.id = id; rows.push(row); saveDB(db); return clone(row);
@@ -131,6 +236,8 @@
     },
     update: function (entity, id, patch, opts) {
       return wait(opts).then(function () {
+        assertObject(patch);
+        assertPerm('update', entity, opts, { id: id, patch: patch });
         patch = Object.assign({}, patch, { updatedAt: new Date().toISOString() });
         if (isServer(opts)) return remote('PATCH', '/' + entity + '/' + id, patch);
         var db = loadDB(), rows = table(db, entity);
@@ -141,6 +248,7 @@
     },
     remove: function (entity, id, opts) {
       return wait(opts).then(function () {
+        assertPerm('remove', entity, opts, { id: id });
         if (isServer(opts)) return remote('DELETE', '/' + entity + '/' + id);
         var db = loadDB(), rows = table(db, entity);
         var i = rows.findIndex(function (r) { return String(r.id) === String(id); });
@@ -150,20 +258,23 @@
     },
     /** Tạo thông báo cho người dùng (không làm hỏng luồng chính nếu lỗi) */
     notify: function (userId, type, title, message, link) {
-      return API.create('notifications', { userId: userId, type: type, title: title, message: message, link: link || '', read: false }, { noSim: true }).catch(function () { });
+      return API.create('notifications', { userId: userId, type: type, title: title, message: message, link: link || '', read: false }, { noSim: true, noAuth: true }).catch(function () { });
     },
+    can: can,
+    loadFromJson: loadFromJson,
     /** Dữ liệu tiện dụng: đọc đồng bộ (chỉ chế độ local) */
     peek: function (entity) { try { return clone(table(loadDB(), entity)); } catch (e) { return []; } },
-    resetData: function () { localStorage.removeItem(DB_KEY); loadDB(); },
+    resetData: function () { bootPromise = null; localStorage.removeItem(DB_KEY); loadDB(); },
     exportJSON: function () { return JSON.stringify(loadDB(), null, 2); },
     importJSON: function (text) {
       var data = JSON.parse(text);
-      if (typeof data !== 'object' || !Array.isArray(data.users) || !Array.isArray(data.songs)) throw new Error('Tệp không đúng cấu trúc db.json của MelodEdu.');
+      if (!isValidDB(data)) throw new Error('Tệp không đúng cấu trúc db.json của MelodEdu.');
       saveDB(data);
     },
     sizeKB: function () { return Math.round(((localStorage.getItem(DB_KEY) || '').length * 2) / 1024); },
     ping: function () { return remote('GET', '/users?_limit=1'); }
   };
+  API.patch = API.update;
 
   // ---------- Auth (mô phỏng – KHÔNG dùng cho hệ thống thật) ----------
   var Auth = {
