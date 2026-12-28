@@ -102,6 +102,47 @@ App.ready(user => {
     });
   }
 
+  function viewLesson(item) {
+    const notes = Array.isArray(item.exampleNotes) ? item.exampleNotes : [];
+    const lvName = (levels[item.levelId] || {}).name || 'Chung';
+    const body = `<div class="stack">
+      <div class="row">
+        <span class="badge badge-primary">${App.esc(App.TOPIC_LABEL[item.topic] || item.topic)}</span>
+        ${App.badge(item.status)}
+        <span class="badge">${App.esc(lvName)}</span>
+      </div>
+      <p class="muted m-0">${App.esc(item.summary || '')}</p>
+      <div class="lesson-body">${App.esc(item.content || '')}</div>
+      ${notes.length ? `<div class="t-staff-preview">
+        <div class="row-between">
+          <span class="small muted">Khuông nhạc minh họa (${App.esc(notes.map(n => MelodAudio.label(n)).join(' – '))})</span>
+          <button class="btn btn-sm" type="button" id="viewLessonPlay">🔊 Nghe ví dụ</button>
+        </div>
+        <canvas class="staff-canvas" id="lessonStaffPreview" role="img" aria-label="Khuông nhạc minh họa bài giảng"></canvas>
+      </div>` : ''}
+    </div>`;
+    const m = App.modal({
+      title: item.title,
+      size: 'lg',
+      body,
+      foot: '<button class="btn btn-primary" type="button" data-cancel>Đóng</button>',
+      onClose: stopPlay
+    });
+    if (notes.length) {
+      const cv = App.$('#lessonStaffPreview', m.el);
+      if (cv && window.Staff) setTimeout(() => Staff.draw(cv, notes.map(n => ({ n, d: 1 }))), 40);
+      const pb = App.$('#viewLessonPlay', m.el);
+      if (pb) pb.addEventListener('click', () => {
+        stopPlay();
+        try {
+          player = MelodAudio.playSequence(notes.map(n => ({ n, d: 1 })), 90);
+        } catch (e) {
+          App.toast(e.message, 'error');
+        }
+      });
+    }
+  }
+
   function draw() {
     if (!lessons.length) {
       info.textContent = '';
@@ -165,6 +206,7 @@ App.ready(user => {
         <p class="small m-0">${App.esc(l.summary)}</p>
         ${notes.length ? `<p class="t-notes m-0">Ví dụ: ${App.esc(notes.map(n => MelodAudio.label(n)).join(' – '))}</p>` : ''}
         <div class="actions">
+          <button class="btn btn-sm" type="button" data-view="${l.id}">👁 Xem</button>
           ${notes.length ? `<button class="btn btn-sm" type="button" data-play="${l.id}">${playingId === l.id ? '⏹ Dừng' : '🔊 Nghe ví dụ'}</button>` : ''}
           <button class="btn btn-sm" type="button" data-edit="${l.id}">✏️ Sửa</button>
           ${nextBtn}
@@ -192,6 +234,11 @@ App.ready(user => {
       draw();
     }));
 
+    App.$$('[data-view]', list).forEach(b => b.addEventListener('click', () => {
+      const l = lessons.find(x => x.id === +b.dataset.view);
+      if (l) viewLesson(l);
+    }));
+
     App.$$('[data-edit]', list).forEach(b => b.addEventListener('click', () => {
       const l = lessons.find(x => x.id === +b.dataset.edit);
       if (l) openForm(l);
@@ -200,10 +247,14 @@ App.ready(user => {
     App.$$('[data-status]', list).forEach(b => b.addEventListener('click', () => {
       const id = +b.dataset.status;
       const next = b.dataset.next;
+      App.setBusy(b, true, 'Đang lưu…');
       API.update('lessons', id, { status: next }).then(() => {
         App.toast('Đã cập nhật trạng thái bài giảng.', 'success');
         load();
-      }).catch(e => App.toast(e.message, 'error'));
+      }).catch(e => {
+        App.setBusy(b, false);
+        App.toast(e.message, 'error');
+      });
     }));
 
     App.$$('[data-del]', list).forEach(b => b.addEventListener('click', () => {

@@ -181,5 +181,8 @@ App.ready(user => {
   }
 
   classFilter.addEventListener('change', renderPending);
+  const refreshBtn = App.$('#refreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', run);
+  window.addEventListener('pageshow', e => { if (e.persisted) run(); });
   run();
 });
