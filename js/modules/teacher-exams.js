@@ -10,6 +10,7 @@ App.ready(user => {
   const aiForm = App.$('#aiForm');
   const aiResult = App.$('#aiResult');
   const aiSaveBtn = App.$('#aiSaveExamBtn');
+  const aiAppendBtn = App.$('#aiAppendExamBtn');
 
   let exams = [];
   let levels = {};
@@ -155,24 +156,117 @@ App.ready(user => {
     return { questions };
   }
 
+  function getAcceptedGenerated() {
+    return generated
+      .filter(q => q._decision !== 'rejected')
+      .map((q, idx) => ({
+        id: idx + 1,
+        kind: q.kind,
+        prompt: q.prompt,
+        play: q.play,
+        bpm: q.bpm,
+        options: q.options,
+        answer: q.answer,
+        explanation: q.explanation
+      }));
+  }
+
+  function editGeneratedQuestion(idx) {
+    const q = generated[idx];
+    if (!q) return;
+    const optChoices = (q.options || []).map((o, oi) => ({ value: String(oi), label: o }));
+    App.formModal({
+      title: `Chỉnh sửa câu hỏi #${idx + 1}`,
+      values: {
+        prompt: q.prompt,
+        answer: String(q.answer),
+        explanation: q.explanation || ''
+      },
+      fields: [
+        { name: 'prompt', label: 'Nội dung câu hỏi', required: true, minLength: 5, maxLength: 200, full: true },
+        { name: 'answer', label: 'Đáp án đúng', type: 'select', required: true, options: optChoices },
+        { name: 'explanation', label: 'Lời giải thích nhạc lý', type: 'textarea', rows: 3, required: true, maxLength: 400 }
+      ],
+      onSubmit: vals => {
+        q.prompt = vals.prompt;
+        q.answer = Number(vals.answer);
+        q.explanation = vals.explanation;
+        q._decision = 'accepted';
+        renderGenerated();
+        App.toast(`Đã cập nhật câu hỏi #${idx + 1}.`, 'success');
+      }
+    });
+  }
+
+  function openAppendModal() {
+    const accepted = getAcceptedGenerated();
+    if (!accepted.length) return App.toast('Cần chấp nhận ít nhất 1 câu hỏi trước khi thêm vào đề.', 'warn');
+    const available = exams.filter(e => e.status !== 'archived');
+    if (!available.length) return App.toast('Chưa có đề nào khả dụng để thêm câu hỏi.', 'warn');
+    App.formModal({
+      title: `Thêm ${accepted.length} câu vào đề có sẵn`,
+      submitLabel: 'Thêm vào đề',
+      values: { examId: String(available[0].id) },
+      fields: [
+        {
+          name: 'examId',
+          label: 'Chọn đề luyện nghe',
+          type: 'select',
+          required: true,
+          full: true,
+          options: available.map(e => ({ value: String(e.id), label: `${e.title} (${(e.questions || []).length} câu)` }))
+        }
+      ],
+      onSubmit: vals => {
+        const target = exams.find(e => String(e.id) === String(vals.examId));
+        if (!target) throw new Error('Không tìm thấy đề đã chọn.');
+        const baseQs = (target.questions || []).slice();
+        const maxId = baseQs.reduce((m, x) => Math.max(m, +x.id || 0), 0);
+        const merged = baseQs.concat(accepted.map((q, i) => Object.assign({}, q, { id: maxId + i + 1 })));
+        return API.update('listeningExams', target.id, { questions: merged }).then(() => {
+          App.toast(`Đã thêm ${accepted.length} câu hỏi vào đề "${target.title}".`, 'success');
+          generated = [];
+          renderGenerated();
+          load();
+        });
+      }
+    });
+  }
+
   function renderGenerated() {
-    aiSaveBtn.disabled = !generated.length;
+    const accepted = getAcceptedGenerated();
+    aiSaveBtn.disabled = !accepted.length;
+    if (aiAppendBtn) aiAppendBtn.disabled = !accepted.length || !exams.some(e => e.status !== 'archived');
     if (!generated.length) {
       aiResult.innerHTML = '';
       return;
     }
-    aiResult.innerHTML = `<div class="row-between mb"><strong>Đã sinh ${generated.length} câu hỏi (${App.esc(App.KIND_LABEL[generated[0].kind] || '')})</strong><span class="small muted">Nhấn "Lưu thành đề mới" để đưa vào ngân hàng đề.</span></div>
-      <div class="t-ai-list">${generated.map((q, idx) => `
-        <article class="q-card">
+    aiResult.innerHTML = `<div class="row-between mb">
+        <strong>Đã sinh ${generated.length} câu hỏi (${App.esc(App.KIND_LABEL[generated[0].kind] || '')}) · Đã chọn ${accepted.length}/${generated.length} câu</strong>
+        <span class="small muted">Duyệt từng câu (Chấp nhận / Sửa / Loại bỏ) rồi lưu vào ngân hàng đề.</span>
+      </div>
+      <div class="t-ai-list">${generated.map((q, idx) => {
+        const rejected = q._decision === 'rejected';
+        return `<article class="q-card${rejected ? ' t-q-rejected' : ''}">
           <div class="row-between mb">
-            <strong>Câu ${idx + 1}: ${App.esc(q.prompt)}</strong>
-            <button class="btn btn-sm" type="button" data-ai-play="${idx}">🔊 Nghe câu hỏi</button>
+            <div>
+              <strong>Câu ${idx + 1}: ${App.esc(q.prompt)}</strong>
+              <span class="badge ${rejected ? 'badge-danger' : 'badge-success'}">${rejected ? 'Đã loại bỏ' : 'Chấp nhận'}</span>
+            </div>
+            <div class="row">
+              <button class="btn btn-sm" type="button" data-ai-play="${idx}">🔊 Nghe câu hỏi</button>
+              <button class="btn btn-sm" type="button" data-ai-edit="${idx}">✏️ Sửa</button>
+              ${rejected
+                ? `<button class="btn btn-sm btn-primary" type="button" data-ai-accept="${idx}">↺ Chấp nhận lại</button>`
+                : `<button class="btn btn-sm btn-danger" type="button" data-ai-reject="${idx}">✖ Loại bỏ</button>`}
+            </div>
           </div>
           <div class="t-ai-options">${(q.options || []).map((opt, oi) => `
             <span class="t-ai-opt${oi === q.answer ? ' is-correct' : ''}">${App.esc(opt)}${oi === q.answer ? ' <span class="badge badge-success">Đáp án đúng</span>' : ''}</span>
           `).join('')}</div>
           <div class="explain">${App.esc(q.explanation)}</div>
-        </article>`).join('')}
+        </article>`;
+      }).join('')}
       </div>`;
 
     App.$$('[data-ai-play]', aiResult).forEach(b => b.addEventListener('click', () => {
@@ -184,6 +278,24 @@ App.ready(user => {
       } catch (e) {
         App.toast(e.message, 'error');
       }
+    }));
+
+    App.$$('[data-ai-edit]', aiResult).forEach(b => b.addEventListener('click', () => {
+      editGeneratedQuestion(+b.dataset.aiEdit);
+    }));
+
+    App.$$('[data-ai-reject]', aiResult).forEach(b => b.addEventListener('click', () => {
+      const q = generated[+b.dataset.aiReject];
+      if (!q) return;
+      q._decision = 'rejected';
+      renderGenerated();
+    }));
+
+    App.$$('[data-ai-accept]', aiResult).forEach(b => b.addEventListener('click', () => {
+      const q = generated[+b.dataset.aiAccept];
+      if (!q) return;
+      q._decision = 'accepted';
+      renderGenerated();
     }));
   }
 
@@ -229,9 +341,14 @@ App.ready(user => {
   });
 
   aiSaveBtn.addEventListener('click', () => {
-    if (!generated.length) return;
-    openExamForm(null, generated);
+    const accepted = getAcceptedGenerated();
+    if (!accepted.length) return;
+    openExamForm(null, accepted);
   });
+
+  if (aiAppendBtn) {
+    aiAppendBtn.addEventListener('click', openAppendModal);
+  }
 
   function openExamForm(item, presetQuestions) {
     const isEdit = !!item;
@@ -442,10 +559,14 @@ App.ready(user => {
     }));
 
     App.$$('[data-status]', list).forEach(b => b.addEventListener('click', () => {
+      App.setBusy(b, true, 'Đang lưu…');
       API.update('listeningExams', +b.dataset.status, { status: b.dataset.next }).then(() => {
         App.toast('Đã cập nhật trạng thái đề.', 'success');
         load();
-      }).catch(e => App.toast(e.message, 'error'));
+      }).catch(e => {
+        App.setBusy(b, false);
+        App.toast(e.message, 'error');
+      });
     }));
 
     App.$$('[data-del]', list).forEach(b => b.addEventListener('click', () => {
