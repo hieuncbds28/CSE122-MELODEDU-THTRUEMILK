@@ -110,8 +110,21 @@ async function run() {
     await fill('catalogSearch', 'nonexistentxxx');
     assert.equal(await page.locator('#genreList article').count(), 0);
     await fill('catalogSearch', '');
+    await page.click('#addGenre');
+    await page.fill('form [name=name]', 'Test Genre');
+    await page.click('button[form]');
+    await page.click('article:has-text("Test Genre") [data-g=edit]');
+    await page.fill('form [name=name]', 'Test Genre 2');
+    await page.click('button[form]');
+    await page.waitForSelector('article:has-text("Test Genre 2")');
+    await page.reload();
+    await page.waitForSelector('article:has-text("Test Genre 2")');
     await page.click('#tab-levels');
     await page.waitForSelector('#levelList article');
+    await page.locator('#levelList [data-l]').first().click();
+    await page.fill('form [name=name]', 'Test Level 3');
+    await page.click('button[form]');
+    await page.waitForSelector('article:has-text("Test Level 3")');
     await page.click('#tab-docs');
     await page.click('#addDoc');
     await page.fill('form [name=title]', 'Music ABC');
@@ -121,7 +134,14 @@ async function run() {
     await page.fill('form [name=url]', 'https://example.org/music.pdf');
     await page.click('button[form]');
     await page.waitForSelector('#docList tr:has-text("Music ABC") a');
-    await page.click('tr:has-text("Music ABC") [data-d=toggle]');
+    await page.click('tr:has-text("Music ABC") [data-d=edit]');
+    await page.fill('form [name=title]', 'Music ABC 2');
+    await page.click('button[form]');
+    await page.click('tr:has-text("Music ABC 2") [data-d=toggle]');
+    await page.waitForSelector('tr:has-text("Music ABC 2") button:has-text("Kích hoạt")');
+    await page.reload();
+    await page.waitForSelector('#genreList article');
+    await page.click('#tab-docs');
     await page.selectOption('#catalogState', 'inactive');
     await page.waitForSelector('tr:has-text("Music ABC")');
     for (const width of [360, 390, 768, 1366]) {
@@ -152,6 +172,14 @@ async function run() {
     await page.goto('http://localhost/pages/admin-user-management.html?simulate=empty');
     await page.waitForSelector('#userList .state h3');
     assert.equal(await page.textContent('#userList .state h3'), 'Không tìm thấy người dùng');
+
+    await open('login');
+    await page.click('#demoAccounts button:first-child');
+    await submit();
+    await page.waitForURL('**/student-dashboard.html');
+    await open('student-song-library');
+    await page.waitForSelector('#genre option:has-text("Test Genre 2")', { state: 'attached' });
+    assert.ok((await page.textContent('#level')).includes('Test Level 3'));
     assert.deepEqual(errors, []);
     console.log('Admin PASS');
   } finally {
