@@ -144,6 +144,17 @@ async function run() {
         assert.equal(await page.locator('.notif.unread').count(), 0);
         await page.goto('http://localhost/pages/notifications.html?simulate=error');
         await page.waitForSelector('#retry');
+        for (const role of ['student', 'teacher', 'admin']) {
+            await page.goto('http://localhost/pages/login.html?demo=' + role);
+            await submit();
+            await page.waitForURL('**/' + role + '-dashboard.html');
+            if (role !== 'admin') {
+                await open('admin-dashboard');
+                await page.waitForURL('**/403.html');
+                await page.click('#homeBtn');
+                await page.waitForURL('**/' + role + '-dashboard.html');
+            }
+        }
         assert.deepEqual(errors, []);
         console.log('Profile, settings and notifications PASS');
     } finally {
