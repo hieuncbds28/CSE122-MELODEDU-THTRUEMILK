@@ -163,6 +163,22 @@ App.ready(user => {
       extraHTML: buildDetailHTML(sub),
       afterRender: (form, modal) => {
         wireDetailAudio(modal.el, sub);
+        const stField = form.elements.status;
+        const scField = form.elements.teacherScore;
+        const syncScore = () => {
+          const isRej = stField.value === 'rejected';
+          scField.disabled = isRej;
+          if (isRej) {
+            const box = scField.closest('.field');
+            if (box) {
+              box.classList.remove('invalid');
+              const er = App.$('.field-error', box);
+              if (er) er.textContent = '';
+            }
+          }
+        };
+        stField.addEventListener('change', syncScore);
+        syncScore();
       },
       onSubmit: vals => {
         stopPlay();

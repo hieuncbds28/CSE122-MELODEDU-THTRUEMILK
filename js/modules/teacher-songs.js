@@ -6,6 +6,7 @@ App.ready(user => {
   const genreEl = App.$('#genre');
   const levelEl = App.$('#level');
   const statusEl = App.$('#status');
+  const pubEl = App.$('#pubFilter');
 
   let songs = [];
   let genres = {};
@@ -174,11 +175,13 @@ App.ready(user => {
     const g = genreEl.value;
     const l = levelEl.value;
     const st = statusEl.value;
+    const pub = pubEl ? pubEl.value : '';
 
     const rows = songs.filter(s =>
       (!g || String(s.genreId) === g) &&
       (!l || String(s.levelId) === l) &&
       (!st || s.status === st) &&
+      (!pub || (pub === 'public' ? !!s.isPublic : !s.isPublic)) &&
       (!q || (s.title + ' ' + s.composer + ' ' + (s.description || '')).toLowerCase().includes(q))
     );
 
@@ -195,6 +198,7 @@ App.ready(user => {
           genreEl.value = '';
           levelEl.value = '';
           statusEl.value = '';
+          if (pubEl) pubEl.value = '';
           draw();
         }
       });
@@ -276,10 +280,14 @@ App.ready(user => {
     }));
 
     App.$$('[data-toggle]', list).forEach(b => b.addEventListener('click', () => {
+      App.setBusy(b, true, 'Đang lưu…');
       API.update('songs', +b.dataset.toggle, { status: b.dataset.next }).then(() => {
         App.toast('Đã cập nhật trạng thái bài hát.', 'success');
         load();
-      }).catch(e => App.toast(e.message, 'error'));
+      }).catch(e => {
+        App.setBusy(b, false);
+        App.toast(e.message, 'error');
+      });
     }));
 
     App.$$('[data-archive]', list).forEach(b => b.addEventListener('click', () => {
@@ -291,18 +299,26 @@ App.ready(user => {
         okLabel: 'Lưu trữ'
       }).then(ok => {
         if (!ok) return;
+        App.setBusy(b, true, 'Đang lưu…');
         API.update('songs', s.id, { status: 'archived' }).then(() => {
           App.toast('Đã lưu trữ bài hát.', 'success');
           load();
-        }).catch(e => App.toast(e.message, 'error'));
+        }).catch(e => {
+          App.setBusy(b, false);
+          App.toast(e.message, 'error');
+        });
       });
     }));
 
     App.$$('[data-restore]', list).forEach(b => b.addEventListener('click', () => {
+      App.setBusy(b, true, 'Đang lưu…');
       API.update('songs', +b.dataset.restore, { status: 'active' }).then(() => {
         App.toast('Đã khôi phục bài hát.', 'success');
         load();
-      }).catch(e => App.toast(e.message, 'error'));
+      }).catch(e => {
+        App.setBusy(b, false);
+        App.toast(e.message, 'error');
+      });
     }));
   }
 
@@ -347,7 +363,7 @@ App.ready(user => {
   App.$('#addBtn').addEventListener('click', () => openForm());
   const reDraw = App.debounce(() => { if (songs.length) draw(); }, 200);
   qEl.addEventListener('input', reDraw);
-  [genreEl, levelEl, statusEl].forEach(el => el.addEventListener('change', reDraw));
+  [genreEl, levelEl, statusEl, pubEl].filter(Boolean).forEach(el => el.addEventListener('change', reDraw));
   window.addEventListener('pagehide', stopPlay);
 
   load();

@@ -209,6 +209,7 @@ App.ready(user => {
   }
 
   function run() {
+    exportBtn.disabled = true;
     App.state(anStats, 'loading', { layout: 'rows', count: 1 });
     App.state(studentList, 'loading', { layout: 'rows', count: 3 });
     distState.innerHTML = '';
@@ -266,6 +267,7 @@ App.ready(user => {
   const reDraw = App.debounce(draw, 200);
   qEl.addEventListener('input', reDraw);
   [classFilter, examFilter, tierFilter].forEach(el => el.addEventListener('change', reDraw));
+  window.addEventListener('pageshow', e => { if (e.persisted) run(); });
 
   run();
 });

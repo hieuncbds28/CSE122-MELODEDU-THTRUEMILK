@@ -87,3 +87,29 @@ Trên `dev` trước PR, cả ba thành viên đều có commit JavaScript: SV1 
 Preview nhanh: mở `index.html` bằng Chrome/Edge/Firefox. Micro cần localhost/HTTPS; âm thanh cần một thao tác người dùng trước khi phát.
 
 Đăng nhập/mật khẩu chỉ là mô phỏng, dữ liệu LocalStorage chỉ nằm trong trình duyệt hiện tại. Chưa xác minh chất lượng âm thanh trên loa thật, micro thiết bị thật và dịch vụ email thật.
+
+## 8. Phần cập nhật bổ sung của SV2 (Vũ Đức Mạnh – MSV: 2551261052)
+
+- **Nhánh làm việc:** `feature/sv2-mock-api-m3` (tách từ `dev` sau PR #10, tuân thủ Conventional Commits).
+- **Pull Request SV2 (Mốc 3) → `dev`:** https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/13
+- **Nâng cấp tầng Mock API (`js/api.js`, tương thích ngược 100% với 13 bảng trong `db.json` & `js/seed.js`):**
+  - Bổ sung `API.loadFromJson(url)` và tự động khởi tạo từ `db.json` khi chạy qua `http:`/`https:`, tự động fallback an toàn sang `js/seed.js` khi mở `file://` hoặc gặp lỗi mạng/404.
+  - Bổ sung phân trang `_page`/`_limit` trong `API.list`, alias `API.patch`, kiểm tra định dạng object đầu vào và kiểm tra trùng email khi tạo tài khoản mới.
+  - Bổ sung kiểm tra phân quyền vai trò ở tầng API giả lập (`API.can`) ngăn thao tác ghi trái quyền giữa Khách / Học sinh / Giáo viên / Quản trị.
+- **Hoàn thiện nghiệp vụ & tương tác trên 7/7 màn hình SV2:**
+  - `teacher-exam-manage.html` / `teacher-exams.js`: hoàn thiện đầy đủ quy trình `Input → Validation → Processing → Result → Explanation → Chấp nhận / Sửa / Loại bỏ → Lưu` (lưu thành đề mới hoặc thêm câu đã duyệt vào đề có sẵn).
+  - `teacher-theory-manage.html` / `teacher-theory.js`: thêm modal xem trước bài giảng kèm khuông nhạc Canvas (`Staff.draw`) và chống bấm đúp khi đổi trạng thái.
+  - `teacher-song-manage.html` / `teacher-songs.js`: bổ sung bộ lọc chế độ công khai (`#pubFilter`) và chống bấm đúp khi chuyển trạng thái.
+  - `teacher-listening-grading.html` / `teacher-grading.js`: tự khóa ô điểm khi chọn `Từ chối` bài nộp.
+  - `teacher-dashboard.html`, `teacher-class-analysis.html`, `student-listening-test.html`: thêm nút làm mới dữ liệu, tự đồng bộ trên `pageshow`, khóa nút xuất CSV lúc tải, cuộn tới bảng bài nộp mới tạo và chống bấm đúp khi hủy bài.
+- **Kết quả kiểm thử E2E liên thông & tương thích ngược trên Chromium (`http://localhost:5500/`):**
+  - Luồng liên thông thực tế: Học sinh (`han.student@melodedu.vn`) làm & nộp bài `Nghe nốt đơn` → Giáo viên (`ha.teacher@melodedu.vn`) thấy bài mới `Đang chờ`, chấm `9/10` + nhận xét → F5 reload giữ nguyên dữ liệu → Dashboard và Phân tích lớp cập nhật đúng (`0` lỗi Console JS, `0` lỗi 404).
+  - Tương thích ngược SV1 (`student-dashboard.html`, `student-song-library.html`) và SV3 (`index.html`, `login.html`, `admin-dashboard.html`, `profile.html`): `0` lỗi Console JS, `0` lỗi 404; chặn quyền vai trò sang `403.html` hoạt động chuẩn.
+  - Kiểm tra mã nguồn: `grep -rn 'style="' pages/ index.html` → `0`, `grep -rn '<style' pages/ index.html` → `0`, `0` `TODO`/`FIXME`/`console.log`.
+  - Ghi chú môi trường: máy cá nhân SV2 chưa cài Node.js / Playwright CLI và Firefox nên kiểm thử tự động bộ `tests/*.cjs` đã được nhóm chạy đạt 5/5 trên `dev` (Mục 5) và SV2 kiểm thử trực tiếp toàn bộ luồng E2E trên Chromium.
+- **Ảnh chụp minh chứng Mốc 3 (`docs/screenshots/sv2-m3-*.png`):**
+  - `sv2-m3-student-submit.png` – Học sinh nộp bài tạo bản ghi `Đang chờ` mới trong Mock API.
+  - `sv2-m3-teacher-grading-flow.png` – Giáo viên chấm điểm `9/10` (`Hoàn thành`) và giữ nguyên sau F5 reload.
+  - `sv2-m3-teacher-analysis.png` – Trang Phân tích lớp cập nhật phổ điểm & biểu đồ sau khi chấm bài.
+  - `sv2-m3-exam-review-flow.png` – Quy trình Chấp nhận / Sửa / Loại bỏ từng câu hỏi sinh theo quy tắc trước khi lưu đề.
+
