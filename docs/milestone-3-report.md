@@ -91,6 +91,7 @@ Preview nhanh: mở `index.html` bằng Chrome/Edge/Firefox. Micro cần localho
 ## 8. Phần cập nhật bổ sung của SV2 (Vũ Đức Mạnh – MSV: 2551261052)
 
 - **Nhánh làm việc:** `feature/sv2-mock-api-m3` (tách từ `dev` sau PR #10, tuân thủ Conventional Commits).
+- **Pull Request SV2 (Mốc 3) → `dev`:** https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK/pull/13
 - **Nâng cấp tầng Mock API (`js/api.js`, tương thích ngược 100% với 13 bảng trong `db.json` & `js/seed.js`):**
   - Bổ sung `API.loadFromJson(url)` và tự động khởi tạo từ `db.json` khi chạy qua `http:`/`https:`, tự động fallback an toàn sang `js/seed.js` khi mở `file://` hoặc gặp lỗi mạng/404.
   - Bổ sung phân trang `_page`/`_limit` trong `API.list`, alias `API.patch`, kiểm tra định dạng object đầu vào và kiểm tra trùng email khi tạo tài khoản mới.
