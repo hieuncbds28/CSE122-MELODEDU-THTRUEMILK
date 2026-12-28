@@ -396,14 +396,31 @@
 
   // ---------------- Boot ----------------
   function finish(ok) { App.ok = ok; App._done = true; if (ok) App._q.forEach(cb => { try { cb(App.user); } catch (e) { console.error(e); App.toast('Có lỗi khi khởi tạo trang: ' + e.message, 'error'); } }); App._q = []; }
-  function boot() {
+  async function boot() {
     applyTheme();
     const layout = document.body.dataset.layout;
     const roles = (document.body.dataset.roles || '').split(',').filter(Boolean);
     let session = Auth.session();
-    if (session && Settings.get().apiMode === 'local') { // phiên cũ nhưng tài khoản đã bị xóa/khóa -> đăng xuất
-      const u = API.peek('users').find(x => x.id === session.id);
-      if (!u || u.status !== 'active') { Auth.logout(); session = null; } else if (u.name !== session.name || u.role !== session.role) session = Auth.snapshot(u);
+    if (session && (layout === 'app' || Settings.get().apiMode === 'local')) {
+      let user;
+      if (Settings.get().apiMode === 'local') {
+        user = API.peek('users').find(x => x.id === session.id);
+      } else {
+        try {
+          user = (await API.list('users', { id: session.id }, { noSim: true }))[0];
+        } catch (error) {
+          App.state(document.querySelector('main'), 'error', {
+            message: error.message, onRetry: () => location.reload()
+          });
+          return finish(false);
+        }
+      }
+      if (!user || user.status !== 'active') {
+        Auth.logout();
+        session = null;
+      } else {
+        session = Auth.snapshot(user);
+      }
     }
     App.user = session;
     if (layout === 'app') {
