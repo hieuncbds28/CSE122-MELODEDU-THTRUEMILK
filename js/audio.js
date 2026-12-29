@@ -253,10 +253,77 @@
     } catch (e) { }
   }
 
+  /** Giải mã tệp âm thanh (.mp3/.wav/.ogg/.m4a) cục bộ bằng Web Audio */
+  function decodeAudioFile(file) {
+    if (!file || typeof file.arrayBuffer !== 'function') {
+      return Promise.reject(new Error('Trình duyệt không hỗ trợ đọc tệp âm thanh này.'));
+    }
+    var c = ensure();
+    return file.arrayBuffer().then(function (buf) {
+      return c.decodeAudioData(buf);
+    });
+  }
+
+  /** Trích xuất chuỗi nốt chính từ AudioBuffer (tự động đưa vào quãng C4–C6 của bàn phím) */
+  function extractNotesFromBuffer(audioBuffer, opts) {
+    opts = opts || {};
+    var sr = audioBuffer.sampleRate;
+    var ch0 = audioBuffer.getChannelData(0);
+    var ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
+    var maxSec = opts.maxSec || 45;
+    var totalLen = Math.min(ch0.length, Math.floor(sr * maxSec));
+    var frameSize = 2048;
+    var hopSec = 0.1;
+    var hop = Math.max(512, Math.floor(sr * hopSec));
+    var bpm = opts.bpm || 90;
+    var maxNotes = opts.maxNotes || 32;
+    var minMidi = opts.minMidi !== undefined ? opts.minMidi : 60; // C4
+    var maxMidi = opts.maxMidi !== undefined ? opts.maxMidi : 84; // C6
+    var frame = new Float32Array(frameSize);
+    var raw = [];
+
+    for (var pos = 0; pos + frameSize <= totalLen; pos += hop) {
+      for (var i = 0; i < frameSize; i++) {
+        frame[i] = ch1 ? (ch0[pos + i] + ch1[pos + i]) * 0.5 : ch0[pos + i];
+      }
+      var f = autoCorrelate(frame, sr);
+      if (f > 0) {
+        var m = freqToNote(f).midi;
+        while (m < minMidi) m += 12;
+        while (m > maxMidi) m -= 12;
+        raw.push(m);
+      } else {
+        raw.push(-1);
+      }
+    }
+
+    var notes = [];
+    var cur = -1, run = 0;
+    function flush() {
+      if (cur >= 0 && run >= 2) {
+        var beats = (run * hopSec) * (bpm / 60);
+        var d = beats < 0.75 ? 0.5 : (beats < 1.35 ? 1 : (beats < 1.8 ? 1.5 : 2));
+        notes.push({ n: fromMidi(cur), d: d });
+      }
+    }
+    for (var j = 0; j < raw.length; j++) {
+      if (raw[j] === cur) {
+        run++;
+      } else {
+        flush();
+        if (notes.length >= maxNotes) break;
+        cur = raw[j];
+        run = 1;
+      }
+    }
+    if (notes.length < maxNotes) flush();
+    return { notes: notes, durationSec: Math.round((totalLen / sr) * 10) / 10 };
+  }
+
   global.MelodAudio = {
     ensure: ensure, freq: freq, toMidi: toMidi, fromMidi: fromMidi, label: label, fullLabel: fullLabel, isValid: isValid, parse: parse,
     playNote: playNote, playSequence: playSequence, click: click, Metronome: Metronome, setVolume: setVolume, stopAll: stopAll,
-    listenPitch: listenPitch, freqToNote: freqToNote, SOLFEGE: SOLFEGE,
+    listenPitch: listenPitch, freqToNote: freqToNote, decodeAudioFile: decodeAudioFile, extractNotesFromBuffer: extractNotesFromBuffer, SOLFEGE: SOLFEGE,
     /** "C4:1, D4:0.5" -> [{n,d}] ; ném lỗi nếu sai cú pháp */
     parseNotes: function (text) {
       var items = String(text).split(/[\s,;]+/).filter(Boolean);

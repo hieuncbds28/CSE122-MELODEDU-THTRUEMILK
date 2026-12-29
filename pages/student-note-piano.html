@@ -22,7 +22,8 @@
     <div id="panel-free" class="tabpanel" role="tabpanel" aria-labelledby="tab-free" hidden><p class="muted">Chơi tự do rồi bấm <strong>Lưu giai điệu</strong> để tạo bản nhạc của riêng bạn. Khuông nhạc giữ 16 nốt gần nhất.</p><h3>Giai điệu đã lưu của tôi</h3><div id="mySheets"></div></div>
     <div id="panel-sample" class="tabpanel" role="tabpanel" aria-labelledby="tab-sample" hidden>
       <div class="toolbar"><label class="sr-only" for="sheetSel">Chọn bài</label><select id="sheetSel"></select>
-      <label for="tempo" class="small">Tốc độ <strong id="tempoVal">100</strong> BPM</label><input class="w-160" type="range" id="tempo" min="40" max="160" value="100"></div>
+      <label for="tempo" class="small">Tốc độ <strong id="tempoVal">100</strong> BPM</label><input class="w-160" type="range" id="tempo" min="40" max="160" value="100">
+      <button class="btn btn-outline-primary" id="sUploadBtn" type="button">📤 Tải bài hát lên</button></div>
       <div class="row mb"><button class="btn btn-primary" id="sPlay" type="button">▶ Phát cả bài</button><button class="btn" id="sStop" type="button">⏹ Dừng</button><button class="btn" id="sPrev" type="button">⏮ Lùi</button><button class="btn" id="sNext" type="button">⏭ Bước tiếp</button><button class="btn btn-accent" id="sPractice" type="button">🎯 Tập chơi theo</button></div>
       <div class="progress mb" aria-hidden="true"><span id="sBar"></span></div><div id="sMsg" class="alert alert-info" role="status">Chọn bài và bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.</div></div>
     <div id="panel-cards" class="tabpanel" role="tabpanel" aria-labelledby="tab-cards" hidden>
