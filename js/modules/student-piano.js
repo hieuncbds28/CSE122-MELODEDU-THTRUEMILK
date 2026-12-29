@@ -56,7 +56,22 @@ App.ready(user => {
 
   // ================= CÁCH 3: BÀI MẪU TỪNG BƯỚC =================
   const msg = $('#sMsg'), sel = $('#sheetSel');
+  const origAudioWrap = $('#origAudioWrap'), origAudio = $('#origAudio'), origAudioTitle = $('#origAudioTitle');
+  const uploadedAudioUrls = {};
   const setMsg = (html, type) => { msg.className = 'alert alert-' + (type || 'info'); msg.innerHTML = html; };
+  function syncOrigAudio(s) {
+    if (!origAudioWrap || !origAudio) return;
+    const url = s && uploadedAudioUrls[s.id];
+    if (url) {
+      origAudioWrap.classList.remove('hidden');
+      if (origAudioTitle) origAudioTitle.textContent = '🎵 Nhạc gốc: ' + s.title;
+      if (origAudio.src !== url) origAudio.src = url;
+    } else {
+      origAudio.pause();
+      origAudio.removeAttribute('src');
+      origAudioWrap.classList.add('hidden');
+    }
+  }
   function stopPlayer() { if (player) player.stop(); player = null; }
   function drawSheet(extra) { Staff.draw(staff, seq, Object.assign({ beats: 4 }, extra || {})); }
   function setProgress(n) { $('#sBar').style.width = (seq.length ? Math.round(n / seq.length * 100) : 0) + '%'; }
@@ -78,6 +93,7 @@ App.ready(user => {
     const s = sheets.find(x => x.id === id) || sheets[0]; if (!s) return;
     stopPlayer(); practicing = false; kb.set('hints', []); sheet = s; seq = s.notes; stepIdx = -1; sel.value = s.id;
     $('#tempo').value = s.bpm; $('#tempoVal').textContent = s.bpm; setProgress(0);
+    syncOrigAudio(s);
     if (mode === 'sample') drawSheet();
     if (!quiet) setMsg(`Đã chọn “${App.esc(s.title)}” – ${seq.length} nốt. Bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.`);
     else setMsg('Chọn bài và bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.');
@@ -107,37 +123,52 @@ App.ready(user => {
   function openUploadModal() {
     stopPlayer();
     let previewPlayer = null;
+    let decodedAudio = null;
+    let uploadedFileUrl = null;
     const stopPreview = () => { if (previewPlayer) previewPlayer.stop(); previewPlayer = null; };
     const body = `<form id="upSongForm" novalidate>
-      <p class="small muted">Chọn tệp âm thanh (<code>.mp3</code>, <code>.wav</code>, <code>.ogg</code>) để tự trích xuất giai điệu cục bộ, hoặc tải tệp bản nhạc (<code>.txt</code>, <code>.json</code>) / nhập trực tiếp chuỗi nốt.</p>
+      <p class="small muted">Chọn tệp âm thanh (<code>.mp3</code>, <code>.wav</code>, <code>.ogg</code>) để lọc dải giai điệu cục bộ và phát kèm nhạc gốc toàn bài, hoặc tải tệp bản nhạc (<code>.txt</code>, <code>.json</code>) / nhập trực tiếp chuỗi nốt.</p>
       <div class="form-grid">
         <div class="field">
           <label for="upTitle">Tên bài hát <span class="req" aria-hidden="true">*</span></label>
-          <input id="upTitle" name="title" type="text" required aria-required="true" maxlength="80" placeholder="Ví dụ: Bài hát yêu thích của tôi">
+          <input id="upTitle" name="title" type="text" required aria-required="true" maxlength="80" placeholder="Ví dụ: Nơi này có anh">
           <span class="field-error" id="e_upTitle" role="alert"></span>
         </div>
         <div class="field">
           <label for="upBpm">Tốc độ (BPM) <span class="req" aria-hidden="true">*</span></label>
-          <input id="upBpm" name="bpm" type="number" min="40" max="200" value="90" required aria-required="true">
+          <input id="upBpm" name="bpm" type="number" min="40" max="200" value="96" required aria-required="true">
           <span class="field-error" id="e_upBpm" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="upStart">Bắt đầu trích từ giây</label>
+          <input id="upStart" name="startSec" type="number" min="0" max="600" value="0">
+          <span class="field-help">Nhập giây điệp khúc (vd: 45) để bỏ qua nhạc dạo đầu.</span>
+        </div>
+        <div class="field">
+          <label for="upMaxNotes">Số nốt trích tối đa</label>
+          <input id="upMaxNotes" name="maxNotes" type="number" min="8" max="200" value="96">
+          <span class="field-help">Tăng lên tới 200 nốt để lấy đoạn dài hơn.</span>
         </div>
       </div>
       <div class="field">
         <label for="upFile">Tải tệp bài hát từ máy (.mp3, .wav, .ogg, .txt, .json)</label>
-        <input id="upFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.txt,.json,audio/*,text/plain,application/json">
-        <span class="field-help">Tệp âm thanh được phân tích trực tiếp trên trình duyệt (tối đa 45 giây đầu, quy đổi về quãng C4–C6 để gõ trên bàn phím).</span>
+        <div class="input-group">
+          <input id="upFile" type="file" accept=".mp3,.wav,.ogg,.m4a,.txt,.json,audio/*,text/plain,application/json">
+          <button class="btn hidden" type="button" id="upReanalyzeBtn">🔄 Trích lại</button>
+        </div>
+        <span class="field-help">Hệ thống lọc dải tần giọng hát (250–1400 Hz) bằng Goertzel để bắt nốt chủ đạo và giữ bản nhạc gốc để phát hết bài.</span>
       </div>
       <div id="upStatus" class="alert alert-info hidden" role="status" aria-live="polite"></div>
       <div class="field">
         <label for="upNotes">Chuỗi nốt nhạc (nốt:phách) <span class="req" aria-hidden="true">*</span></label>
         <textarea id="upNotes" name="notes" rows="3" required aria-required="true" placeholder="Ví dụ: C4:1 D4:1 E4:1 G4:1 E4:2"></textarea>
-        <span class="field-help">Bạn có thể chỉnh sửa lại nốt sau khi trích xuất từ tệp âm thanh (tối thiểu 2 nốt).</span>
+        <span class="field-help">Với nhạc Pop có nhiều trống/hòa âm, bạn có thể đổi giây bắt đầu hoặc tinh chỉnh nốt ở ô này (tối thiểu 2 nốt).</span>
         <span class="field-error" id="e_upNotes" role="alert"></span>
       </div>
       <div class="t-staff-preview">
         <div class="row-between">
           <span class="small muted">Xem trước khuông nhạc</span>
-          <button class="btn btn-sm" type="button" id="upPlayBtn">🔊 Nghe thử</button>
+          <button class="btn btn-sm" type="button" id="upPlayBtn">🔊 Nghe thử nốt</button>
         </div>
         <canvas class="staff-canvas" id="upStaffPreview" role="img" aria-label="Xem trước khuông nhạc bài hát tải lên"></canvas>
       </div>
@@ -154,7 +185,10 @@ App.ready(user => {
     const form = $('#upSongForm', m.el);
     const titleEl = $('#upTitle', m.el);
     const bpmEl = $('#upBpm', m.el);
+    const startEl = $('#upStart', m.el);
+    const maxNotesEl = $('#upMaxNotes', m.el);
     const fileEl = $('#upFile', m.el);
+    const reanalyzeBtn = $('#upReanalyzeBtn', m.el);
     const notesEl = $('#upNotes', m.el);
     const statusEl = $('#upStatus', m.el);
     const staffCv = $('#upStaffPreview', m.el);
@@ -170,7 +204,7 @@ App.ready(user => {
     const redrawPreview = () => {
       try {
         const parsed = MelodAudio.parseNotes(notesEl.value);
-        Staff.draw(staffCv, parsed, { beats: 4 });
+        Staff.draw(staffCv, parsed.slice(0, 48), { beats: 4 });
       } catch (e) {
         Staff.draw(staffCv, [], { emptyText: 'Nhập chuỗi nốt hoặc chọn tệp để xem trước.' });
       }
@@ -178,10 +212,37 @@ App.ready(user => {
     setTimeout(redrawPreview, 40);
     notesEl.addEventListener('input', App.debounce(redrawPreview, 180));
 
+    function runExtraction(fileName) {
+      if (!decodedAudio) return;
+      const bpm = Math.max(40, Math.min(200, Number(bpmEl.value) || 96));
+      const startSec = Math.max(0, Number(startEl.value) || 0);
+      const maxNotes = Math.max(8, Math.min(200, Number(maxNotesEl.value) || 96));
+      setStatus('⏳ Đang lọc dải giai điệu và trích xuất nốt (xử lý cục bộ)…', 'info');
+      MelodAudio.extractNotesFromBuffer(decodedAudio, { bpm, startSec, maxNotes }).then(res => {
+        if (!res.notes.length) {
+          setStatus('Không nhận diện rõ giai điệu ở đoạn này. Hãy thử đổi "Bắt đầu trích từ giây" (vd: 30 hoặc 45) rồi bấm Trích lại.', 'warn');
+          return;
+        }
+        notesEl.value = res.notes.map(x => `${x.n}:${x.d}`).join(' ');
+        redrawPreview();
+        setStatus(`✔ Đã trích xuất ${res.notes.length} nốt từ giây ${res.startSec}s (tổng bài ${res.totalDurationSec}s – "${fileName}"). Bản nhạc gốc đã được gắn kèm để phát toàn bài!`, 'success');
+      }).catch(err => {
+        setStatus('Lỗi khi trích xuất giai điệu: ' + (err && err.message || err), 'error');
+      });
+    }
+
+    reanalyzeBtn.addEventListener('click', () => {
+      const f = fileEl.files && fileEl.files[0];
+      runExtraction(f ? f.name : 'tệp âm thanh');
+    });
+
     fileEl.addEventListener('change', () => {
       const file = fileEl.files && fileEl.files[0];
       if (!file) return;
       stopPreview();
+      decodedAudio = null;
+      uploadedFileUrl = null;
+      reanalyzeBtn.classList.add('hidden');
       const baseName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
       if (!titleEl.value.trim() && baseName) titleEl.value = baseName.slice(0, 80);
       const ext = (file.name.split('.').pop() || '').toLowerCase();
@@ -193,7 +254,7 @@ App.ready(user => {
           const arr = Array.isArray(obj) ? obj : (Array.isArray(obj && obj.notes) ? obj.notes : null);
           if (!arr || !arr.length) throw new Error('Tệp JSON cần chứa mảng notes hợp lệ (ví dụ [{"n":"C4","d":1}]).');
           if (obj.title && !titleEl.value.trim()) titleEl.value = String(obj.title).slice(0, 80);
-          if (obj.bpm) bpmEl.value = Number(obj.bpm) || 90;
+          if (obj.bpm) bpmEl.value = Number(obj.bpm) || 96;
           const formatted = arr.map(x => typeof x === 'string' ? x : `${x.n}:${x.d || 1}`).join(' ');
           MelodAudio.parseNotes(formatted);
           notesEl.value = formatted;
@@ -216,17 +277,12 @@ App.ready(user => {
       }
 
       // Tệp âm thanh (.mp3, .wav, .ogg, .m4a...)
-      setStatus('⏳ Đang phân tích giai điệu từ tệp âm thanh (xử lý cục bộ)…', 'info');
+      uploadedFileUrl = URL.createObjectURL(file);
+      setStatus('⏳ Đang giải mã tệp âm thanh…', 'info');
       MelodAudio.decodeAudioFile(file).then(audioBuf => {
-        const bpm = Math.max(40, Math.min(200, Number(bpmEl.value) || 90));
-        const res = MelodAudio.extractNotesFromBuffer(audioBuf, { bpm, maxNotes: 32 });
-        if (!res.notes.length) {
-          setStatus('Không nhận diện rõ giai điệu đơn âm trong tệp này (nhạc có nhiều nhạc cụ nền). Bạn có thể tự nhập chuỗi nốt ở ô bên dưới.', 'warn');
-          return;
-        }
-        notesEl.value = res.notes.map(x => `${x.n}:${x.d}`).join(' ');
-        redrawPreview();
-        setStatus(`✔ Đã trích xuất ${res.notes.length} nốt từ ${res.durationSec}s đầu của "${file.name}". Bạn có thể nghe thử, chỉnh sửa hoặc bấm Lưu & Tập chơi theo ngay!`, 'success');
+        decodedAudio = audioBuf;
+        reanalyzeBtn.classList.remove('hidden');
+        runExtraction(file.name);
       }).catch(err => {
         setStatus('Không giải mã được tệp âm thanh: ' + (err && err.message || 'định dạng không hỗ trợ.'), 'error');
       });
@@ -236,8 +292,8 @@ App.ready(user => {
       stopPreview();
       try {
         const parsed = MelodAudio.parseNotes(notesEl.value);
-        const bpm = Math.max(40, Math.min(200, Number(bpmEl.value) || 90));
-        previewPlayer = App.playOnStaff(staffCv, parsed, bpm, { beats: 4, onEnd: () => { previewPlayer = null; } });
+        const bpm = Math.max(40, Math.min(200, Number(bpmEl.value) || 96));
+        previewPlayer = App.playOnStaff(staffCv, parsed.slice(0, 48), bpm, { beats: 4, onEnd: () => { previewPlayer = null; } });
       } catch (e) {
         App.toast(e.message, 'error');
       }
@@ -273,6 +329,7 @@ App.ready(user => {
         ownerId: user.id,
         notes: parsed
       }).then(created => {
+        if (uploadedFileUrl) uploadedAudioUrls[created.id] = uploadedFileUrl;
         m.close();
         App.toast(`Đã lưu "${created.title}" (${parsed.length} nốt). Bắt đầu tập chơi theo!`, 'success');
         loadMine();

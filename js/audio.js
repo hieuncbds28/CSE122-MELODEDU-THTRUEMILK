@@ -264,60 +264,154 @@
     });
   }
 
-  /** Trích xuất chuỗi nốt chính từ AudioBuffer (tự động đưa vào quãng C4–C6 của bàn phím) */
+  /** Tính năng lượng tại tần số f (Hz) bằng thuật toán Goertzel */
+  function goertzelMag(buf, sr, targetFreq) {
+    var N = buf.length;
+    var k = Math.round((N * targetFreq) / sr);
+    var w = (2 * Math.PI * k) / N;
+    var coeff = 2 * Math.cos(w);
+    var s0 = 0, s1 = 0, s2 = 0;
+    for (var i = 0; i < N; i++) {
+      // Cửa sổ Hann giảm nhiễu biên
+      var win = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (N - 1)));
+      s0 = buf[i] * win + coeff * s1 - s2;
+      s2 = s1;
+      s1 = s0;
+    }
+    return Math.sqrt(Math.max(0, s1 * s1 + s2 * s2 - coeff * s1 * s2)) / N;
+  }
+
+  /** Lọc dải tần giai điệu/giọng hát (250Hz – 1400Hz) để loại trống bass & nhiễu cao */
+  function filterMelodyBand(audioBuffer, startSec, durationSec) {
+    var OAC = global.OfflineAudioContext || global.webkitOfflineAudioContext;
+    var sr = audioBuffer.sampleRate;
+    var s0 = Math.max(0, Math.min(audioBuffer.duration - 0.5, startSec || 0));
+    var dur = Math.min(audioBuffer.duration - s0, durationSec || audioBuffer.duration);
+    if (!OAC || dur <= 0) {
+      return Promise.resolve({ buffer: audioBuffer, startSec: s0, durationSec: dur });
+    }
+    var targetSr = Math.min(sr, 22050);
+    var length = Math.max(1, Math.floor(dur * targetSr));
+    var off = new OAC(1, length, targetSr);
+    var src = off.createBufferSource();
+    src.buffer = audioBuffer;
+    var hp = off.createBiquadFilter();
+    hp.type = 'highpass'; hp.frequency.value = 250; hp.Q.value = 0.8;
+    var lp = off.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = 0.8;
+    src.connect(hp); hp.connect(lp); lp.connect(off.destination);
+    src.start(0, s0, dur);
+    return off.startRendering().then(function (rendered) {
+      return { buffer: rendered, startSec: s0, durationSec: Math.round(dur * 10) / 10 };
+    }).catch(function () {
+      return { buffer: audioBuffer, startSec: s0, durationSec: Math.round(dur * 10) / 10 };
+    });
+  }
+
+  /**
+   * Trích xuất chuỗi nốt chính từ AudioBuffer (hỗ trợ cả nhạc đơn âm lẫn bài hát nhiều nhạc cụ):
+   * - Lọc dải tần giọng hát/giai điệu (250–1400 Hz)
+   * - Dùng phổ bán cung Goertzel có trọng số họa âm bậc 2 (f + 0.45*2f) để bắt nốt chủ đạo
+   * - Tự động đưa vào quãng C4–C6 của bàn phím
+   */
   function extractNotesFromBuffer(audioBuffer, opts) {
     opts = opts || {};
-    var sr = audioBuffer.sampleRate;
-    var ch0 = audioBuffer.getChannelData(0);
-    var ch1 = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : null;
-    var maxSec = opts.maxSec || 45;
-    var totalLen = Math.min(ch0.length, Math.floor(sr * maxSec));
-    var frameSize = 2048;
-    var hopSec = 0.1;
-    var hop = Math.max(512, Math.floor(sr * hopSec));
-    var bpm = opts.bpm || 90;
-    var maxNotes = opts.maxNotes || 32;
+    var startSec = Math.max(0, Number(opts.startSec) || 0);
+    var maxSec = opts.maxSec ? Number(opts.maxSec) : audioBuffer.duration;
+    var bpm = Number(opts.bpm) || 96;
+    var maxNotes = Number(opts.maxNotes) || 96;
     var minMidi = opts.minMidi !== undefined ? opts.minMidi : 60; // C4
     var maxMidi = opts.maxMidi !== undefined ? opts.maxMidi : 84; // C6
-    var frame = new Float32Array(frameSize);
-    var raw = [];
 
-    for (var pos = 0; pos + frameSize <= totalLen; pos += hop) {
-      for (var i = 0; i < frameSize; i++) {
-        frame[i] = ch1 ? (ch0[pos + i] + ch1[pos + i]) * 0.5 : ch0[pos + i];
+    return filterMelodyBand(audioBuffer, startSec, maxSec).then(function (res) {
+      var buf = res.buffer;
+      var sr = buf.sampleRate;
+      var data = buf.getChannelData(0);
+      var frameSize = 2048;
+      var hopSec = 0.14;
+      var hop = Math.max(512, Math.floor(sr * hopSec));
+      var frame = new Float32Array(frameSize);
+      var candidates = [];
+      for (var m = 55; m <= 84; m++) { // G3..C6
+        var f1 = 440 * Math.pow(2, (m - 69) / 12);
+        candidates.push({ midi: m, f1: f1, f2: f1 * 2 });
       }
-      var f = autoCorrelate(frame, sr);
-      if (f > 0) {
-        var m = freqToNote(f).midi;
-        while (m < minMidi) m += 12;
-        while (m > maxMidi) m -= 12;
-        raw.push(m);
-      } else {
-        raw.push(-1);
-      }
-    }
 
-    var notes = [];
-    var cur = -1, run = 0;
-    function flush() {
-      if (cur >= 0 && run >= 2) {
-        var beats = (run * hopSec) * (bpm / 60);
-        var d = beats < 0.75 ? 0.5 : (beats < 1.35 ? 1 : (beats < 1.8 ? 1.5 : 2));
-        notes.push({ n: fromMidi(cur), d: d });
+      var raw = [];
+      for (var pos = 0; pos + frameSize <= data.length; pos += hop) {
+        var rms = 0;
+        for (var i = 0; i < frameSize; i++) {
+          var v = data[pos + i];
+          frame[i] = v;
+          rms += v * v;
+        }
+        rms = Math.sqrt(rms / frameSize);
+        if (rms < 0.015) {
+          raw.push(-1);
+          continue;
+        }
+        // Thử autoCorrelate trước cho âm thanh đơn âm rõ, kết hợp Goertzel cho nhạc hòa âm
+        var ac = autoCorrelate(frame, sr);
+        var bestMidi = -1;
+        if (ac > 0) {
+          var acMidi = freqToNote(ac).midi;
+          var bestScore = -1;
+          for (var c = 0; c < candidates.length; c++) {
+            var cand = candidates[c];
+            var score = goertzelMag(frame, sr, cand.f1) + 0.45 * goertzelMag(frame, sr, cand.f2);
+            if (cand.midi === acMidi) score *= 1.35;
+            if (score > bestScore) { bestScore = score; bestMidi = cand.midi; }
+          }
+        } else {
+          var bestScore2 = -1;
+          for (var c2 = 0; c2 < candidates.length; c2++) {
+            var cand2 = candidates[c2];
+            var sc2 = goertzelMag(frame, sr, cand2.f1) + 0.45 * goertzelMag(frame, sr, cand2.f2);
+            if (sc2 > bestScore2) { bestScore2 = sc2; bestMidi = cand2.midi; }
+          }
+        }
+        if (bestMidi >= 0) {
+          while (bestMidi < minMidi) bestMidi += 12;
+          while (bestMidi > maxMidi) bestMidi -= 12;
+          raw.push(bestMidi);
+        } else {
+          raw.push(-1);
+        }
       }
-    }
-    for (var j = 0; j < raw.length; j++) {
-      if (raw[j] === cur) {
-        run++;
-      } else {
-        flush();
-        if (notes.length >= maxNotes) break;
-        cur = raw[j];
-        run = 1;
+
+      // Lọc nhiễu trung vị 3 khung (median-like smoothing) để giữ nốt ổn định
+      var smooth = raw.slice();
+      for (var k = 1; k < raw.length - 1; k++) {
+        if (raw[k - 1] === raw[k + 1] && raw[k] !== raw[k - 1]) smooth[k] = raw[k - 1];
       }
-    }
-    if (notes.length < maxNotes) flush();
-    return { notes: notes, durationSec: Math.round((totalLen / sr) * 10) / 10 };
+
+      var notes = [];
+      var cur = -1, run = 0;
+      function flush() {
+        if (cur >= 0 && run >= 2) {
+          var beats = (run * hopSec) * (bpm / 60);
+          var d = beats < 0.7 ? 0.5 : (beats < 1.35 ? 1 : (beats < 1.85 ? 1.5 : 2));
+          notes.push({ n: fromMidi(cur), d: d });
+        }
+      }
+      for (var j = 0; j < smooth.length; j++) {
+        if (smooth[j] === cur) {
+          run++;
+        } else {
+          flush();
+          if (notes.length >= maxNotes) break;
+          cur = smooth[j];
+          run = 1;
+        }
+      }
+      if (notes.length < maxNotes) flush();
+      return {
+        notes: notes,
+        startSec: res.startSec,
+        durationSec: res.durationSec,
+        totalDurationSec: Math.round(audioBuffer.duration * 10) / 10
+      };
+    });
   }
 
   global.MelodAudio = {

@@ -396,4 +396,5 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .t-rhythm-panel { display: grid; gap: .85rem; }
 .t-tap-stats { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .t-q-rejected { opacity: .55; border-style: dashed; }
+.t-audio-player { width: 100%; display: block; }
 
