@@ -537,8 +537,24 @@ App.ready(user => {
   });
   drawDots(-1);
 
-  // ================= TAB 3: AI-1 HÁT THỬ =================
+  // ================= TAB 3: LUYỆN PHÍM =================
+  function loadKeyPractice() {
+    const box = App.$('#keyPracticeList');
+    App.load(box, () => API.list('sheetNotes'), rows => {
+      const available = rows.filter(s => Array.isArray(s.notes) && s.notes.length >= 2 && (!s.ownerId || String(s.ownerId) === String(user.id)));
+      box.innerHTML = available.length ? `<div class="grid grid-cards">${available.map(s => `<article class="card item-card">
+        <div class="meta"><span class="badge badge-primary">${s.ownerId ? 'Giai điệu của tôi' : 'Giai điệu mẫu'}</span><span class="badge">${s.notes.length} nốt · ${s.bpm} BPM</span></div>
+        <h3>${App.esc(s.title)}</h3><p class="small muted m-0">${s.notes.slice(0, 12).map(x => x.n).join(' – ')}${s.notes.length > 12 ? '…' : ''}</p>
+        <div class="actions"><a class="btn btn-sm btn-primary" href="student-note-piano.html?tab=sample&amp;sheet=${s.id}&amp;practice=1">🎹 Luyện phím</a></div>
+      </article>`).join('')}</div>` : '<p class="muted">Chưa có giai điệu phù hợp. Bạn có thể thêm giai điệu riêng trong Bàn phím nốt nhạc.</p>';
+    }, { layout: 'cards', count: 3, empty: { icon: '🎹', title: 'Chưa có giai điệu', text: 'Hãy thêm giai điệu trong Bàn phím nốt nhạc.' } });
+  }
+
+  // ================= TAB 4: AI-1 HÁT THỬ =================
   const targetSel = App.$('#targetSel');
+  const pitchCanvas = App.$('#pitchChart');
+  const pitchChart = new PitchChart(pitchCanvas);
+  pitchCanvas._pitchChart = pitchChart;
   let listener = null;
   for (let m = 48; m <= 72; m++) {
     const n = MelodAudio.fromMidi(m);
@@ -551,24 +567,33 @@ App.ready(user => {
     m.className = 'alert alert-' + (type || 'info');
     m.innerHTML = html;
   };
+  function showPitchSummary(summary, final) {
+    App.$('#pNote').textContent = summary.count ? summary.accuracy + '/100' : '—';
+    App.$('#pInfo').textContent = summary.count ? `Sai số trung bình ${summary.avgAbs} cent · ${summary.count} mẫu giọng` : 'Chưa nghe thấy gì';
+    App.$('#pResult').textContent = summary.count ? `Cao hơn nốt chuẩn: ${summary.high} mẫu · Thấp hơn: ${summary.low} mẫu · Nốt gần nhất: ${MelodAudio.label(summary.nearest)}` : '';
+    if (final) pMsg(App.esc(summary.advice), summary.accuracy >= 80 ? 'success' : 'warn');
+  }
   App.$('#tPlay').addEventListener('click', () => {
-    try {
-      MelodAudio.playNote(targetSel.value, 1.6);
-    } catch (e) {
-      pMsg(App.esc(e.message), 'error');
-    }
+    try { MelodAudio.playNote(targetSel.value, 1.6); } catch (e) { pMsg(App.esc(e.message), 'error'); }
+  });
+  targetSel.addEventListener('change', () => {
+    if (listener) { pitchChart.start(MelodAudio.freq(targetSel.value)); showPitchSummary({ count: 0 }, false); pMsg('Đã đổi nốt mục tiêu. Hãy hát lại từ đầu.'); }
   });
 
-  function stopSing() {
+  function stopSing(showResult) {
     if (listener) listener.stop();
     listener = null;
     App.$('#tStart').disabled = false;
     App.$('#tStop').disabled = true;
-    App.$('#needle').style.left = '50%';
+    if (showResult) showPitchSummary(pitchChart.summary(), true);
   }
 
   function startSing() {
-    stopSing();
+    stopSing(false);
+    pitchChart.start(MelodAudio.freq(targetSel.value));
+    App.$('#pNote').textContent = '—';
+    App.$('#pInfo').textContent = 'Chưa nghe thấy gì';
+    App.$('#pResult').textContent = '';
     App.$('#tStart').disabled = true;
     App.$('#tStop').disabled = false;
     pMsg('🎤 Đang chờ micro… hãy cho phép trình duyệt dùng micro.');
@@ -578,26 +603,19 @@ App.ready(user => {
       const now = performance.now();
       if (now - last < 80) return;
       last = now;
+      pitchChart.add(f, targetF());
       if (f < 0) {
         App.$('#pNote').textContent = '—';
         App.$('#pInfo').textContent = 'Chưa nghe thấy giọng hát (hãy hát to và rõ hơn)';
         return;
       }
-      const r = MelodAudio.freqToNote(f);
-      const diff = 1200 * Math.log2(f / targetF());
-      const clamp = Math.max(-100, Math.min(100, diff));
-      App.$('#pNote').textContent = MelodAudio.label(r.note);
-      App.$('#pInfo').textContent = `${f.toFixed(1)} Hz · ${r.note} (${r.cents >= 0 ? '+' : ''}${r.cents} cent so với nốt gần nhất)`;
-      App.$('#needle').style.left = (50 + clamp / 2) + '%';
-      if (Math.abs(diff) <= 25) {
-        pMsg(`✔ Rất chuẩn! Bạn đang hát đúng nốt ${MelodAudio.label(targetSel.value)} (lệch ${Math.round(diff)} cent).`, 'success');
-      } else if (Math.abs(diff) > 600) {
-        pMsg(`Bạn đang hát khác nốt mục tiêu khá xa (nốt gần nhất: ${MelodAudio.label(r.note)}). Hãy nghe lại nốt chuẩn.`, 'warn');
-      } else {
-        pMsg(`${diff > 0 ? '⬆ Cao hơn' : '⬇ Thấp hơn'} nốt chuẩn ${Math.abs(Math.round(diff))} cent – ${diff > 0 ? 'hãy hạ giọng xuống một chút.' : 'hãy nâng giọng lên một chút.'}`, 'warn');
-      }
+      const summary = pitchChart.summary();
+      App.$('#pNote').textContent = summary.accuracy + '/100';
+      App.$('#pInfo').textContent = `Sai số trung bình ${summary.avgAbs} cent · ${summary.count} mẫu giọng`;
+      if (Math.abs(summary.avgCents) <= 25) pMsg('✔ Cao độ đang chuẩn. Giữ giọng ổn định thêm vài giây.', 'success');
+      else pMsg(`${summary.avgCents > 0 ? '⬆ Giọng đang cao hơn' : '⬇ Giọng đang thấp hơn'} nốt chuẩn. ${summary.avgCents > 0 ? 'Hãy hạ giọng nhẹ.' : 'Hãy nâng giọng nhẹ.'}`, 'warn');
     }, err => {
-      stopSing();
+      stopSing(false);
       pMsg(`Không dùng được micro: ${App.esc(err.message)}<div class="row mt"><button class="btn btn-sm" type="button" id="sRetry">↻ Thử lại</button><button class="btn btn-sm" type="button" id="sManual">Dùng thủ công</button></div>`, 'error');
       const retryBtn = App.$('#sRetry');
       const manualBtn = App.$('#sManual');
@@ -612,18 +630,16 @@ App.ready(user => {
   }
 
   App.$('#tStart').addEventListener('click', startSing);
-  App.$('#tStop').addEventListener('click', () => {
-    stopSing();
-    pMsg('Đã dừng nghe micro.', 'info');
-  });
+  App.$('#tStop').addEventListener('click', () => { stopSing(true); });
 
   // ================= TABS =================
-  const initialTab = ['exam', 'rhythm', 'sing'].includes(App.qs('tab')) ? App.qs('tab') : 'exam';
+  const initialTab = ['exam', 'rhythm', 'keys', 'sing'].includes(App.qs('tab')) ? App.qs('tab') : 'exam';
   App.tabs(App.$('[role="tablist"]').parentNode, {
     initial: initialTab,
     onChange: name => {
       currentTab = name;
       stopPlay();
+      if (name === 'keys') loadKeyPractice();
       if (name !== 'rhythm') stopMetro();
       if (name !== 'sing') stopSing();
     }

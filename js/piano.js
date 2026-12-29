@@ -9,7 +9,26 @@
   'use strict';
   var WHITE_PC = [0, 2, 4, 5, 7, 9, 11];
   var BLACK_AFTER = [0, 2, 5, 7, 9];          // sau C, D, F, G, A mới có phím đen
-  var KEYMAP = { a: 'C4', w: 'C#4', s: 'D4', e: 'D#4', d: 'E4', f: 'F4', t: 'F#4', g: 'G4', y: 'G#4', h: 'A4', u: 'A#4', j: 'B4', k: 'C5', o: 'C#5', l: 'D5', p: 'D#5', ';': 'E5', "'": 'F5' };
+  var WHITE_KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'z', 'x', 'c', 'v', 'b', 'n', 'm'];
+  var BLACK_KEYS = ['!', '@', '#', '$', '%', '^', '*', '(', ')', 'Q', 'W', 'E', 'T', 'Y', 'I', 'O', 'P', 'S', 'D', 'G', 'H', 'L', 'Z', 'C', 'V'];
+  var KEYMAP = {};
+  [48, 60, 72, 84, 96].forEach(function(base, octave) {
+    [0, 2, 4, 5, 7, 9, 11].forEach(function(pc, i) {
+      var key = WHITE_KEYS[(octave * 7) + i];
+      if (key) KEYMAP[key] = MelodAudio.fromMidi(base + pc);
+    });
+    [1, 3, 6, 8, 10].forEach(function(pc, i) {
+      KEYMAP[BLACK_KEYS[(octave * 5) + i]] = MelodAudio.fromMidi(base + pc);
+    });
+  });
+  KEYMAP.m = MelodAudio.fromMidi(108);
+  function eventKey(e) {
+    if (!e.shiftKey) return e.key;
+    if (/^Digit[0-9]$/.test(e.code)) return '!@#$%^&*()'[Number(e.code.slice(-1)) - 1];
+    if (/^Key[A-Z]$/.test(e.code)) return e.code.slice(-1);
+    return e.key;
+  }
+
   var registry = [];
 
   function css(name, fb) { var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fb; }
@@ -35,7 +54,7 @@
       midi++;
     }
     this.whites = whites; this.blacks = blacks;
-    this.keyOf = {}; Object.keys(KEYMAP).forEach(function (k) { this.keyOf[KEYMAP[k]] = k.toUpperCase(); }, this);
+    this.keyOf = {}; Object.keys(KEYMAP).forEach(function (k) { this.keyOf[KEYMAP[k]] = k; }, this);
   };
 
   P.has = function (n) { return this.whites.concat(this.blacks).some(function (k) { return k.note === n; }); };
@@ -91,7 +110,7 @@
       }
     });
     this.c.setAttribute('role', 'application');
-    this.c.setAttribute('aria-label', 'Bàn phím piano. Nhấn chuột, chạm màn hình hoặc dùng các phím A S D F G H J K L trên bàn phím máy tính để chơi.');
+    this.c.setAttribute('aria-label', 'Bàn phím piano 5 octave từ C3 đến C8. Nhấn chuột, chạm màn hình hoặc dùng phím tắt in trên từng phím. Phím đen cần giữ Shift.');
   };
 
   P.hit = function (e) {
@@ -132,9 +151,9 @@
       return !enabled || enabled();
     }
     document.addEventListener('keydown', function (e) {
-      if (e.repeat || !ok(e)) return; var n = KEYMAP[e.key.toLowerCase()]; if (n && self.has(n)) { e.preventDefault(); self.press(n); }
+      if (e.repeat || !ok(e)) return; var n = KEYMAP[eventKey(e)]; if (n && self.has(n)) { e.preventDefault(); self.press(n); }
     });
-    document.addEventListener('keyup', function (e) { var n = KEYMAP[e.key.toLowerCase()]; if (n && self.pressed[n]) self.release(n); });
+    document.addEventListener('keyup', function (e) { var n = KEYMAP[eventKey(e)]; if (n && self.pressed[n]) self.release(n); });
     window.addEventListener('blur', function () { Object.keys(self.pressed).forEach(function (n) { self.release(n); }); });
   };
 

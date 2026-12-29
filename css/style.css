@@ -287,6 +287,7 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .staff-canvas { width: 100%; height: auto; display: block; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
 .piano-scroll { overflow-x: auto; border-radius: 12px; }
 .piano-canvas { width: 100%; min-width: 620px; height: 200px; display: block; touch-action: none; cursor: pointer; border-radius: 12px; user-select: none; -webkit-user-select: none; }
+.piano-canvas.piano-wide { min-width: 1800px; height: 220px; }
 .note-readout { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; }
 .note-readout .big { font-size: 2.2rem; font-weight: 800; color: var(--primary); line-height: 1; min-width: 4ch; }
 .note-readout .sub { color: var(--muted); font-weight: 600; }
@@ -314,6 +315,9 @@ td .actions { display: flex; flex-wrap: wrap; gap: .35rem; }
 .hit-ok { background: var(--success); } .hit-near { background: var(--warn); } .hit-off { background: var(--danger); }
 .meter { position: relative; height: 18px; border-radius: 999px; background: linear-gradient(90deg, var(--danger-50), var(--success-50) 40%, var(--success-50) 60%, var(--danger-50)); border: 1px solid var(--border-strong); margin: .6rem 0; }
 .meter .needle { position: absolute; top: -4px; width: 4px; height: 24px; background: var(--primary); border-radius: 2px; left: 50%; transition: left .1s; }
+.pitch-chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; margin-bottom: .5rem; }
+.pitch-chart { width: 100%; height: 280px; display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+#pResult { margin: .35rem 0 .7rem; }
 .chart-canvas { width: 100%; height: 240px; display: block; }
 .legend { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .85rem; color: var(--muted); }
 .modal-open { overflow: hidden; }

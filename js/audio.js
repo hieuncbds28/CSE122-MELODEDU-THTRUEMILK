@@ -67,12 +67,6 @@
       osc('sine', 1, .6); osc('sine', 2, .25); osc('sine', 4, .1);
       g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vel * .6, t0 + .03);
       g.gain.setValueAtTime(vel * .6, end); g.gain.linearRampToValueAtTime(0.0001, end + .08); end += .1;
-    } else if (timbre === 'flute') {
-      var main = osc('sine', 1, .8); osc('sine', 2, .08);
-      var lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 5.2; lg.gain.value = f * .006;
-      lfo.connect(lg); lg.connect(main.frequency); lfo.start(t0); oscs.push(lfo);
-      g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vel * .75, t0 + .08);
-      g.gain.setValueAtTime(vel * .75, end); g.gain.linearRampToValueAtTime(0.0001, end + .12); end += .14;
     } else { // piano mềm
       osc('triangle', 1, .65); osc('sine', 2, .22); osc('sine', 3, .08);
       g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vel, t0 + .008);

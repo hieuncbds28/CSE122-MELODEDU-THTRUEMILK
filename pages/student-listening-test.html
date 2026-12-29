@@ -13,7 +13,7 @@
     <header class="page-head">
       <div>
         <h1>Luyện nghe &amp; gõ nhịp</h1>
-        <p>Làm bài nghe cao độ có phản hồi, luyện nhịp với metronome và hát thử qua micro.</p>
+        <p>Làm bài nghe cao độ có phản hồi, luyện nhịp với metronome, luyện phím theo giai điệu và hát thử qua micro.</p>
       </div>
     </header>
 
@@ -21,6 +21,7 @@
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-exam" data-tab="exam" aria-controls="panel-exam" aria-selected="true">🎧 Bài nghe</button>
         <button class="tab" role="tab" id="tab-rhythm" data-tab="rhythm" aria-controls="panel-rhythm" aria-selected="false">🥁 Luyện nhịp</button>
+        <button class="tab" role="tab" id="tab-keys" data-tab="keys" aria-controls="panel-keys" aria-selected="false">🎹 Luyện phím</button>
         <button class="tab" role="tab" id="tab-sing" data-tab="sing" aria-controls="panel-sing" aria-selected="false">🎤 Hát thử</button>
       </div>
 
@@ -73,6 +74,11 @@
         <div id="tapFeedback" class="alert alert-info" role="status">Bấm “Bắt đầu nhịp” rồi gõ theo tiếng click để đo độ chính xác.</div>
       </div>
 
+      <div id="panel-keys" class="tabpanel" role="tabpanel" aria-labelledby="tab-keys" hidden>
+        <p class="muted">Chọn một giai điệu để nghe mẫu rồi gõ lại trên bàn phím. Hệ thống kiểm tra từng nốt và chấm điểm độ chính xác.</p>
+        <div id="keyPracticeList" aria-live="polite"></div>
+      </div>
+
       <div id="panel-sing" class="tabpanel" role="tabpanel" aria-labelledby="tab-sing" hidden>
         <p class="muted">Chọn nốt mục tiêu, nghe nốt chuẩn rồi hát vào micro. Hệ thống (dựa trên quy tắc, không gửi dữ liệu ra ngoài) đo độ lệch cao độ theo cent.</p>
         <div class="toolbar">
@@ -83,13 +89,10 @@
           <button class="btn" type="button" id="tStop" disabled>⏹ Dừng</button>
         </div>
         <div class="card bg-surface-2">
-          <div class="note-readout">
-            <span class="big" id="pNote">—</span>
-            <span class="sub" id="pInfo">Chưa nghe thấy gì</span>
-          </div>
-          <div class="meter" aria-hidden="true">
-            <span class="needle" id="needle"></span>
-          </div>
+          <div class="pitch-chart-head"><strong>Biểu đồ cao độ giọng hát</strong><span class="small muted">Đường tím: giọng bạn · Đường cam: nốt mục tiêu</span></div>
+          <canvas class="pitch-chart" id="pitchChart" role="img" aria-label="Biểu đồ tần số giọng hát theo thời gian so với nốt mục tiêu"></canvas>
+          <div class="note-readout" aria-live="polite"><span class="big" id="pNote">—</span><span class="sub" id="pInfo">Chưa nghe thấy gì</span></div>
+          <div id="pResult" class="small muted"></div>
           <div id="pMsg" class="alert alert-info" role="status">Bấm “Bắt đầu hát” và cho phép trình duyệt dùng micro.</div>
         </div>
       </div>
@@ -102,6 +105,7 @@
   <script src="../js/staff.js"></script>
   <script src="../js/piano.js"></script>
   <script src="../js/charts.js"></script>
+  <script src="../js/pitch-chart.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/modules/student-listening.js"></script>
   <script>

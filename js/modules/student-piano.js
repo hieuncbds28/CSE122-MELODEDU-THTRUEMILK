@@ -7,9 +7,20 @@ App.ready(user => {
   const $ = App.$, staff = $('#staff');
   let mode = 'free', history = [], sheets = [], sheet = null, seq = [], stepIdx = -1, player = null;
   let practicing = false, pIdx = 0, pMiss = 0, pTotal = 0;
+  const scoreKey = () => 'melodedu_key_scores_' + user.id;
+  const getScores = () => { try { return JSON.parse(localStorage.getItem(scoreKey()) || '{}'); } catch (e) { return {}; } };
+  function showScore() {
+    const scores = getScores(), s = scores[sheet && sheet.id] || {};
+    $('#sScore').innerHTML = `<span>Tiến độ: <strong>${pIdx}/${seq.length}</strong> nốt</span><span>Sai: <strong>${pMiss}</strong></span><span>Chính xác: <strong>${pTotal ? Math.round((pIdx / pTotal) * 100) : 0}%</strong></span>${s.best !== undefined ? `<span>Kỷ lục: <strong>${s.best}%</strong></span>` : ''}`;
+  }
+  function saveScore(score) {
+    const scores = getScores(), old = scores[sheet.id] || {};
+    scores[sheet.id] = { best: Math.max(old.best || 0, score), last: score, at: new Date().toISOString() };
+    try { localStorage.setItem(scoreKey(), JSON.stringify(scores)); } catch (e) { }
+  }
 
   // ================= CÁCH 1: BÀN PHÍM + KHUÔNG =================
-  const timbre = $('#timbre'); timbre.value = Settings.get().timbre;
+  const timbre = $('#timbre'); timbre.value = Settings.get().timbre === 'organ' ? 'organ' : 'piano';
   timbre.addEventListener('change', () => Settings.set({ timbre: timbre.value }));
 
   function readout(note) {
@@ -19,7 +30,7 @@ App.ready(user => {
   function drawFree() { Staff.draw(staff, history, { highlight: history.length - 1, emptyText: 'Nhấn phím đàn để xem nốt.' }); }
 
   const kb = new PianoKeyboard($('#piano'), {
-    start: 'C4', whites: 15,
+    start: 'C3', whites: 36,
     onDown(note) {
       try { MelodAudio.playNote(note, 0.9); } catch (e) { App.toast(e.message, 'error'); return; }
       readout(note);
@@ -40,6 +51,24 @@ App.ready(user => {
       { name: 'bpm', label: 'Tốc độ (BPM)', type: 'number', min: 40, max: 200, default: 90, required: true }],
       onSubmit: v => API.create('sheetNotes', { title: v.title, bpm: v.bpm, timeSignature: '4/4', ownerId: user.id, notes: history.map(n => ({ n, d: 1 })) })
     }).then(r => { if (r) { App.toast('Đã lưu giai điệu', 'success'); loadMine(); loadSheets(); } });
+  });
+
+  $('#addMelodyBtn').addEventListener('click', () => {
+    App.formModal({
+      title: 'Thêm giai điệu yêu thích',
+      intro: 'Nhập các nốt cách nhau bằng dấu cách. Có thể thêm trường độ, ví dụ: <code>C4:1 D4:1 E4:2 F4:1</code>. Giai điệu được lưu ngay và không cần duyệt.',
+      fields: [
+        { name: 'title', label: 'Tên giai điệu', required: true, maxLength: 60, placeholder: 'Ví dụ: Giai điệu của tôi', full: true },
+        { name: 'notes', label: 'Các nốt', required: true, minLength: 3, maxLength: 1000, placeholder: 'C4 D4 E4 G4 E4 C4', full: true, help: 'Nốt hợp lệ: C4, D#4, Bb3… Dùng :2 cho nốt dài 2 phách.' },
+        { name: 'bpm', label: 'Tốc độ (BPM)', type: 'number', min: 40, max: 200, default: 90, required: true }
+      ],
+      onSubmit: v => API.create('sheetNotes', {
+        title: v.title, bpm: v.bpm, timeSignature: '4/4', ownerId: user.id,
+        notes: MelodAudio.parseNotes(v.notes)
+      })
+    }).then(r => {
+      if (r) { App.toast('Đã thêm giai điệu. Bạn có thể chơi ngay trong tab Bài nhạc mẫu.', 'success'); loadMine(); loadSheets().then(() => pickSheet(r.id)); tabs.select('sample'); }
+    });
   });
 
   // ---- Giai điệu của tôi (C/R/D) ----
@@ -77,7 +106,7 @@ App.ready(user => {
   function pickSheet(id, quiet) {
     const s = sheets.find(x => x.id === id) || sheets[0]; if (!s) return;
     stopPlayer(); practicing = false; kb.set('hints', []); sheet = s; seq = s.notes; stepIdx = -1; sel.value = s.id;
-    $('#tempo').value = s.bpm; $('#tempoVal').textContent = s.bpm; setProgress(0);
+    $('#tempo').value = s.bpm; $('#tempoVal').textContent = s.bpm; setProgress(0); showScore();
     if (mode === 'sample') drawSheet();
     if (!quiet) setMsg(`Đã chọn “${App.esc(s.title)}” – ${seq.length} nốt. Bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.`);
     else setMsg('Chọn bài và bấm “Phát cả bài”, “Bước tiếp” hoặc “Tập chơi theo”.');
@@ -104,24 +133,26 @@ App.ready(user => {
   $('#sNext').addEventListener('click', () => step(1)); $('#sPrev').addEventListener('click', () => step(-1));
 
   // ---- Tập chơi theo (kiểm tra cao độ bấm đúng/sai) ----
-  $('#sPractice').addEventListener('click', () => {
-    if (!seq.length) return; stopPlayer(); practicing = true; pIdx = 0; pMiss = 0; pTotal = 0; setProgress(0);
+  $('#sPractice').addEventListener('click', startPractice);
+  function startPractice() {
+    if (!seq.length) return; stopPlayer(); practicing = true; pIdx = 0; pMiss = 0; pTotal = 0; setProgress(0); showScore();
     drawSheet({ highlight: 0 }); kb.set('hints', [seq[0].n]);
     setMsg(`🎯 Bấm phím <strong>${MelodAudio.label(seq[0].n)}</strong> (đang tô vàng trên bàn phím).`);
-  });
+  }
   function practiceHit(note) {
     const want = seq[pIdx].n; pTotal++;
     if (note === want) {
       kb.flash([note], 'good', 300); pIdx++; setProgress(pIdx);
       if (pIdx >= seq.length) {
         practicing = false; kb.set('hints', []); drawSheet({ played: seq.map((_, i) => i) });
-        const acc = Math.round((seq.length / pTotal) * 100); App.logPractice('practice', seq.length);
-        return setMsg(`🎉 Hoàn thành! Bạn bấm đúng ${seq.length}/${pTotal} lần (${acc}% chính xác, sai ${pMiss} lần).`, 'success');
+        const acc = Math.round((seq.length / pTotal) * 100); saveScore(acc); showScore(); App.logPractice('practice', seq.length);
+        return setMsg(`🎉 Hoàn thành! Điểm luyện phím: <strong>${acc}/100</strong>. Bạn bấm đúng ${seq.length}/${pTotal} lần (sai ${pMiss} lần).`, 'success');
       }
+      showScore();
       kb.set('hints', [seq[pIdx].n]); drawSheet({ highlight: pIdx, played: seq.map((_, i) => i).filter(i => i < pIdx) });
       setMsg(`✔ Đúng rồi! Nốt tiếp theo: <strong>${MelodAudio.label(seq[pIdx].n)}</strong> (${pIdx + 1}/${seq.length}).`, 'success');
     } else {
-      pMiss++; kb.flash([note], 'bad', 350);
+      pMiss++; showScore(); kb.flash([note], 'bad', 350);
       setMsg(`✖ Bạn bấm <strong>${MelodAudio.label(note)}</strong>, nhưng cần <strong>${MelodAudio.label(want)}</strong>. ${MelodAudio.toMidi(note) > MelodAudio.toMidi(want) ? 'Hãy sang trái (thấp hơn).' : 'Hãy sang phải (cao hơn).'}`, 'error');
     }
   }
@@ -163,27 +194,45 @@ App.ready(user => {
   }
 
   // ================= TÙY CHỌN AI-1: HÁT THỬ =================
-  const targetSel = $('#targetSel'); let listener = null;
+  const targetSel = $('#targetSel'), pitchCanvas = $('#pitchChart');
+  const pitchChart = new PitchChart(pitchCanvas);
+  pitchCanvas._pitchChart = pitchChart;
+  let listener = null;
   for (let m = 48; m <= 72; m++) { const n = MelodAudio.fromMidi(m); if (!n.includes('#')) targetSel.innerHTML += `<option value="${n}" ${n === 'C4' ? 'selected' : ''}>${MelodAudio.label(n)} (${n})</option>`; }
   const pMsg = (h, t) => { const m = $('#pMsg'); m.className = 'alert alert-' + (t || 'info'); m.innerHTML = h; };
+  function showPitchSummary(summary, final) {
+    $('#pNote').textContent = summary.count ? summary.accuracy + '/100' : '—';
+    $('#pInfo').textContent = summary.count ? `Sai số trung bình ${summary.avgAbs} cent · ${summary.count} mẫu giọng` : 'Chưa nghe thấy gì';
+    $('#pResult').textContent = summary.count ? `Cao hơn nốt chuẩn: ${summary.high} mẫu · Thấp hơn: ${summary.low} mẫu · Nốt gần nhất: ${MelodAudio.label(summary.nearest)}` : '';
+    if (final) pMsg(App.esc(summary.advice), summary.accuracy >= 80 ? 'success' : 'warn');
+  }
   $('#tPlay').addEventListener('click', () => { try { MelodAudio.playNote(targetSel.value, 1.6); } catch (e) { pMsg(App.esc(e.message), 'error'); } });
-  function stopSing() { if (listener) listener.stop(); listener = null; $('#tStart').disabled = false; $('#tStop').disabled = true; $('#needle').style.left = '50%'; }
-  $('#tStop').addEventListener('click', () => { stopSing(); pMsg('Đã dừng nghe micro.'); });
+  targetSel.addEventListener('change', () => {
+    if (listener) { pitchChart.start(MelodAudio.freq(targetSel.value)); showPitchSummary({ count: 0 }, false); pMsg('Đã đổi nốt mục tiêu. Hãy hát lại từ đầu.'); }
+  });
+  function stopSing(showResult) {
+    if (listener) listener.stop();
+    listener = null; $('#tStart').disabled = false; $('#tStop').disabled = true;
+    if (showResult) showPitchSummary(pitchChart.summary(), true);
+  }
+  $('#tStop').addEventListener('click', () => stopSing(true));
   $('#tStart').addEventListener('click', startSing);
   function startSing() {
-    stopSing(); $('#tStart').disabled = true; $('#tStop').disabled = false; pMsg('🎤 Đang chờ micro… hãy cho phép trình duyệt dùng micro.');
+    stopSing(false); pitchChart.start(MelodAudio.freq(targetSel.value));
+    $('#pNote').textContent = '—'; $('#pInfo').textContent = 'Chưa nghe thấy gì'; $('#pResult').textContent = '';
+    $('#tStart').disabled = true; $('#tStop').disabled = false; pMsg('🎤 Đang chờ micro… hãy cho phép trình duyệt dùng micro.');
     let last = 0; const targetF = () => MelodAudio.freq(targetSel.value);
     listener = MelodAudio.listenPitch(f => {
       const now = performance.now(); if (now - last < 80) return; last = now;
+      pitchChart.add(f, targetF());
       if (f < 0) { $('#pNote').textContent = '—'; $('#pInfo').textContent = 'Chưa nghe thấy giọng hát (hãy hát to và rõ hơn)'; return; }
-      const r = MelodAudio.freqToNote(f), diff = 1200 * Math.log2(f / targetF()), clamp = Math.max(-100, Math.min(100, diff));
-      $('#pNote').textContent = MelodAudio.label(r.note); $('#pInfo').textContent = `${f.toFixed(1)} Hz · ${r.note} (${r.cents >= 0 ? '+' : ''}${r.cents} cent so với nốt gần nhất)`;
-      $('#needle').style.left = (50 + clamp / 2) + '%';
-      if (Math.abs(diff) <= 25) pMsg(`✔ Rất chuẩn! Bạn đang hát đúng nốt ${MelodAudio.label(targetSel.value)} (lệch ${Math.round(diff)} cent).`, 'success');
-      else if (Math.abs(diff) > 600) pMsg(`Bạn đang hát khác nốt mục tiêu khá xa (nốt gần nhất: ${MelodAudio.label(r.note)}). Hãy nghe lại nốt chuẩn.`, 'warn');
-      else pMsg(`${diff > 0 ? '⬆ Cao hơn' : '⬇ Thấp hơn'} nốt chuẩn ${Math.abs(Math.round(diff))} cent – ${diff > 0 ? 'hãy hạ giọng xuống một chút.' : 'hãy nâng giọng lên một chút.'}`, 'warn');
+      const summary = pitchChart.summary();
+      $('#pNote').textContent = summary.accuracy + '/100';
+      $('#pInfo').textContent = `Sai số trung bình ${summary.avgAbs} cent · ${summary.count} mẫu giọng`;
+      if (Math.abs(summary.avgCents) <= 25) pMsg('✔ Cao độ đang chuẩn. Giữ giọng ổn định thêm vài giây.', 'success');
+      else pMsg(`${summary.avgCents > 0 ? '⬆ Giọng đang cao hơn' : '⬇ Giọng đang thấp hơn'} nốt chuẩn. ${summary.avgCents > 0 ? 'Hãy hạ giọng nhẹ.' : 'Hãy nâng giọng nhẹ.'}`, 'warn');
     }, err => {
-      stopSing();
+      stopSing(false);
       pMsg(`Không dùng được micro: ${App.esc(err.message)}<br><div class="row mt"><button class="btn btn-sm" type="button" id="sRetry">↻ Thử lại</button><button class="btn btn-sm" type="button" id="sManual">Dùng thủ công: nghe nốt chuẩn và tự hát theo</button></div>`, 'error');
       $('#sRetry').addEventListener('click', startSing); $('#sManual').addEventListener('click', () => { $('#tPlay').click(); pMsg('Chế độ thủ công: nghe nốt chuẩn, hát theo và tự cảm nhận độ cao.'); });
     });
@@ -199,6 +248,6 @@ App.ready(user => {
       else if (name === 'cards') { if (deck.length) drawCard(); }
     }
   });
-  drawFree(); loadMine(); loadSheets(); loadCards();
+  drawFree(); loadMine(); loadSheets().then(() => { if (App.qs('practice') === '1' && seq.length) startPractice(); }); loadCards();
   window.addEventListener('pagehide', () => { stopPlayer(); stopSing(); });
 });

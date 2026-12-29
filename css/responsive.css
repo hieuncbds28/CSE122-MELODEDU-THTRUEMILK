@@ -145,6 +145,7 @@
 }
 
 @media (max-width: 640px) {
+  .pitch-chart { height: 230px; }
   .t-filter-inline { width: 100%; }
   .t-filter-inline select { flex: 1 1 auto; }
   table.responsive td .t-cell-main { text-align: right; }
