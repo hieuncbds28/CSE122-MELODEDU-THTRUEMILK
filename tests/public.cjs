@@ -35,7 +35,7 @@ async function run() {
         await page.waitForURL('**/index.html');
       }
       await page.waitForSelector('#homePiano');
-      for (const key of 'asdfghjk') await page.keyboard.press(key);
+      for (const key of 'qwertyui') await page.keyboard.press(key);
       assert.match(await page.textContent('#homeFreq'), /C5/);
       await checkLayout();
       if (width === 390) {
