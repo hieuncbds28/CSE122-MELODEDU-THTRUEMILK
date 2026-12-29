@@ -18,8 +18,11 @@
   };
   var Settings = {
     get: function () {
-      try { return Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); }
-      catch (e) { return Object.assign({}, DEFAULTS); }
+      try {
+        var s = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(SET_KEY) || '{}'));
+        if (s.timbre !== 'organ') s.timbre = 'piano';
+        return s;
+      } catch (e) { return Object.assign({}, DEFAULTS); }
     },
     set: function (patch) {
       var s = Object.assign(Settings.get(), patch);
