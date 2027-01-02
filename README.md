@@ -1,7 +1,24 @@
 # MelodEdu – Hệ thống hỗ trợ giảng dạy & học tập môn Âm nhạc
 Bài tập lớn CSE122 – Phát triển ứng dụng Web cơ bản · Frontend thuần HTML/CSS/JavaScript, dữ liệu qua mock API.
 
+[Demo công khai](https://hieuncbds28.github.io/CSE122-MELODEDU-THTRUEMILK/) · [GitHub](https://github.com/hieuncbds28/CSE122-MELODEDU-THTRUEMILK) · [Figma](https://www.figma.com/design/maD7HqaLSugzCYIYj6i8V1/MelodEdu-%E2%80%93-CSE122-Mockup?node-id=0-1) · [Báo cáo AI](docs/ai-usage-report.md)
+
+## Phân công thành viên
+
+| Thành viên | Phần việc |
+|---|---|
+| SV1 · Nguyễn Công Hiếu | Trang khách và học sinh, giao diện dùng chung, responsive, luyện nhạc |
+| SV2 · Vũ Đức Mạnh | Trang học sinh và giáo viên, chấm bài, Mock API và dữ liệu mẫu |
+| SV3 · Lê Quang Minh | Quản trị, xác thực, điều hướng, tích hợp bố cục và kiểm thử phát hành |
+
+Xem [bảng phân công](team-assignment.md) và [danh sách màn hình](screen-list.md).
+
 ## 1. Chạy sản phẩm
+
+1. Mở Demo công khai, chọn **Đăng nhập** rồi dùng tài khoản ở mục 2. Bản demo mặc định dùng LocalStorage của trình duyệt.
+2. Để thử Dashboard, đăng nhập bằng tài khoản quản trị, đối chiếu số người dùng với biểu đồ, duyệt một giáo viên đang chờ rồi tải lại. Số giáo viên và tổng tài khoản hoạt động đều tăng một. Dùng cửa sổ riêng tư mới để thử với dữ liệu ban đầu.
+3. Để chạy trên máy, tải ZIP của nhánh main và giải nén toàn bộ. Nếu có Node.js, mở terminal tại thư mục chứa index.html, chạy `npx serve .` rồi mở địa chỉ localhost được in ra.
+
 Mở `index.html` bằng Chrome/Edge/Firefox (nhấp đúp). Âm thanh cần một lần bấm chuột trước khi phát (quy định của trình duyệt).
 Nếu muốn dùng JSON Server thật: `npx json-server db.json --port 3000` → vào **Cài đặt → Nguồn dữ liệu → JSON Server**.
 Sửa `db.json` xong chạy `node tools/build-seed.js` rồi **Cài đặt → Đặt lại dữ liệu mẫu**.
@@ -17,7 +34,7 @@ Ngô Hải Đăng (dang.teacher@…) đang **chờ duyệt** – dùng để th�
 ## 3. Cấu trúc
 ```
 index.html            trang chủ (khách)
-pages/                24 trang còn lại (xem docs/screen-list.md)
+pages/                24 trang còn lại (xem screen-list.md)
 css/style.css         token + component · css/responsive.css: 3 điểm ngắt 1100/900/640
 js/main.js            layout theo vai trò, modal, form + validate, trạng thái tải/rỗng/lỗi, toast
 js/api.js             mock API (list/get/create/update/remove) + giả lập lỗi/rỗng/chậm
@@ -61,6 +78,8 @@ node tests/auth.cjs
 node tests/admin.cjs
 node tests/public.cjs
 node tests/sv1-pages.cjs
+node tests/music-practice.cjs
+node tests/sv3-api.cjs
 node tests/milestone3.cjs
 ```
 

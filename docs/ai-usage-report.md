@@ -18,4 +18,22 @@ Lê Quang Minh sử dụng ChatGPT và Codex để đọc yêu cầu, chia bư�
 
 Các phần được kiểm tra gồm giao diện dùng chung, xác thực, tài khoản, quản trị và bố cục responsive. Xem [kết quả và phạm vi kiểm thử](milestone-2-sv3.md). Kiểm thử sử dụng dữ liệu mô phỏng và trình duyệt Chrome. Chưa xác minh gửi email thật, chất lượng âm thanh trên loa hay hoạt động trên thiết bị di động thật.
 
-Bản ghi SV3 ở trên chỉ áp dụng cho SV3. Các thành viên khác tự ghi nhận việc sử dụng AI của mình.
+### SV3 · Mốc 3 và Mốc 4
+
+**Công cụ.** ChatGPT và Codex hỗ trợ lập trình, kiểm tra mã, chuẩn bị lời thoại và tài liệu.
+
+**Prompt chính đã gửi cho AI** (tóm tắt)
+
+- Hoàn thiện các tác vụ SV3-14 đến SV3-18, kiểm tra phân quyền và dữ liệu quản trị.
+- Chia kịch bản Dashboard thành sáu phần, giải thích từng đoạn HTML, CSS và JavaScript, chỉ rõ dòng sai khi tự viết lại.
+- Rà soát bản phát hành, bổ sung phân công và hướng dẫn chạy, đối chiếu các đường dẫn demo.
+
+**Phần AI thực hiện.** Codex hỗ trợ viết và sửa mã xác thực, Dashboard và kiểm thử. ChatGPT và Codex soạn lời dẫn, giải thích cách lấy dữ liệu, vẽ biểu đồ, nhận sự kiện và xử lý góp ý. Codex hỗ trợ Git, ghép video, cân âm và biên tập tài liệu.
+
+**Phần sinh viên thực hiện.** SV3 chọn trang Tổng quan quản trị, tự gõ lại HTML và JavaScript khi quay, trình bày luồng xử lý, sửa tiêu đề thành “Tổng quan quản trị học nhạc” và tạo commit trên máy. Bản chuẩn bị phát hành giữ tiêu đề này và dùng JavaScript của dev. Bản gõ lại còn dùng phép gán trong điều kiện lọc thể loại và tên tập dữ liệu số ít ở một số lời gọi API.
+
+**Kiểm chứng.** Kiểm tra cú pháp JavaScript bằng Node.js. Chạy các bộ kiểm thử trong [hướng dẫn](../tests/README.md) và `tests/sv3-api.cjs`. Bài quản trị đối chiếu số tài khoản sau duyệt, trạng thái góp ý khi tải lại và quyền truy cập. Lần đầu hết thời gian chờ lớp Test 7C, lần chạy lại đạt mà không thay mã. Các kiểm thử trình duyệt dùng Chrome với dữ liệu thử cô lập.
+
+## SV2 · Vũ Đức Mạnh
+
+[Báo cáo Mốc 3](milestone-3-report.md) ghi nhận phần Mock API, dữ liệu, nghiệp vụ giáo viên và chấm bài. Chưa có xác nhận của SV2 về việc sử dụng AI khi lập trình, prompt, phần mã được sinh và phần tự sửa.
